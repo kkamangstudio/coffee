@@ -593,6 +593,34 @@ body {
   padding-block: 9px;
   border-bottom: 1px solid var(--line);
 }
+#coffee-brew-guide .brew-pours li.brew-with-illustration,
+#coffee-brew-guide .brew-after-step.brew-with-illustration {
+  display: grid;
+  grid-template-columns: clamp(78px, 27%, 144px) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 12px;
+}
+#coffee-brew-guide .brew-pours li.brew-with-illustration {
+  grid-template-areas: "image time" "image copy";
+  grid-template-rows: auto 1fr;
+  row-gap: 3px;
+}
+#coffee-brew-guide .brew-after-step.brew-with-illustration {
+  grid-template-areas: "image copy";
+}
+#coffee-brew-guide .brew-with-illustration > img {
+  grid-area: image;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+#coffee-brew-guide .brew-with-illustration > [data-pour-when] {
+  grid-area: time;
+}
+#coffee-brew-guide .brew-with-illustration > :is(div, p) {
+  grid-area: copy;
+}
 #coffee-brew-guide [data-pour-when],
 #coffee-brew-guide [data-pour-grams] {
   color: var(--green);

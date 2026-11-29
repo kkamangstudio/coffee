@@ -51,6 +51,14 @@
     "https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003983",
   ];
   const hg10aSetting = "영점에서 굵게 72클릭";
+  const dv02Illustrations = {
+    bloom: "웨이브 필터 안에서 고르게 젖고 기포가 올라온 커피 가루",
+    "first-pour": "가는 물줄기가 종이 벽 안쪽의 커피 가루에 닿는 모습",
+    "second-pour": "서버에 커피가 모이는 동안 드리퍼에 다음 물을 붓는 모습",
+    "finish-pour":
+      "가루 표면이 드러나고 드리퍼 아래로 커피가 한 방울씩 떨어지는 모습",
+    dilute: "드리퍼를 옆에 내려놓고 서버에 담긴 커피에 뜨거운 물을 더하는 모습",
+  };
 
   // A grinder restriction applies when the starting values were prepared for that model.
   const recipes = [
@@ -171,6 +179,7 @@
           when: "0:00",
           title: "뜸들이기",
           grams: 45,
+          illustration: "bloom",
           instruction:
             "첫 물이 가루에 닿을 때 타이머를 시작해요. 가루 전체를 적시고 35초까지 기다려요.",
         },
@@ -178,6 +187,7 @@
           when: "0:35",
           title: "첫 번째 붓기",
           grams: 95,
+          illustration: "first-pour",
           instruction:
             "가운데에서 가는 물줄기로 작은 원을 그려요. 물이 종이 벽에 직접 닿지 않게 가루 위에 부어요.",
         },
@@ -185,12 +195,14 @@
           when: "가루 표면이 보이면",
           title: "마지막 붓기",
           grams: 100,
+          illustration: "second-pour",
           instruction:
             "앞서 부은 물이 내려가 가루 표면이 드러나기 시작하면 같은 방식으로 부어요.",
         },
       ],
       finish:
         "가루 위의 물이 사라지고 아래로 뜸하게 한 방울씩 떨어지면 드리퍼를 들어 올려요. 뜸 시작부터 2분 20초~3분을 첫 비교 기준으로 삼아요.",
+      finishIllustration: "finish-pour",
       basis:
         "92°C와 240g 분할 주입은 이 조합에서 비교할 까망커피의 첫 잔 설정이에요. 분쇄는 와블리스의 일반 핸드드립 시작값인 영점에서 굵게 72클릭(한 바퀴 반)을 적용했어요.",
       sources: [
@@ -218,6 +230,7 @@
           when: "0:00",
           title: "뜸들이기",
           grams: 40,
+          illustration: "bloom",
           instruction:
             "타이머를 시작하고 마른 가루가 남지 않게 고루 적셔요. 30초까지 기다려요.",
         },
@@ -225,6 +238,7 @@
           when: "0:30",
           title: "첫 번째 붓기",
           grams: 60,
+          illustration: "first-pour",
           instruction:
             "가운데에서 바깥으로 원을 넓혔다가 다시 가운데로 돌아와요. 물줄기는 가루 위에 두세요.",
         },
@@ -232,20 +246,24 @@
           when: "물이 거의 빠지면",
           title: "두 번째 붓기",
           grams: 50,
+          illustration: "second-pour",
           instruction: "가루 표면이 보이기 시작하면 같은 방식으로 부어요.",
         },
         {
           when: "물이 거의 빠지면",
           title: "마지막 붓기",
           grams: 40,
+          illustration: "second-pour",
           instruction:
             "물높이가 다시 가루 표면 가까이 내려오면 마지막 물을 부어요.",
         },
       ],
       finish:
         "물이 거의 빠지면 드리퍼를 들어 올려요. 전자책의 기본 기준은 뜸부터 약 1분 50초 이내에 원액 약 100mL를 받는 거예요.",
+      finishIllustration: "finish-pour",
       dilution:
         "서버에 받은 원액에 뜨거운 물 100mL를 먼저 더하고 맛을 봐요. 진하면 조금씩 더해 농도를 맞춰요.",
+      dilutionIllustration: "dilute",
       basis:
         "에센티아팩토리의 핸드드립 전자책 10~11쪽, 15~19쪽을 참고했어요. 시티 배전 권장 범위 89~92°C에서 90°C를 골랐고, 뜸 30초와 HG10a 영점에서 굵게 72클릭(한 바퀴 반)을 이 조합의 첫 잔 설정으로 잡았어요.",
       sources: [
@@ -280,18 +298,37 @@
       : "드리퍼를 고르면 맞는 필터가 표시돼요.";
   }
 
+  function renderIllustration(container, illustration) {
+    container.querySelector(":scope > img")?.remove();
+    container.classList.toggle("brew-with-illustration", Boolean(illustration));
+    if (!illustration) return;
+
+    const image = document.createElement("img");
+    image.src = "./assets/dv02-" + illustration + ".webp";
+    image.alt = dv02Illustrations[illustration];
+    image.width = 508;
+    image.height = 508;
+    image.loading = "lazy";
+    container.prepend(image);
+  }
+
   function renderPours(recipe) {
     let total = 0;
-    const rows = recipe.pours.map(({ when, title, grams, instruction }) => {
-      total += grams;
-      const row = page.querySelector("#brew-pour-row").content.cloneNode(true);
-      row.querySelector("[data-pour-when]").textContent = when;
-      row.querySelector("[data-pour-title]").textContent = title;
-      row.querySelector("[data-pour-grams]").textContent =
-        "이번 +" + grams + "g · 저울 " + total + "g";
-      row.querySelector("p").textContent = instruction;
-      return row;
-    });
+    const rows = recipe.pours.map(
+      ({ when, title, grams, instruction, illustration }) => {
+        total += grams;
+        const row = page
+          .querySelector("#brew-pour-row")
+          .content.cloneNode(true);
+        row.querySelector("[data-pour-when]").textContent = when;
+        row.querySelector("[data-pour-title]").textContent = title;
+        row.querySelector("[data-pour-grams]").textContent =
+          "이번 +" + grams + "g · 저울 " + total + "g";
+        row.querySelector("p").textContent = instruction;
+        renderIllustration(row.firstElementChild, illustration);
+        return row;
+      },
+    );
     result.querySelector("[data-brew-pours]").replaceChildren(...rows);
   }
 
@@ -336,10 +373,16 @@
       brew.coffeeGrams +
       "g을 담아 평평하게 정리해요. 저울을 0g으로 맞추고 타이머를 준비해요.";
     renderPours(brew);
-    result.querySelector("[data-brew-finish]").textContent = brew.finish;
+    const finish = result.querySelector("[data-brew-finish]");
+    finish.querySelector("p").textContent = brew.finish;
+    renderIllustration(finish, brew.finishIllustration);
     const dilution = result.querySelector("[data-brew-dilution]");
     dilution.hidden = !brew.dilution;
     dilution.querySelector("p").textContent = brew.dilution ?? "";
+    renderIllustration(
+      dilution.querySelector(".brew-after-step"),
+      brew.dilutionIllustration,
+    );
     result.querySelector("[data-brew-basis]").textContent = brew.basis;
     result.querySelector("[data-brew-sources]").replaceChildren(
       ...brew.sources.map(([title, url]) => {
