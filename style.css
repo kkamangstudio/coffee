@@ -217,9 +217,6 @@ body {
   font-family: "Coffee Menu Myeongjo", "Nanum Myeongjo", "AppleMyungjo", serif;
   color: var(--green);
 }
-#coffee-brew-guide [data-page="brew"] > p {
-  margin-top: 12px;
-}
 
 #coffee-brew-guide .brand {
   display: inline-flex;
@@ -504,4 +501,124 @@ body {
 }
 #coffee-brew-guide .filter-match :is(th, td) {
   text-align: left;
+}
+
+#coffee-brew-guide .brew-layout {
+  display: grid;
+  grid-template-columns: minmax(215px, 0.85fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 22px);
+  margin-top: 16px;
+}
+#coffee-brew-guide .brew-panel {
+  min-width: 0;
+  padding: clamp(14px, 2.25vw, 23px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+#coffee-brew-guide .brew-panel h2 {
+  margin-bottom: 9px;
+  font-size: 20px;
+}
+#coffee-brew-guide .brew-panel h3 {
+  margin-block: 16px 5px;
+  font-size: 17px;
+}
+#coffee-brew-guide .brew-choices label {
+  display: block;
+  margin-block: 11px 4px;
+  font-weight: 700;
+}
+#coffee-brew-guide .brew-choices :is(select, .brew-submit) {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--card);
+}
+#coffee-brew-guide .brew-choices select:disabled {
+  opacity: 0.7;
+}
+#coffee-brew-guide #brew-filter-help {
+  display: block;
+  margin-top: 4px;
+  color: var(--dim);
+}
+#coffee-brew-guide .brew-choices .brew-submit {
+  margin-top: 16px;
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on);
+  font-weight: 700;
+}
+#coffee-brew-guide .brew-status {
+  color: var(--green);
+  font-weight: 700;
+}
+#coffee-brew-guide .brew-muted {
+  color: var(--dim);
+  font-size: 0.88rem;
+}
+#coffee-brew-guide .brew-values {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-block: 10px;
+  border-block: 1px solid var(--line);
+}
+#coffee-brew-guide .brew-values dt {
+  color: var(--dim);
+  font-size: 0.88rem;
+}
+#coffee-brew-guide .brew-values dd {
+  margin: 2px 0 0;
+}
+#coffee-brew-guide .brew-values dd:not(.brew-muted) {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#coffee-brew-guide .brew-pours,
+#coffee-brew-guide .brew-examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#coffee-brew-guide .brew-pours li {
+  display: grid;
+  grid-template-columns: 5.7rem minmax(0, 1fr);
+  gap: 7px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line);
+}
+#coffee-brew-guide [data-pour-when],
+#coffee-brew-guide [data-pour-grams] {
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+#coffee-brew-guide [data-pour-grams] {
+  display: block;
+}
+#coffee-brew-guide .brew-examples button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  text-align: left;
+}
+#coffee-brew-guide .brew-examples button:hover {
+  border-color: var(--green);
+}
+@media (max-width: 660px) {
+  #coffee-brew-guide .brew-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #coffee-brew-guide #brew-result-heading {
+    scroll-margin-top: 145px;
+  }
 }

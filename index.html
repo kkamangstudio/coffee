@@ -10,8 +10,9 @@
     />
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
-    <link rel="stylesheet" href="./style.css?v=dripper-guide" />
+    <link rel="stylesheet" href="./style.css?v=brew" />
     <script defer src="./app.js?v=pour-guide"></script>
+    <script defer src="./brew.js?v=brew"></script>
   </head>
   <body>
     <div id="coffee-brew-guide" lang="ko">
@@ -837,25 +838,107 @@
         </article>
         <section data-page="brew" hidden>
           <h1>내 커피 내리기</h1>
-          <p>
-            아직 공개된 원두별 추출 레시피가 없어요. 추출을 준비하는 동안 장비와
-            물 붓는 방법을 살펴보세요.
-          </p>
-          <div class="grid">
-            <a class="tile" href="#guide/technique"
-              ><b>추출 기법 ↗</b
-              ><small>뜸들이기·나눠 붓기·센터푸어는 어떻게 할까?</small></a
-            ><a class="tile" href="#guide/grinder"
-              ><b>그라인더 ↗</b
-              ><small>핸드드립 원두는 얼마나 곱게 갈까?</small></a
-            ><a class="tile" href="#guide/dripper"
-              ><b>드리퍼 ↗</b
-              ><small>원뿔형과 평저형, 어떤 필터가 맞을까?</small></a
-            ><a class="tile" href="#guide/filter"
-              ><b>필터 ↗</b
-              ><small>종이필터는 어떻게 골라 접고 헹굴까?</small></a
+          <div class="brew-layout">
+            <form
+              class="brew-panel brew-choices"
+              aria-labelledby="brew-choices-heading"
             >
+              <h2 id="brew-choices-heading">원두와 장비 고르기</h2>
+              <label for="brew-bean">원두</label>
+              <select name="bean" id="brew-bean" required>
+                <option value="">원두 선택</option>
+              </select>
+              <label for="brew-grinder">그라인더</label>
+              <select name="grinder" id="brew-grinder" required>
+                <option value="">그라인더 선택</option>
+              </select>
+              <label for="brew-dripper">드리퍼</label>
+              <select name="dripper" id="brew-dripper" required>
+                <option value="">드리퍼 선택</option>
+              </select>
+              <label for="brew-filter">필터</label>
+              <select
+                name="filter"
+                id="brew-filter"
+                aria-describedby="brew-filter-help"
+                required
+                disabled
+              >
+                <option value="">필터 선택</option>
+              </select>
+              <small id="brew-filter-help"
+                >드리퍼를 고르면 맞는 필터가 표시돼요.</small
+              >
+              <label for="brew-technique">추출 기법</label>
+              <select name="technique" id="brew-technique" required>
+                <option value="">추출 기법 선택</option>
+              </select>
+              <button class="brew-submit" type="submit">
+                내 조합 레시피 보기
+              </button>
+            </form>
+            <section
+              class="brew-panel"
+              data-brew-result
+              aria-labelledby="brew-result-heading"
+            >
+              <h2 id="brew-result-heading" tabindex="-1">내 조합 레시피</h2>
+              <p class="brew-status" role="status">
+                조합을 고르고 ‘내 조합 레시피 보기’를 눌러 주세요.
+              </p>
+              <div data-brew-details hidden>
+                <p class="brew-muted" data-brew-confirmation></p>
+                <dl class="brew-values">
+                  <div>
+                    <dt>분쇄도</dt>
+                    <dd data-brew-grind></dd>
+                    <dd class="brew-muted" data-brew-grind-note></dd>
+                  </div>
+                  <div>
+                    <dt>물 온도</dt>
+                    <dd data-brew-temp></dd>
+                  </div>
+                  <div>
+                    <dt>원두 / 총 물</dt>
+                    <dd data-brew-doses></dd>
+                  </div>
+                </dl>
+                <h3>붓기 전에 준비해요</h3>
+                <p data-brew-prep></p>
+                <h3>붓는 순서</h3>
+                <ol class="brew-pours" data-brew-pours></ol>
+                <h3>추출 끝</h3>
+                <p data-brew-finish></p>
+                <details class="guide-sources">
+                  <summary>이 레시피의 근거</summary>
+                  <p data-brew-basis></p>
+                  <ul data-brew-sources></ul>
+                </details>
+              </div>
+              <h3>등록된 조합</h3>
+              <ul class="brew-examples">
+                <li>
+                  <button type="button" data-brew-example>
+                    약배전 원두 + V60 02 · 나눠 붓기
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-brew-example>
+                    카페 칼디 + 웨이브 185 · 이어 붓기
+                  </button>
+                </li>
+              </ul>
+            </section>
           </div>
+          <template id="brew-pour-row">
+            <li>
+              <span data-pour-when></span>
+              <div>
+                <strong data-pour-title></strong><span data-pour-grams></span>
+                <p></p>
+              </div>
+            </li>
+          </template>
         </section>
         <section data-page="search" hidden>
           <h1>검색 결과</h1>
