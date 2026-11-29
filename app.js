@@ -6,29 +6,40 @@ const searchField = searchForm.elements.q;
 const normalize = (text) =>
   text.normalize("NFKC").toLocaleLowerCase("ko").replace(/\s+/g, "");
 
+function searchTile(href, title, summary) {
+  const link = document.createElement("a");
+  link.className = "tile";
+  link.href = href;
+  const label = document.createElement("b");
+  label.textContent = title;
+  const description = document.createElement("small");
+  description.textContent = summary;
+  link.append(label, description);
+  return link;
+}
+
 function renderSearch(query) {
   const results = site.querySelector("[data-hits]");
   results.replaceChildren();
   const words = query.trim().split(/\s+/).map(normalize).filter(Boolean);
+  for (const { href, title, summary } of brewPage.searchEntries) {
+    const text = normalize(title + " " + summary);
+    if (words.length && words.every((word) => text.includes(word))) {
+      results.append(searchTile(href, title, summary));
+    }
+  }
   for (const guide of guides) {
     const parts = [
       ...guide.querySelectorAll("h1,h2,p,figcaption,caption,tr"),
     ].map((node) => node.textContent);
     const text = normalize(parts.join(" "));
     if (!words.length || !words.every((word) => text.includes(word))) continue;
-    const link = document.createElement("a");
-    link.className = "tile";
-    link.href = "#" + guide.dataset.page;
-    const title = document.createElement("b");
-    title.textContent = parts[0];
-    const summary = document.createElement("small");
-    summary.textContent =
+    const summary =
       parts
         .slice(1)
         .find((part) => words.some((word) => normalize(part).includes(word))) ||
       parts[1];
-    link.append(title, summary);
-    results.append(link);
+    results.append(searchTile("#" + guide.dataset.page, parts[0], summary));
   }
   const count = results.childElementCount;
   site.querySelector("[data-count]").textContent = !words.length
@@ -40,10 +51,11 @@ function renderSearch(query) {
 
 function renderPage(moveFocus = false) {
   const [route, params] = location.hash.slice(1).split("?");
+  const query = new URLSearchParams(params);
   const current = pages.find((page) => page.dataset.page === route) || pages[0];
   for (const page of pages) page.hidden = page !== current;
   if (current.dataset.page === "search") {
-    searchField.value = new URLSearchParams(params).get("q") || "";
+    searchField.value = query.get("q") || "";
     renderSearch(searchField.value);
   }
   for (const link of site.querySelectorAll("nav a, .brand")) {
@@ -62,6 +74,9 @@ function renderPage(moveFocus = false) {
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
     window.scrollTo(0, 0);
+  }
+  if (current.dataset.page === "brew" && query.has("recipe")) {
+    brewPage.openRecipe(query.get("recipe"));
   }
 }
 

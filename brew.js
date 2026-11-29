@@ -1,4 +1,4 @@
-(() => {
+const brewPage = (() => {
   const page = document.querySelector('[data-page="brew"]');
   const form = page.querySelector("form");
   const result = page.querySelector("[data-brew-result]");
@@ -63,6 +63,7 @@
   // A grinder restriction applies when the starting values were prepared for that model.
   const recipes = [
     {
+      id: "light-v60",
       bean: "light",
       dripper: "v60_02",
       filter: "v60Paper02",
@@ -122,6 +123,7 @@
       ],
     },
     {
+      id: "cafe-kaldi",
       bean: "cafeKaldi",
       dripper: "wave185",
       filter: "wavePaper185",
@@ -164,6 +166,7 @@
       ],
     },
     {
+      id: "pina-colada",
       bean: "pinaColada",
       grinder: "hg10a",
       dripper: "dv02",
@@ -215,6 +218,7 @@
       ],
     },
     {
+      id: "yirgacheffe-g2",
       bean: "yirgacheffeG2",
       grinder: "hg10a",
       dripper: "dv02",
@@ -396,7 +400,24 @@
     );
   }
 
+  function selectRecipe({ bean, dripper, filter, technique, exampleGrinder }) {
+    form.elements.bean.value = bean;
+    form.elements.grinder.value = exampleGrinder;
+    form.elements.dripper.value = dripper;
+    updateFilters();
+    form.elements.filter.value = filter;
+    form.elements.technique.value = technique;
+    form.requestSubmit();
+  }
+
+  function clearRecipeLink() {
+    if (location.hash.startsWith("#brew?")) {
+      history.replaceState(history.state, "", "#brew");
+    }
+  }
+
   form.addEventListener("change", (event) => {
+    clearRecipeLink();
     if (event.target === form.elements.dripper) updateFilters();
     details.hidden = true;
     status.textContent = "조합을 고르고 ‘내 조합 레시피 보기’를 눌러 주세요.";
@@ -407,16 +428,35 @@
     result.querySelector("h2").focus();
   });
   page.querySelectorAll("[data-brew-example]").forEach((button, index) => {
-    const { bean, dripper, filter, technique, exampleGrinder } = recipes[index];
     button.addEventListener("click", () => {
-      form.elements.bean.value = bean;
-      form.elements.grinder.value = exampleGrinder;
-      form.elements.dripper.value = dripper;
-      updateFilters();
-      form.elements.filter.value = filter;
-      form.elements.technique.value = technique;
-      form.requestSubmit();
+      clearRecipeLink();
+      selectRecipe(recipes[index]);
     });
   });
   updateFilters();
+
+  return {
+    searchEntries: recipes.map(({ id, bean, dripper, grinder }) => ({
+      href: "#brew?recipe=" + id,
+      title: choices.bean[bean],
+      summary: [
+        "핸드드립 레시피",
+        choices.dripper[dripper],
+        choices.grinder[grinder],
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    })),
+    openRecipe(id) {
+      const recipe = recipes.find((entry) => entry.id === id);
+      if (recipe) {
+        selectRecipe(recipe);
+      } else {
+        details.hidden = true;
+        status.textContent =
+          "레시피를 찾을 수 없어요. 아래 등록된 조합을 골라 주세요.";
+        result.querySelector("h2").focus();
+      }
+    },
+  };
 })();
