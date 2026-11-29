@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="물 온도·원두·추출 기법·그라인더·드리퍼·필터를 쉽게 찾아보는 까망커피 핸드드립 입문 가이드."
+    />
+    <title>까망커피 · 핸드드립 가이드</title>
+    <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div id="coffee-brew-guide" lang="ko">
+      <header>
+        <a class="plain brand" href="#home" aria-label="까망커피 홈"
+          >까망커피</a
+        >
+        <nav aria-label="주 메뉴">
+          <a class="plain" href="#know">커피 알아보기</a
+          ><a class="plain" href="#brew">내 커피 내리기</a>
+        </nav>
+        <form role="search">
+          <input
+            type="search"
+            name="q"
+            aria-label="공개 자료 검색"
+            placeholder="뜸들이기, 분쇄도, 필터"
+          /><button class="plain">검색</button>
+        </form>
+      </header>
+      <main>
+        <section data-page="home">
+          <div class="hero">
+            <div class="intro">
+              <h1>핸드드립,<br />무엇부터 알아볼까?</h1>
+              <p>
+                원두 봉투 읽는 법부터 필터 고르는 법까지.<br />궁금한 항목을
+                골라 보세요.
+              </p>
+              <a class="primary" href="#know">커피 기본 알아보기 →</a>
+            </div>
+            <img
+              class="logo-art"
+              width="740"
+              height="740"
+              alt="커피를 내리는 바리스타와 까망커피 간판"
+              src="./assets/kkamang-coffee.webp"
+            />
+          </div>
+          <div class="section">
+            <h2>커피 알아보기</h2>
+            <div class="grid">
+              <a class="tile" href="#guide/water"
+                ><b>물 온도 ↗</b><small>몇 도로 물을 준비할까?</small></a
+              ><a class="tile" href="#guide/beans"
+                ><b>원두 ↗</b><small>봉투에서 무엇을 확인할까?</small></a
+              ><a class="tile" href="#guide/technique"
+                ><b>추출 기법 ↗</b
+                ><small>뜸들이기와 나눠 붓기는 어떻게 할까?</small></a
+              ><a class="tile" href="#guide/grinder"
+                ><b>그라인더 ↗</b><small>분쇄도와 클릭은 무엇일까?</small></a
+              ><a class="tile" href="#guide/dripper"
+                ><b>드리퍼 ↗</b><small>내 드리퍼는 어떤 모양일까?</small></a
+              ><a class="tile" href="#guide/filter"
+                ><b>필터 ↗</b><small>어떤 모양과 크기를 골라야 할까?</small></a
+              >
+            </div>
+          </div>
+        </section>
+        <section data-page="know" hidden>
+          <h1>커피 알아보기</h1>
+          <div class="grid">
+            <a class="tile" href="#guide/water"
+              ><b>물 온도 ↗</b><small>몇 도로 물을 준비할까?</small></a
+            ><a class="tile" href="#guide/beans"
+              ><b>원두 ↗</b><small>봉투에서 무엇을 확인할까?</small></a
+            ><a class="tile" href="#guide/technique"
+              ><b>추출 기법 ↗</b
+              ><small>뜸들이기와 나눠 붓기는 어떻게 할까?</small></a
+            ><a class="tile" href="#guide/grinder"
+              ><b>그라인더 ↗</b><small>분쇄도와 클릭은 무엇일까?</small></a
+            ><a class="tile" href="#guide/dripper"
+              ><b>드리퍼 ↗</b><small>내 드리퍼는 어떤 모양일까?</small></a
+            ><a class="tile" href="#guide/filter"
+              ><b>필터 ↗</b><small>어떤 모양과 크기를 골라야 할까?</small></a
+            >
+          </div>
+        </section>
+        <article data-page="guide/water" hidden>
+          <a class="plain" href="#know">← 커피 알아보기</a>
+          <h1>물 온도</h1>
+          <h2>몇 도로 물을 준비할까?</h2>
+          <p>
+            물 온도는 원두를 적실 때 사용하는 물의 온도예요. 레시피에 적힌
+            온도를 확인하고, 온도계나 온도 조절 주전자로 첫 물을 붓기 직전에
+            맞추세요.
+          </p>
+          <p>
+            같은 원두로 다음 잔을 비교할 때는 원두량과 분쇄도를 그대로 두고 물
+            온도처럼 한 가지 조건만 바꿔 보세요.
+          </p>
+        </article>
+        <article data-page="guide/beans" hidden>
+          <a class="plain" href="#know">← 커피 알아보기</a>
+          <h1>원두</h1>
+          <h2>봉투에서 무엇을 확인할까?</h2>
+          <p>
+            봉투에서 로스터와 제품명을 먼저 읽으세요. 같은 산지 이름을 써도 볶은
+            정도와 가공 방법이 다를 수 있어요.
+          </p>
+          <p>
+            레시피를 고를 때는 배전 표기를 함께 보세요. 약배전·중배전·강배전은
+            볶은 정도이고, 워시드·내추럴은 생두를 가공한 방법이에요.
+          </p>
+        </article>
+        <article data-page="guide/technique" hidden>
+          <a class="plain" href="#know">← 커피 알아보기</a>
+          <h1>추출 기법</h1>
+          <h2>뜸들이기와 나눠 붓기는 어떻게 할까?</h2>
+          <p>
+            뜸들이기는 첫 물로 마른 커피 가루를 고르게 적시고 잠시 기다리는
+            단계예요. 첫 물이 닿을 때 타이머를 켜면 시간을 맞추기 쉬워요.
+          </p>
+          <p>
+            분할 주입은 물을 여러 번 나누어 붓는 방법이고, 센터푸어는 가운데에
+            물줄기를 모아 붓는 방법이에요. ‘이번 주입량’은 지금 더하는 물의
+            무게, ‘누적량’은 저울을 다시 0으로 맞추지 않았을 때 보이는 무게예요.
+          </p>
+        </article>
+        <article data-page="guide/grinder" hidden>
+          <a class="plain" href="#know">← 커피 알아보기</a>
+          <h1>그라인더</h1>
+          <h2>분쇄도와 클릭은 무엇일까?</h2>
+          <p>
+            분쇄도는 원두를 간 가루의 굵기예요. 클릭은 그라인더의 조절 눈금이 한
+            칸 움직이는 단위를 뜻해요.
+          </p>
+          <p>
+            분쇄도를 찾을 때는 제조사와 모델명을 먼저 확인하세요. 모델마다 한
+            클릭이 움직이는 폭과 기준점이 달라서 같은 숫자도 굵기가 달라질 수
+            있어요.
+          </p>
+        </article>
+        <article data-page="guide/dripper" hidden>
+          <a class="plain" href="#know">← 커피 알아보기</a>
+          <h1>드리퍼</h1>
+          <h2>내 드리퍼는 어떤 모양일까?</h2>
+          <p>
+            드리퍼는 필터와 원두를 받치는 도구예요. 위에서 바닥을 보면 원뿔처럼
+            좁아지는 형태와 평평한 형태를 구별할 수 있어요.
+          </p>
+          <p>
+            제품에 표시된 모델명과 크기를 확인하세요. 필터를 고를 때에는 모양과
+            함께 해당 모델의 권장 규격을 봐야 해요.
+          </p>
+        </article>
+        <article data-page="guide/filter" hidden>
+          <a class="plain" href="#know">← 커피 알아보기</a>
+          <h1>필터</h1>
+          <h2>어떤 모양과 크기를 골라야 할까?</h2>
+          <p>
+            필터는 커피 가루를 걸러 주는 역할을 해요. 원뿔형 종이필터는 끝이
+            뾰족하고, 웨이브 종이필터는 바닥이 평평하고 옆면이 주름져 있어요.
+          </p>
+          <p>
+            필터 포장과 드리퍼 설명에서 모양과 크기를 함께 확인하세요. 레시피에
+            필터 헹구기가 있으면 필터를 끼운 채 뜨거운 물을 붓고, 아래에 받은
+            물은 비운 뒤 원두를 담으세요.
+          </p>
+        </article>
+        <section data-page="brew" hidden>
+          <h1>내 커피 내리기</h1>
+          <p>
+            아직 공개된 원두별 추출 레시피가 없어요. 추출을 준비하는 동안 장비와
+            물 붓는 방법을 살펴보세요.
+          </p>
+          <div class="grid">
+            <a class="tile" href="#guide/technique"
+              ><b>추출 기법 ↗</b
+              ><small>뜸들이기와 나눠 붓기는 어떻게 할까?</small></a
+            ><a class="tile" href="#guide/grinder"
+              ><b>그라인더 ↗</b><small>분쇄도와 클릭은 무엇일까?</small></a
+            ><a class="tile" href="#guide/dripper"
+              ><b>드리퍼 ↗</b><small>내 드리퍼는 어떤 모양일까?</small></a
+            ><a class="tile" href="#guide/filter"
+              ><b>필터 ↗</b><small>어떤 모양과 크기를 골라야 할까?</small></a
+            >
+          </div>
+        </section>
+        <section data-page="search" hidden>
+          <h1>검색 결과</h1>
+          <p data-count role="status"></p>
+          <div class="grid" data-hits></div>
+        </section>
+      </main>
+    </div>
+    <noscript>메뉴와 검색을 이용하려면 자바스크립트를 켜 주세요.</noscript>
+  </body>
+</html>

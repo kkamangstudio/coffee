@@ -1,0 +1,288 @@
+body {
+  margin: 0;
+}
+
+@font-face {
+  font-family: "Coffee Menu Myeongjo";
+  font-style: normal;
+  font-weight: 700;
+  src: url(./assets/nanum-myeongjo-menu.ttf) format("truetype");
+}
+
+#coffee-brew-guide {
+  color-scheme: light dark;
+  --paper: light-dark(#fbf8f2, #211d19);
+  --card: light-dark(#fffdf8, #2d2721);
+  --ink: light-dark(#32291f, #f1e7d7);
+  --dim: light-dark(#65574b, #cbbba4);
+  --line: light-dark(#dfd5c6, #54483c);
+  --green: light-dark(#67402b, #e8b886);
+  --on: light-dark(#fffdf8, #1e2a22);
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.55 "Apple SD Gothic Neo",
+    system-ui,
+    sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#coffee-brew-guide * {
+  box-sizing: border-box;
+}
+#coffee-brew-guide [hidden] {
+  display: none !important;
+}
+#coffee-brew-guide :is(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+#coffee-brew-guide button {
+  cursor: pointer;
+}
+#coffee-brew-guide :is(button, input, select):focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+#coffee-brew-guide :is(h1, h2, h3, p) {
+  margin: 0;
+}
+#coffee-brew-guide h1 {
+  font-size: clamp(30px, 4.5vw, 48px);
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+}
+#coffee-brew-guide h2 {
+  font-size: 24px;
+  letter-spacing: -0.045em;
+}
+#coffee-brew-guide header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px clamp(16px, 4vw, 36px);
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+#coffee-brew-guide nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#coffee-brew-guide .plain {
+  background: none;
+  border: 0;
+  min-height: 44px;
+  padding: 2px 4px;
+}
+#coffee-brew-guide .brand {
+  font-weight: 800;
+  color: var(--green);
+  font-size: 20px;
+  letter-spacing: -0.05em;
+}
+#coffee-brew-guide header form {
+  margin-left: auto;
+  display: flex;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 8px;
+}
+#coffee-brew-guide input {
+  width: 170px;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 9px;
+}
+#coffee-brew-guide header form button {
+  padding-inline: 10px;
+}
+#coffee-brew-guide main {
+  padding: clamp(17px, 3.5vw, 34px);
+}
+#coffee-brew-guide .hero {
+  background: light-dark(#e7e9dc, #30392e);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  border-radius: 14px;
+  overflow: hidden;
+}
+#coffee-brew-guide .intro {
+  padding: clamp(22px, 4vw, 42px);
+  align-self: center;
+}
+#coffee-brew-guide .intro p {
+  margin: 12px 0 19px;
+}
+#coffee-brew-guide .hero img {
+  width: 100%;
+  height: 100%;
+  max-height: 310px;
+  min-height: 215px;
+  object-fit: cover;
+}
+#coffee-brew-guide .primary {
+  background: var(--green);
+  border: none;
+  color: var(--on);
+  padding: 10px 18px;
+  border-radius: 8px;
+  min-height: 44px;
+  font-weight: 700;
+}
+#coffee-brew-guide .section {
+  margin-top: 22px;
+}
+#coffee-brew-guide .grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+#coffee-brew-guide .tile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  text-align: left;
+  padding: 14px;
+  min-height: 72px;
+}
+#coffee-brew-guide .tile b,
+#coffee-brew-guide .tile small {
+  display: block;
+}
+#coffee-brew-guide .tile small,
+#coffee-brew-guide .dim {
+  color: var(--dim);
+}
+#coffee-brew-guide article p {
+  margin: 7px 0;
+}
+@media (max-width: 660px) {
+  #coffee-brew-guide header {
+    gap: 4px 10px;
+  }
+  #coffee-brew-guide header form {
+    width: 100%;
+  }
+  #coffee-brew-guide input {
+    flex: 1;
+  }
+  #coffee-brew-guide .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #coffee-brew-guide .hero {
+    grid-template-columns: 1fr;
+  }
+  #coffee-brew-guide .hero img {
+    height: 150px;
+    min-height: 0;
+  }
+}
+@media (max-width: 460px) {
+  #coffee-brew-guide .tile {
+    padding: 10px;
+  }
+  #coffee-brew-guide nav {
+    gap: 4px;
+  }
+}
+
+#coffee-brew-guide nav .plain,
+#coffee-brew-guide .brand,
+#coffee-brew-guide [data-catalog] .tile b {
+  font-family: "Coffee Menu Myeongjo", "Nanum Myeongjo", "AppleMyungjo", serif;
+  font-weight: 700;
+}
+#coffee-brew-guide nav .plain {
+  font-size: 17px;
+  letter-spacing: 0.012em;
+}
+#coffee-brew-guide .brand {
+  font-size: 22px;
+}
+#coffee-brew-guide .hero {
+  background: #321b12;
+  color: #fff3dc;
+  grid-template-columns: 1.15fr 1fr;
+}
+#coffee-brew-guide .hero .primary {
+  background: #f1cca0;
+  color: #361c11;
+}
+#coffee-brew-guide .hero .logo-art {
+  display: block;
+  width: 100%;
+  height: clamp(245px, 33vw, 345px);
+  min-height: 0;
+  max-height: none;
+  object-fit: contain;
+  background: #291207;
+}
+#coffee-brew-guide [data-catalog] .tile b {
+  font-size: 18px;
+  color: var(--green);
+}
+@media (max-width: 660px) {
+  #coffee-brew-guide .hero {
+    grid-template-columns: 1fr;
+  }
+  #coffee-brew-guide .hero .logo-art {
+    height: 208px;
+  }
+  #coffee-brew-guide nav .plain {
+    font-size: 16px;
+  }
+}
+
+#coffee-brew-guide main {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+#coffee-brew-guide header {
+  padding-inline: max(clamp(16px, 4vw, 36px), calc((100vw - 1032px) / 2));
+}
+#coffee-brew-guide a {
+  color: inherit;
+  text-decoration: none;
+}
+#coffee-brew-guide a.plain,
+#coffee-brew-guide a.primary {
+  display: inline-flex;
+  align-items: center;
+}
+#coffee-brew-guide a.tile {
+  display: block;
+}
+#coffee-brew-guide a:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+#coffee-brew-guide a.tile:hover {
+  border-color: var(--green);
+}
+#coffee-brew-guide nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#coffee-brew-guide article {
+  max-width: 720px;
+  margin: auto;
+}
+#coffee-brew-guide article h2 {
+  margin-block: 18px 10px;
+}
+#coffee-brew-guide article p {
+  line-height: 1.8;
+}
+#coffee-brew-guide .grid .tile b {
+  font-family: "Coffee Menu Myeongjo", "Nanum Myeongjo", "AppleMyungjo", serif;
+  color: var(--green);
+}
+#coffee-brew-guide [data-page="brew"] > p {
+  margin-top: 12px;
+}
