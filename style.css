@@ -368,3 +368,50 @@ body {
     margin-inline: 0;
   }
 }
+#coffee-brew-guide .roast-temperatures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+#coffee-brew-guide .roast-temperatures p {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  display: grid;
+  gap: 2px;
+}
+#coffee-brew-guide .roast-temperatures span {
+  font-size: 14px;
+  color: var(--dim);
+}
+#coffee-brew-guide .roast-temperatures strong {
+  font-size: 26px;
+  color: var(--green);
+}
+#coffee-brew-guide .temperature-sources {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+#coffee-brew-guide .temperature-sources summary {
+  cursor: pointer;
+}
+#coffee-brew-guide .temperature-sources a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 540px) {
+  #coffee-brew-guide .roast-temperatures {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  #coffee-brew-guide .roast-temperatures p {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+  }
+}

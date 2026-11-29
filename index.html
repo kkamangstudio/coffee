@@ -10,7 +10,7 @@
     />
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
-    <link rel="stylesheet" href="./style.css?v=sidebar" />
+    <link rel="stylesheet" href="./style.css?v=water-guide" />
     <script defer src="./app.js?v=sidebar"></script>
   </head>
   <body>
@@ -63,7 +63,7 @@
             </div>
             <div class="grid">
               <a class="tile" href="#guide/water"
-                ><b>물 온도 ↗</b><small>몇 도로 물을 준비할까?</small></a
+                ><b>물 온도 ↗</b><small>내 원두는 몇 도로 내릴까?</small></a
               ><a class="tile" href="#guide/beans"
                 ><b>원두 ↗</b><small>봉투에서 무엇을 확인할까?</small></a
               ><a class="tile" href="#guide/technique"
@@ -83,7 +83,7 @@
           <h1>커피 알아보기</h1>
           <div class="grid">
             <a class="tile" href="#guide/water"
-              ><b>물 온도 ↗</b><small>몇 도로 물을 준비할까?</small></a
+              ><b>물 온도 ↗</b><small>내 원두는 몇 도로 내릴까?</small></a
             ><a class="tile" href="#guide/beans"
               ><b>원두 ↗</b><small>봉투에서 무엇을 확인할까?</small></a
             ><a class="tile" href="#guide/technique"
@@ -101,16 +101,76 @@
         <article data-page="guide/water" hidden>
           <a class="plain" href="#know">← 커피 알아보기</a>
           <h1>물 온도</h1>
-          <h2>몇 도로 물을 준비할까?</h2>
+          <h2>내 원두는 몇 도로 내릴까?</h2>
           <p>
-            물 온도는 원두를 적실 때 사용하는 물의 온도예요. 레시피에 적힌
-            온도를 확인하고, 온도계나 온도 조절 주전자로 첫 물을 붓기 직전에
-            맞추세요.
+            따뜻한 핸드드립을 내릴 때는 봉투에서 <strong>배전</strong>을
+            찾아보세요. 원두를 얼마나 볶았는지 알려주는 표시예요. 로스터가 이
+            원두에 권하는 핸드드립 온도가 있으면 그 온도를 쓰고, 따로 적혀 있지
+            않으면 아래 온도에서 첫 잔을 시작하세요.
+          </p>
+          <div
+            class="roast-temperatures"
+            aria-label="배전별 첫 주입 직전 주전자 물 온도"
+          >
+            <p><b>약배전</b><span>라이트 · Light</span><strong>96°C</strong></p>
+            <p>
+              <b>중배전</b><span>미디엄 · Medium</span><strong>93°C</strong>
+            </p>
+            <p><b>강배전</b><span>다크 · Dark</span><strong>90°C</strong></p>
+          </div>
+          <p>
+            배전 표기를 찾기 어렵다면 <strong>93°C</strong>로 한 잔 내려 보세요.
+            약하게 볶은 원두는 맛 성분이 비교적 천천히 우러나 더 뜨거운 물로
+            시작하고, 진하게 볶은 원두는 쓴맛이 두드러질 수 있어 온도를 조금
+            낮춰요.
+          </p>
+          <h2>온도는 언제 잴까?</h2>
+          <p>
+            <strong>첫 물을 붓기 직전, 드립 주전자 안에서</strong> 확인하세요.
+            온도 조절 주전자는 목표 온도에 맞추면 돼요. 끓인 물을 다른 주전자에
+            옮겨 붓는다면 옮긴 뒤 온도계로 재세요. 같은 시간 동안 식혀도 물의
+            양과 주전자에 따라 온도가 달라져요.
+          </p>
+          <h2>다음 잔은 맛을 보고 조절해요</h2>
+          <p>
+            중배전을 <strong>93°C</strong>로 내렸다고 해볼게요. 신맛이 날카롭고
+            맛이 묽다면 다음 잔은 <strong>95°C</strong>로, 쓴맛이 거칠게 오래
+            남는다면 <strong>91°C</strong>로 내려 비교해 보세요. 단맛과 산미가
+            마음에 들었다면 같은 온도로 한 번 더 내려요.
           </p>
           <p>
-            같은 원두로 다음 잔을 비교할 때는 원두량과 분쇄도를 그대로 두고 물
-            온도처럼 한 가지 조건만 바꿔 보세요.
+            비교할 때는 같은 원두를 쓰고 원두량·분쇄도·물의 양·붓는 방법을
+            그대로 두세요. 한 번에 온도만 1~2°C 바꾸면 어느 쪽이 내 입맛에
+            맞는지 알기 쉬워요.
           </p>
+          <details class="temperature-sources">
+            <summary>시작 온도의 근거 보기</summary>
+            <p>
+              첫 잔의 세 온도는 Doctopus의 푸어오버 가이드에 나온 값이고,
+              Chamberlain Coffee의 배전별 안내 범위에도 들어가요. CAFEC는 자사
+              강배전 핸드드립에서 83°C를 사용해요. 같은 배전에도 원두와 추출법에
+              따라 시작점이 달라지는 예예요.
+            </p>
+            <ul>
+              <li>
+                <a
+                  href="https://doctopuscoffee.com/pages/pour-over-coffee-guide"
+                  >Doctopus · 푸어오버 물 온도</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://chamberlaincoffee.com/blogs/inspiration/how-to-brew-chamberlain-coffee-properly-by-roast-level"
+                  >Chamberlain Coffee · 배전별 추출 가이드</a
+                >
+              </li>
+              <li>
+                <a href="https://sanyo-sangyo.co.jp/brewing/"
+                  >CAFEC · 핸드드립 가이드</a
+                >
+              </li>
+            </ul>
+          </details>
         </article>
         <article data-page="guide/beans" hidden>
           <a class="plain" href="#know">← 커피 알아보기</a>
