@@ -58,6 +58,9 @@ body {
   letter-spacing: -0.045em;
 }
 #coffee-brew-guide header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -77,12 +80,7 @@ body {
   min-height: 44px;
   padding: 2px 4px;
 }
-#coffee-brew-guide .brand {
-  font-weight: 800;
-  color: var(--green);
-  font-size: 20px;
-  letter-spacing: -0.05em;
-}
+
 #coffee-brew-guide header form {
   margin-left: auto;
   display: flex;
@@ -104,36 +102,7 @@ body {
 #coffee-brew-guide main {
   padding: clamp(17px, 3.5vw, 34px);
 }
-#coffee-brew-guide .hero {
-  background: light-dark(#e7e9dc, #30392e);
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  border-radius: 14px;
-  overflow: hidden;
-}
-#coffee-brew-guide .intro {
-  padding: clamp(22px, 4vw, 42px);
-  align-self: center;
-}
-#coffee-brew-guide .intro p {
-  margin: 12px 0 19px;
-}
-#coffee-brew-guide .hero img {
-  width: 100%;
-  height: 100%;
-  max-height: 310px;
-  min-height: 215px;
-  object-fit: cover;
-}
-#coffee-brew-guide .primary {
-  background: var(--green);
-  border: none;
-  color: var(--on);
-  padding: 10px 18px;
-  border-radius: 8px;
-  min-height: 44px;
-  font-weight: 700;
-}
+
 #coffee-brew-guide .section {
   margin-top: 22px;
 }
@@ -175,13 +144,6 @@ body {
   #coffee-brew-guide .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  #coffee-brew-guide .hero {
-    grid-template-columns: 1fr;
-  }
-  #coffee-brew-guide .hero img {
-    height: 150px;
-    min-height: 0;
-  }
 }
 @media (max-width: 460px) {
   #coffee-brew-guide .tile {
@@ -193,7 +155,6 @@ body {
 }
 
 #coffee-brew-guide nav .plain,
-#coffee-brew-guide .brand,
 #coffee-brew-guide [data-catalog] .tile b {
   font-family: "Coffee Menu Myeongjo", "Nanum Myeongjo", "AppleMyungjo", serif;
   font-weight: 700;
@@ -202,38 +163,12 @@ body {
   font-size: 17px;
   letter-spacing: 0.012em;
 }
-#coffee-brew-guide .brand {
-  font-size: 22px;
-}
-#coffee-brew-guide .hero {
-  background: #321b12;
-  color: #fff3dc;
-  grid-template-columns: 1.15fr 1fr;
-}
-#coffee-brew-guide .hero .primary {
-  background: #f1cca0;
-  color: #361c11;
-}
-#coffee-brew-guide .hero .logo-art {
-  display: block;
-  width: 100%;
-  height: clamp(245px, 33vw, 345px);
-  min-height: 0;
-  max-height: none;
-  object-fit: contain;
-  background: #291207;
-}
+
 #coffee-brew-guide [data-catalog] .tile b {
   font-size: 18px;
   color: var(--green);
 }
 @media (max-width: 660px) {
-  #coffee-brew-guide .hero {
-    grid-template-columns: 1fr;
-  }
-  #coffee-brew-guide .hero .logo-art {
-    height: 208px;
-  }
   #coffee-brew-guide nav .plain {
     font-size: 16px;
   }
@@ -250,8 +185,7 @@ body {
   color: inherit;
   text-decoration: none;
 }
-#coffee-brew-guide a.plain,
-#coffee-brew-guide a.primary {
+#coffee-brew-guide a.plain {
   display: inline-flex;
   align-items: center;
 }
@@ -285,4 +219,40 @@ body {
 }
 #coffee-brew-guide [data-page="brew"] > p {
   margin-top: 12px;
+}
+
+#coffee-brew-guide .brand {
+  display: inline-flex;
+  flex: none;
+  border-radius: 9px;
+}
+#coffee-brew-guide .brand img {
+  display: block;
+  width: clamp(48px, 5vw, 60px);
+  height: auto;
+  border-radius: inherit;
+}
+#coffee-brew-guide .channel-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.65;
+  object-fit: cover;
+  object-position: center 56%;
+  border-radius: 12px;
+}
+#coffee-brew-guide .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#coffee-brew-guide #home {
+  scroll-margin-top: 150px;
+}
+@media (max-width: 660px) {
+  #coffee-brew-guide .channel-banner img {
+    aspect-ratio: 4 / 3;
+    object-position: 42% center;
+  }
 }

@@ -10,15 +10,20 @@
     />
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./style.css?v=cafe-banner" />
     <script defer src="./app.js"></script>
   </head>
   <body>
     <div id="coffee-brew-guide" lang="ko">
       <header>
-        <a class="plain brand" href="#home" aria-label="까망커피 홈"
-          >까망커피</a
-        >
+        <a class="brand" href="#home" aria-label="까망커피 홈">
+          <img
+            src="./assets/kkamang-coffee.webp"
+            alt=""
+            width="60"
+            height="60"
+          />
+        </a>
         <nav aria-label="주 메뉴">
           <a class="plain" href="#know">커피 알아보기</a
           ><a class="plain" href="#brew">내 커피 내리기</a>
@@ -33,26 +38,21 @@
         </form>
       </header>
       <main>
-        <section data-page="home">
-          <div class="hero">
-            <div class="intro">
-              <h1>핸드드립,<br />무엇부터 알아볼까?</h1>
-              <p>
-                원두 봉투 읽는 법부터 필터 고르는 법까지.<br />궁금한 항목을
-                골라 보세요.
-              </p>
-              <a class="primary" href="#know">커피 기본 알아보기 →</a>
-            </div>
+        <section data-page="home" id="home">
+          <h1 class="channel-banner">
             <img
-              class="logo-art"
-              width="740"
-              height="740"
-              alt="커피를 내리는 바리스타와 까망커피 간판"
-              src="./assets/kkamang-coffee.webp"
+              src="./assets/countryside-city-banner.webp"
+              width="1920"
+              height="1080"
+              alt="까망커피 · 한 잔씩 배우는 핸드드립. 들판 옆 시골 카페와 창가에 손님이 모인 도시 카페 사이로 커피를 내리는 그림."
+              fetchpriority="high"
             />
-          </div>
+          </h1>
           <div class="section">
-            <h2>커피 알아보기</h2>
+            <div class="section-heading">
+              <h2>커피 알아보기</h2>
+              <a class="plain" href="#know">전체 보기 →</a>
+            </div>
             <div class="grid">
               <a class="tile" href="#guide/water"
                 ><b>물 온도 ↗</b><small>몇 도로 물을 준비할까?</small></a
