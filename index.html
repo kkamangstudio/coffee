@@ -12,7 +12,7 @@
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
     <link rel="stylesheet" href="./style.css?v=brew" />
     <script defer src="./app.js?v=pour-guide"></script>
-    <script defer src="./brew.js?v=brew"></script>
+    <script defer src="./brew.js?v=dv02"></script>
   </head>
   <body>
     <div id="coffee-brew-guide" lang="ko">
@@ -899,7 +899,7 @@
                     <dd data-brew-temp></dd>
                   </div>
                   <div>
-                    <dt>원두 / 총 물</dt>
+                    <dt>원두 / 주입할 물</dt>
                     <dd data-brew-doses></dd>
                   </div>
                 </dl>
@@ -909,6 +909,10 @@
                 <ol class="brew-pours" data-brew-pours></ol>
                 <h3>추출 끝</h3>
                 <p data-brew-finish></p>
+                <div data-brew-dilution hidden>
+                  <h3>추출 후 물 더하기</h3>
+                  <p></p>
+                </div>
                 <details class="guide-sources">
                   <summary>이 레시피의 근거</summary>
                   <p data-brew-basis></p>
@@ -925,6 +929,16 @@
                 <li>
                   <button type="button" data-brew-example>
                     카페 칼디 + 웨이브 185 · 이어 붓기
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-brew-example>
+                    피나 콜라다 + HG10a·DV02 · 나눠 붓기
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-brew-example>
+                    예가체프 G2 + HG10a·DV02 · 나눠 붓기
                   </button>
                 </li>
               </ul>

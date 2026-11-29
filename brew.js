@@ -8,12 +8,15 @@
     bean: {
       light: "약배전 원두 · 기본 레시피",
       cafeKaldi: "칼디스 카페 칼디 블렌드",
+      pinaColada: "커넥츠커피 콜롬비아 피나 콜라다",
+      yirgacheffeG2: "에센티아팩토리 에티오피아 예가체프 G2",
       other: "그 밖의 원두",
     },
     grinder: {
       encore: "바라짜 Encore",
       encoreEsp: "바라짜 Encore ESP",
       c40: "코만단테 C40 · 기본 축",
+      hg10a: "와블리스 HG10a",
       other: "그 밖의 그라인더",
     },
     dripper: {
@@ -22,6 +25,7 @@
       kalita102: "칼리타 102-D",
       wave155: "칼리타 웨이브 155",
       wave185: "칼리타 웨이브 185",
+      dv02: "빈플러스 DV02 트라이탄 12각",
     },
     technique: {
       pulse: "뜸들이기 + 나눠 붓기",
@@ -35,9 +39,20 @@
     kalita102: { kalitaPaper102: "칼리타 102 종이필터" },
     wave155: { wavePaper155: "칼리타 웨이브 155 종이필터" },
     wave185: { wavePaper185: "칼리타 웨이브 185 종이필터" },
+    dv02: { wavePaper185: "웨이브 185 종이필터" },
   };
 
-  // Public recipes match all four brewing inputs. Grinder settings match a model within that recipe.
+  const hg10aGrindSource = [
+    "와블리스 · HG10a 핸드드립 분쇄 기준",
+    "https://ecimg.cafe24img.com/pg174b97980334049/rlatjfk2/web/upload/NNEditor/20260619/32b29c9c334c56652a0afede0feb73fb.jpg",
+  ];
+  const dv02Source = [
+    "빈플러스 · 트라이탄 웨이브 185 규격",
+    "https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003983",
+  ];
+  const hg10aSetting = "영점에서 굵게 72클릭";
+
+  // A grinder restriction applies when the starting values were prepared for that model.
   const recipes = [
     {
       bean: "light",
@@ -140,6 +155,108 @@
         ],
       ],
     },
+    {
+      bean: "pinaColada",
+      grinder: "hg10a",
+      dripper: "dv02",
+      filter: "wavePaper185",
+      technique: "pulse",
+      exampleGrinder: "hg10a",
+      coffeeGrams: 15,
+      waterGrams: 240,
+      temperature: "92°C",
+      settings: { hg10a: hg10aSetting },
+      pours: [
+        {
+          when: "0:00",
+          title: "뜸들이기",
+          grams: 45,
+          instruction:
+            "첫 물이 가루에 닿을 때 타이머를 시작해요. 가루 전체를 적시고 35초까지 기다려요.",
+        },
+        {
+          when: "0:35",
+          title: "첫 번째 붓기",
+          grams: 95,
+          instruction:
+            "가운데에서 가는 물줄기로 작은 원을 그려요. 물이 종이 벽에 직접 닿지 않게 가루 위에 부어요.",
+        },
+        {
+          when: "가루 표면이 보이면",
+          title: "마지막 붓기",
+          grams: 100,
+          instruction:
+            "앞서 부은 물이 내려가 가루 표면이 드러나기 시작하면 같은 방식으로 부어요.",
+        },
+      ],
+      finish:
+        "가루 위의 물이 사라지고 아래로 뜸하게 한 방울씩 떨어지면 드리퍼를 들어 올려요. 뜸 시작부터 2분 20초~3분을 첫 비교 기준으로 삼아요.",
+      basis:
+        "92°C와 240g 분할 주입은 이 조합에서 비교할 까망커피의 첫 잔 설정이에요. 분쇄는 와블리스의 일반 핸드드립 시작값인 영점에서 굵게 72클릭(한 바퀴 반)을 적용했어요.",
+      sources: [
+        [
+          "커넥츠커피 · 콜롬비아 피나 콜라다 원두 정보",
+          "https://www.connectscoffee.com/30/?idx=479",
+        ],
+        hg10aGrindSource,
+        dv02Source,
+      ],
+    },
+    {
+      bean: "yirgacheffeG2",
+      grinder: "hg10a",
+      dripper: "dv02",
+      filter: "wavePaper185",
+      technique: "pulse",
+      exampleGrinder: "hg10a",
+      coffeeGrams: 20,
+      waterGrams: 190,
+      temperature: "90°C",
+      settings: { hg10a: hg10aSetting },
+      pours: [
+        {
+          when: "0:00",
+          title: "뜸들이기",
+          grams: 40,
+          instruction:
+            "타이머를 시작하고 마른 가루가 남지 않게 고루 적셔요. 30초까지 기다려요.",
+        },
+        {
+          when: "0:30",
+          title: "첫 번째 붓기",
+          grams: 60,
+          instruction:
+            "가운데에서 바깥으로 원을 넓혔다가 다시 가운데로 돌아와요. 물줄기는 가루 위에 두세요.",
+        },
+        {
+          when: "물이 거의 빠지면",
+          title: "두 번째 붓기",
+          grams: 50,
+          instruction: "가루 표면이 보이기 시작하면 같은 방식으로 부어요.",
+        },
+        {
+          when: "물이 거의 빠지면",
+          title: "마지막 붓기",
+          grams: 40,
+          instruction:
+            "물높이가 다시 가루 표면 가까이 내려오면 마지막 물을 부어요.",
+        },
+      ],
+      finish:
+        "물이 거의 빠지면 드리퍼를 들어 올려요. 전자책의 기본 기준은 뜸부터 약 1분 50초 이내에 원액 약 100mL를 받는 거예요.",
+      dilution:
+        "서버에 받은 원액에 뜨거운 물 100mL를 먼저 더하고 맛을 봐요. 진하면 조금씩 더해 농도를 맞춰요.",
+      basis:
+        "에센티아팩토리의 핸드드립 전자책 10~11쪽, 15~19쪽을 참고했어요. 시티 배전 권장 범위 89~92°C에서 90°C를 골랐고, 뜸 30초와 HG10a 영점에서 굵게 72클릭(한 바퀴 반)을 이 조합의 첫 잔 설정으로 잡았어요.",
+      sources: [
+        [
+          "에센티아팩토리 · 예가체프 G2 원두 및 전자책 안내",
+          "https://essentiafactory.com/product/%EC%97%90%ED%8B%B0%EC%98%A4%ED%94%BC%EC%95%84-%EC%98%88%EA%B0%80%EC%B2%B4%ED%94%84-g2-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/39/",
+        ],
+        hg10aGrindSource,
+        dv02Source,
+      ],
+    },
   ];
 
   function addOptions(select, options) {
@@ -180,10 +297,12 @@
 
   function showRecipe() {
     const selected = Object.fromEntries(new FormData(form));
-    const recipe = recipes.find((entry) =>
-      ["bean", "dripper", "filter", "technique"].every(
-        (key) => entry[key] === selected[key],
-      ),
+    const recipe = recipes.find(
+      (entry) =>
+        (!entry.grinder || entry.grinder === selected.grinder) &&
+        ["bean", "dripper", "filter", "technique"].every(
+          (key) => entry[key] === selected[key],
+        ),
     );
     details.hidden = !recipe;
     if (!recipe) {
@@ -218,6 +337,9 @@
       "g을 담아 평평하게 정리해요. 저울을 0g으로 맞추고 타이머를 준비해요.";
     renderPours(brew);
     result.querySelector("[data-brew-finish]").textContent = brew.finish;
+    const dilution = result.querySelector("[data-brew-dilution]");
+    dilution.hidden = !brew.dilution;
+    dilution.querySelector("p").textContent = brew.dilution ?? "";
     result.querySelector("[data-brew-basis]").textContent = brew.basis;
     result.querySelector("[data-brew-sources]").replaceChildren(
       ...brew.sources.map(([title, url]) => {
