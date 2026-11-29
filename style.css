@@ -391,15 +391,15 @@ body {
   font-size: 26px;
   color: var(--green);
 }
-#coffee-brew-guide .temperature-sources {
+#coffee-brew-guide .guide-sources {
   margin-top: 20px;
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
-#coffee-brew-guide .temperature-sources summary {
+#coffee-brew-guide .guide-sources summary {
   cursor: pointer;
 }
-#coffee-brew-guide .temperature-sources a {
+#coffee-brew-guide .guide-sources a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -414,4 +414,23 @@ body {
     gap: 8px;
     padding: 6px 12px;
   }
+}
+
+#coffee-brew-guide .taste-choices {
+  margin-block: 16px 24px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+}
+#coffee-brew-guide .taste-choices p {
+  margin: 0;
+  padding: 12px 0;
+}
+#coffee-brew-guide .taste-choices p + p {
+  border-top: 1px solid var(--line);
+}
+#coffee-brew-guide .taste-choices strong {
+  display: block;
+  color: var(--green);
 }
