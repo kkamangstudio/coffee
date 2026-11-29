@@ -11,9 +11,9 @@ function renderSearch(query) {
   results.replaceChildren();
   const words = query.trim().split(/\s+/).map(normalize).filter(Boolean);
   for (const guide of guides) {
-    const parts = [...guide.querySelectorAll("h1,h2,p")].map(
-      (node) => node.textContent,
-    );
+    const parts = [
+      ...guide.querySelectorAll("h1,h2,p,figcaption,caption,tr"),
+    ].map((node) => node.textContent);
     const text = normalize(parts.join(" "));
     if (!words.length || !words.every((word) => text.includes(word))) continue;
     const link = document.createElement("a");

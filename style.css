@@ -434,3 +434,60 @@ body {
   display: block;
   color: var(--green);
 }
+#coffee-brew-guide .pour-steps {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-variant-numeric: tabular-nums;
+}
+#coffee-brew-guide .pour-steps caption {
+  text-align: left;
+  color: var(--dim);
+  padding-bottom: 8px;
+}
+#coffee-brew-guide .pour-steps :is(th, td) {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+#coffee-brew-guide .pour-steps th:first-child {
+  text-align: left;
+}
+#coffee-brew-guide .pour-steps thead {
+  background: var(--card);
+}
+#coffee-brew-guide .pour-position {
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#coffee-brew-guide .pour-position figcaption {
+  grid-column: 1 / -1;
+  color: var(--dim);
+}
+#coffee-brew-guide .pour-position div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+  text-align: center;
+}
+#coffee-brew-guide .pour-position b {
+  display: block;
+}
+#coffee-brew-guide .pour-position span {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 5px;
+  border: 4px double #f2d7b2;
+  border-radius: 50%;
+  background: #533820;
+  color: #fff1dc;
+  font: 34px/1 system-ui;
+}
+#coffee-brew-guide .pour-position div:last-child span {
+  font-size: 16px;
+}
