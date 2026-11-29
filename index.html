@@ -10,8 +10,8 @@
     />
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
-    <link rel="stylesheet" href="./style.css?v=cafe-banner" />
-    <script defer src="./app.js"></script>
+    <link rel="stylesheet" href="./style.css?v=sidebar" />
+    <script defer src="./app.js?v=sidebar"></script>
   </head>
   <body>
     <div id="coffee-brew-guide" lang="ko">
@@ -25,8 +25,16 @@
           />
         </a>
         <nav aria-label="주 메뉴">
-          <a class="plain" href="#know">커피 알아보기</a
-          ><a class="plain" href="#brew">내 커피 내리기</a>
+          <a class="plain" href="#know">커피 알아보기</a>
+          <ul class="guide-links">
+            <li><a href="#guide/water">물 온도</a></li>
+            <li><a href="#guide/beans">원두</a></li>
+            <li><a href="#guide/technique">추출 기법</a></li>
+            <li><a href="#guide/grinder">그라인더</a></li>
+            <li><a href="#guide/dripper">드리퍼</a></li>
+            <li><a href="#guide/filter">필터</a></li>
+          </ul>
+          <a class="plain" href="#brew">내 커피 내리기</a>
         </nav>
         <form role="search">
           <input
@@ -38,19 +46,19 @@
         </form>
       </header>
       <main>
+        <div class="channel-banner">
+          <img
+            src="./assets/countryside-city-banner.webp"
+            width="1920"
+            height="1080"
+            alt="까망커피 · 한 잔씩 배우는 핸드드립. 들판 옆 시골 카페와 창가에 손님이 모인 도시 카페 사이로 커피를 내리는 그림."
+            fetchpriority="high"
+          />
+        </div>
         <section data-page="home" id="home">
-          <h1 class="channel-banner">
-            <img
-              src="./assets/countryside-city-banner.webp"
-              width="1920"
-              height="1080"
-              alt="까망커피 · 한 잔씩 배우는 핸드드립. 들판 옆 시골 카페와 창가에 손님이 모인 도시 카페 사이로 커피를 내리는 그림."
-              fetchpriority="high"
-            />
-          </h1>
           <div class="section">
             <div class="section-heading">
-              <h2>커피 알아보기</h2>
+              <h1>커피 알아보기</h1>
               <a class="plain" href="#know">전체 보기 →</a>
             </div>
             <div class="grid">

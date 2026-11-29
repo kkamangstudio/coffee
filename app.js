@@ -46,9 +46,11 @@ function renderPage(moveFocus = false) {
     searchField.value = new URLSearchParams(params).get("q") || "";
     renderSearch(searchField.value);
   }
-  const section = current.matches("article") ? "know" : current.dataset.page;
   for (const link of site.querySelectorAll("nav a, .brand")) {
-    if (link.hash === "#" + section) link.setAttribute("aria-current", "page");
+    if (link.hash === "#" + current.dataset.page)
+      link.setAttribute("aria-current", "page");
+    else if (current.matches("article") && link.hash === "#know")
+      link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
   const heading = current.querySelector("h1");
