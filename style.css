@@ -262,8 +262,16 @@ body {
 #coffee-brew-guide .section {
   margin-top: 0;
 }
-#coffee-brew-guide .section-heading h1 {
+#coffee-brew-guide .section-heading :is(h1, h2) {
   font-size: 1.65rem;
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+}
+#coffee-brew-guide .home-recipes {
+  margin-bottom: 22px;
+}
+#coffee-brew-guide .home-recipes .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 #coffee-brew-guide nav a[aria-current="location"] {
   font-weight: 800;
