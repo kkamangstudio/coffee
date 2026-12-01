@@ -55,9 +55,9 @@ const brewPage = (() => {
     wave185: "wave",
     dv02: "wave",
   };
-  const assistNames = {
-    vertical: "빈플러스 V(D)형 · 하리오용",
-    wave: "빈플러스 W형 · 웨이브용",
+  const assists = {
+    vertical: { name: "빈플러스 V(D)형 · 하리오용", pourTime: "약 1분 10초" },
+    wave: { name: "빈플러스 W형 · 웨이브용", pourTime: "약 1분 50초" },
   };
 
   const hg10aGrindSource = [
@@ -482,13 +482,27 @@ const brewPage = (() => {
     const assist = compatibleAssists[dripper];
     const assistSelect = form.elements.assist;
     assistSelect.replaceChildren(new Option("사용 안 함", ""));
-    if (assist) assistSelect.add(new Option(assistNames[assist], assist));
+    if (assist) assistSelect.add(new Option(assists[assist].name, assist));
     assistSelect.disabled = !assist;
     page.querySelector("[data-assist-help]").textContent = assist
       ? "직접 부을 때는 ‘사용 안 함’을 고르세요."
       : dripper
         ? "이 드리퍼에 공개된 호환 어시스트 정보가 없어요."
         : "드리퍼를 고르면 맞는 어시스트가 표시돼요.";
+  }
+
+  function updateTechnique() {
+    const usingAssist = Boolean(form.elements.assist.value);
+    const technique = form.elements.technique;
+    technique.disabled = usingAssist;
+    technique.parentElement.hidden = usingAssist;
+    form.querySelector("[data-assist-technique]").hidden = !usingAssist;
+    const submit = form.querySelector("button[type='submit']");
+    submit.formNoValidate = usingAssist;
+    submit.textContent = usingAssist
+      ? "어시스트 추출 순서 보기"
+      : "내 조합 레시피 보기";
+    return usingAssist;
   }
 
   function renderIllustration(container, illustration) {
@@ -527,11 +541,14 @@ const brewPage = (() => {
 
   function showRecipe() {
     const selected = Object.fromEntries(new FormData(form));
-    assistDetails.hidden = !selected.assist;
-    if (selected.assist) {
+    const assist = assists[selected.assist];
+    assistDetails.hidden = !assist;
+    if (assist) {
       details.hidden = true;
-      status.textContent = "이 어시스트 조합으로 공개된 레시피가 아직 없어요.";
-      assistDetails.querySelector("h3").textContent = assistNames[selected.assist];
+      status.textContent = "빈플러스 설명서 · 1인분 기본 추출법";
+      assistDetails.querySelector("h3").textContent = assist.name;
+      assistDetails.querySelector("[data-assist-pour-time]").textContent =
+        assist.pourTime;
       return;
     }
     const recipe = recipes.find(
@@ -612,6 +629,7 @@ const brewPage = (() => {
     form.elements.grinder.value = exampleGrinder;
     form.elements.dripper.value = dripper;
     updateEquipment();
+    updateTechnique();
     form.elements.filter.value = filter;
     form.elements.technique.value = technique;
     form.requestSubmit();
@@ -626,6 +644,10 @@ const brewPage = (() => {
   form.addEventListener("change", (event) => {
     clearRecipeLink();
     if (event.target === form.elements.dripper) updateEquipment();
+    if (updateTechnique()) {
+      showRecipe();
+      return;
+    }
     details.hidden = true;
     assistDetails.hidden = true;
     status.textContent = "조합을 고르고 ‘내 조합 레시피 보기’를 눌러 주세요.";

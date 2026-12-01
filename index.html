@@ -11,7 +11,7 @@
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
     <link rel="stylesheet" href="./style.css?v=drip-assist" />
-    <script defer src="./brew.js?v=doha-v60-139-155"></script>
+    <script defer src="./brew.js?v=assist-brew-method"></script>
     <script defer src="./app.js?v=recipe-search"></script>
   </head>
   <body>
@@ -905,7 +905,7 @@
             물구멍은 18개예요.
           </p>
           <p>
-            <a href="#brew">내 커피 내리기에서 드리퍼와 어시스트 고르기 →</a>
+            <a href="#brew">드리퍼와 어시스트를 골라 1인분 추출 순서 보기 →</a>
           </p>
           <details class="guide-sources">
             <summary>제조사 안내</summary>
@@ -971,10 +971,16 @@
                 <span data-assist-help>드리퍼를 고르면 맞는 어시스트가 표시돼요.</span>
                 <a href="#guide/assist">어시스트 가이드</a>
               </small>
-              <label for="brew-technique">추출 기법</label>
-              <select name="technique" id="brew-technique" required>
-                <option value="">추출 기법 선택</option>
-              </select>
+              <div>
+                <label for="brew-technique">추출 기법</label>
+                <select name="technique" id="brew-technique" required>
+                  <option value="">추출 기법 선택</option>
+                </select>
+              </div>
+              <div data-assist-technique hidden>
+                <h3>추출 기법</h3>
+                <p>어시스트로 두 번 붓기</p>
+              </div>
               <button class="brew-submit" type="submit">
                 내 조합 레시피 보기
               </button>
@@ -990,9 +996,73 @@
               </p>
               <div data-brew-assist hidden>
                 <h3></h3>
+                <p class="brew-muted">
+                  설명서의 공통 기준이에요. 원두·그라인더별 분쇄 눈금과
+                  실제 추출 시간은 조합에 따라 확인해 주세요.
+                </p>
+                <dl class="brew-values">
+                  <div>
+                    <dt>원두</dt><dd>20g</dd>
+                  </div>
+                  <div>
+                    <dt>붓기 전 물 온도</dt><dd>100°C</dd>
+                  </div>
+                  <div>
+                    <dt>총 주입량</dt><dd>200mL</dd>
+                  </div>
+                </dl>
+                <ol class="brew-pours">
+                  <li>
+                    <span>준비</span>
+                    <div>
+                      <strong>가루를 담고 어시스트 올리기</strong>
+                      <p>
+                        평소 핸드드립보다 조금 곱게 간 원두를 필터에 담고
+                        표면을 고르게 펴요. 어시스트를 드리퍼 위에 수평으로
+                        올려요.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>0:00</span>
+                    <div>
+                      <strong>뜸들이기</strong>
+                      <span data-pour-grams>이번 50mL · 누적 50mL</span>
+                      <p>
+                        어시스트의 50mL 눈금까지 부어요. 어시스트 안의
+                        물이 다 내려가면 다음 단계로 가요. 설명서 기준 약
+                        50초예요.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>뜸 물이 빠지면</span>
+                    <div>
+                      <strong>두 번째 붓기</strong>
+                      <span data-pour-grams>이번 150mL · 누적 200mL</span>
+                      <p>
+                        어시스트에 물 150mL를 천천히 부어요. 이 물이
+                        내려가는 데 걸리는 설명서의 참고 시간은
+                        <strong data-assist-pour-time></strong>예요.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>물이 다 빠지면</span>
+                    <div>
+                      <strong>추출 마치기</strong>
+                      <p>
+                        드리퍼를 들어내고 맛을 봐요. 진하게 느껴지면 받은
+                        커피에 물을 조금씩 더해요.
+                      </p>
+                    </div>
+                  </li>
+                </ol>
                 <p>
-                  필터와 원두를 준비한 드리퍼 위에 어시스트를 수평으로
-                  올리고, 사용할 주입 단계의 물을 어시스트에 부어요.
+                  <a
+                    href="https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003482"
+                    >빈플러스 제품 설명서</a
+                  >
                 </p>
                 <p><a href="#guide/assist">타입별 사용법과 호환 드리퍼 보기</a></p>
               </div>
