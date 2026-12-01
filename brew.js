@@ -7,7 +7,8 @@ const brewPage = (() => {
   const assistDetails = result.querySelector("[data-brew-assist]");
   const choices = {
     bean: {
-      light: "약배전 원두 · 기본 레시피",
+      light: "약배전 원두",
+      mediumDark: "중·강배전 원두",
       cafeKaldi: "칼디스 카페 칼디 블렌드",
       pinaColada: "커넥츠커피 콜롬비아 피나 콜라다",
       yirgacheffeG2: "에센티아팩토리 에티오피아 예가체프 G2",
@@ -18,6 +19,7 @@ const brewPage = (() => {
       encore: "바라짜 Encore",
       encoreEsp: "바라짜 Encore ESP",
       c40: "코만단테 C40 · 기본 축",
+      ek43s: "말코닉 EK43S",
       hg10a: "와블리스 HG10a",
       other: "그 밖의 그라인더",
     },
@@ -33,6 +35,8 @@ const brewPage = (() => {
       pulse: "뜸들이기 + 나눠 붓기",
       continuous: "뜸들이기 + 한 번에 이어 붓기",
       center: "센터푸어 · 가운데에 붓기",
+      doha139: "도하커피 정드립 1·3·9",
+      doha155: "도하커피 정드립 1·5·5",
     },
   };
   const compatibleFilters = {
@@ -65,15 +69,19 @@ const brewPage = (() => {
     "https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003983",
   ];
   const hg10aSetting = "영점에서 굵게 72클릭";
-  const dv02Illustrations = {
-    bloom: "웨이브 필터 안에서 고르게 젖고 기포가 올라온 커피 가루",
-    "first-pour": "가는 물줄기가 종이 벽 안쪽의 커피 가루에 닿는 모습",
-    "second-pour": "서버에 커피가 모이는 동안 드리퍼에 다음 물을 붓는 모습",
-    "pina-colada-center-pour":
+  const illustrations = {
+    "dv02-bloom": "웨이브 필터 안에서 고르게 젖고 기포가 올라온 커피 가루",
+    "dv02-first-pour": "가는 물줄기가 종이 벽 안쪽의 커피 가루에 닿는 모습",
+    "dv02-second-pour": "서버에 커피가 모이는 동안 드리퍼에 다음 물을 붓는 모습",
+    "dv02-pina-colada-center-pour":
       "가는 물줄기가 빈플러스 DV02의 원두층 한가운데에 닿는 모습",
-    "finish-pour":
+    "dv02-finish-pour":
       "가루 표면이 드러나고 드리퍼 아래로 커피가 한 방울씩 떨어지는 모습",
-    dilute: "드리퍼를 옆에 내려놓고 서버에 담긴 커피에 뜨거운 물을 더하는 모습",
+    "dv02-dilute": "드리퍼를 옆에 내려놓고 서버에 담긴 커피에 뜨거운 물을 더하는 모습",
+    "doha-v60-dry": "눈금 서버 위에 투명 V60을 올리고 마른 필터에 원두를 담은 모습",
+    "doha-v60-wet": "종이 벽을 피해 원두층 바깥쪽을 적시는 가는 물줄기",
+    "doha-v60-center": "투명 V60 원두층의 가운데에 가까이 붓는 물줄기",
+    "doha-v60-dilute": "드리퍼를 치우고 서버에 담긴 원액에 물을 더하는 모습",
   };
   const essentiaDrip = {
     grinder: "hg10a",
@@ -89,7 +97,7 @@ const brewPage = (() => {
         when: "0:00",
         title: "뜸들이기",
         grams: 40,
-        illustration: "bloom",
+        illustration: "dv02-bloom",
         instruction:
           "타이머를 시작하고 마른 가루가 남지 않게 고루 적셔요. 30초까지 기다려요.",
       },
@@ -97,7 +105,7 @@ const brewPage = (() => {
         when: "0:30",
         title: "첫 번째 붓기",
         grams: 60,
-        illustration: "first-pour",
+        illustration: "dv02-first-pour",
         instruction:
           "가운데에서 바깥으로 원을 넓혔다가 다시 가운데로 돌아와요. 물줄기는 가루 위에 두세요.",
       },
@@ -105,25 +113,146 @@ const brewPage = (() => {
         when: "물이 거의 빠지면",
         title: "두 번째 붓기",
         grams: 50,
-        illustration: "second-pour",
+        illustration: "dv02-second-pour",
         instruction: "가루 표면이 보이기 시작하면 같은 방식으로 부어요.",
       },
       {
         when: "물이 거의 빠지면",
         title: "마지막 붓기",
         grams: 40,
-        illustration: "second-pour",
+        illustration: "dv02-second-pour",
         instruction:
           "물높이가 다시 가루 표면 가까이 내려오면 마지막 물을 부어요.",
       },
     ],
     finish:
       "물이 거의 빠지면 드리퍼를 들어 올려요. 전자책의 기본 기준은 뜸부터 약 1분 50초 이내에 원액 약 100mL를 받는 거예요.",
-    finishIllustration: "finish-pour",
+    finishIllustration: "dv02-finish-pour",
     dilution:
       "서버에 받은 원액에 뜨거운 물 100mL를 먼저 더하고 맛을 봐요. 진하면 조금씩 더해 농도를 맞춰요.",
-    dilutionIllustration: "dilute",
+    dilutionIllustration: "dv02-dilute",
   };
+
+  const dohaMethods = [
+    {
+      technique: "doha139",
+      id: "doha-139",
+      title: "도하커피 1·3·9 · 중·강배전",
+      bean: "mediumDark",
+      temperature: "92°C",
+      bloomSeconds: 30,
+      extractRatio: 3,
+      hotRatio: 9,
+      iceMinRatio: 1.5,
+      finalPour: "2:40~2:50 무렵",
+      cardTime: 2663,
+    },
+    {
+      technique: "doha155",
+      id: "doha-155",
+      title: "도하커피 1·5·5 · 약배전",
+      bean: "light",
+      temperature: "94~96°C",
+      bloomSeconds: 50,
+      extractRatio: 5,
+      hotRatio: 5,
+      iceMinRatio: 1,
+      finalPour: "2:50 무렵",
+      cardTime: 2675,
+    },
+  ];
+  const dohaCombinations = [
+    { suffix: "v60", dripper: "v60_01", filter: "v60Paper01", coffeeGrams: 15 },
+    { suffix: "dv02", dripper: "dv02", filter: "wavePaper185", coffeeGrams: 30 },
+  ];
+
+  function dohaRecipe(method, { suffix, dripper, filter, coffeeGrams }) {
+    const withV60 = dripper === "v60_01";
+    const lightRoast = method.bean === "light";
+    const extractMl = coffeeGrams * method.extractRatio;
+    const centerIllustration = withV60 ? "doha-v60-center" : undefined;
+    const settings = { hg10a: "영점에서 굵게 60클릭" };
+    if (withV60) {
+      settings.c40 = "기본 축 19~20클릭";
+      settings.ek43s = "11~12";
+    }
+
+    return {
+      id: method.id + "-" + suffix,
+      title: method.title,
+      bean: method.bean,
+      dripper,
+      filter,
+      technique: method.technique,
+      grinder: withV60 ? undefined : "hg10a",
+      exampleGrinder: "hg10a",
+      coffeeGrams,
+      extractMl,
+      temperature: method.temperature,
+      grind: "약 950µm ±100µm",
+      settings,
+      prep:
+        `눈금이 있는 서버 위에 드리퍼를 올려요. 마른 필터에 원두 ${coffeeGrams}g을 담아 평평하게 펴고 저울을 0g에 맞춰요. 뜸을 들인 뒤에는 서버에 모이는 양을 보고 진행해요. 본 추출의 회차별 주입량과 총 주입량은 정해져 있지 않아요.`,
+      prepIllustration: withV60 ? "doha-v60-dry" : undefined,
+      pours: [
+        {
+          when: "타이머 시작 전",
+          title: "뜸물이 다 들어간 뒤 타이머 켜기",
+          grams: coffeeGrams,
+          instruction:
+            (lightRoast
+              ? "가는 물줄기로 바깥쪽 가루까지 적셔요. 필터 벽에 직접 붓는 동작은 피해요."
+              : "가는 물줄기로 가루를 천천히 적셔요.") +
+            ` 준비한 뜸물을 다 부으면 타이머를 켜고 ${method.bloomSeconds}초 기다려요.`,
+          illustration: withV60 && lightRoast ? "doha-v60-wet" : centerIllustration,
+        },
+        {
+          when: "0:" + method.bloomSeconds,
+          title: "가운데에 조금씩 붓기",
+          quantity: "서버 · 1:30 전후 첫 방울 참고",
+          instruction:
+            "포트 주둥이를 원두 가까이 낮추고 가운데에 조금씩 부어요. 원액이 떨어지기 시작하면 물줄기를 서서히 늘려요. 신선한 원두는 첫 방울이 늦어질 수 있어요.",
+          illustration: centerIllustration,
+        },
+        {
+          when: "1:30 무렵부터",
+          title: "가운데로 붓는 양 늘리기",
+          quantity: lightRoast
+            ? "서버 · 추출액이 조금씩 늘어나는지 확인"
+            : `서버 · 2:30 무렵 약 ${coffeeGrams * 2}mL 참고`,
+          instruction:
+            "원두층이 크게 무너지지 않게 가운데 위주로 조금씩 더 부어요. 서버 눈금을 살피다가 마지막 붓기로 넘어가요.",
+          illustration: centerIllustration,
+        },
+        {
+          when: method.finalPour,
+          title: "마지막 중앙 붓기",
+          quantity: `서버 · 원액 ${extractMl}mL 목표`,
+          instruction:
+            "가운데 가까이에서 물줄기를 조금 굵게 해 수위를 올려요. 서버 눈금으로 원액량을 확인해요.",
+          illustration: centerIllustration,
+        },
+      ],
+      finish: `서버 눈금이 ${extractMl}mL에 닿으면 드리퍼를 바로 들어내요.`,
+      dilution:
+        `핫은 따뜻한 물 ${coffeeGrams * method.hotRatio}g을 원액에 더해요. 아이스는 물 ${coffeeGrams * method.iceMinRatio}~${coffeeGrams * 2}g을 섞은 뒤 얼음을 채운 잔에 따라요.`,
+      dilutionIllustration: "doha-v60-dilute",
+      basis:
+        (withV60
+          ? "영상 카드의 15g 예시를 1인용 V60과 전용 필터에 적용했어요. 원본 분쇄 기준은 코만단테 19~20클릭, EK43S 11~12, 참고 입도 약 950µm ±100µm예요. "
+          : "영상 카드의 30g 환산과 칼리타 웨이브 적용에 관한 제작자 답글을 바탕으로 DV02와 웨이브 185에 적용한 시험 조합이에요. ") +
+        "HG10a 60클릭은 와블리스 분쇄 그래프를 참고해 잡은 첫 잔 시험값이에요.",
+      sources: [
+        ["양지원 브루잉 다이어리 · 도하커피 레시피 카드", "https://www.youtube.com/watch?v=OuyH0SSzqsg&t=" + method.cardTime + "s"],
+        ["양지원 · 입도 안내 댓글", "https://www.youtube.com/watch?v=OuyH0SSzqsg&lc=UgxuSTwqbN-9AYvdcC54AaABAg"],
+        hg10aGrindSource,
+        ...(withV60 ? [] : [
+          ["양지원 · 웨이브 적용 답글", "https://www.youtube.com/watch?v=OuyH0SSzqsg&lc=UgwkAsYy3JJKvybUpuF4AaABAg"],
+          dv02Source,
+        ]),
+      ],
+    };
+  }
 
   // A grinder restriction applies when the starting values were prepared for that model.
   const recipes = [
@@ -247,7 +376,7 @@ const brewPage = (() => {
           when: "0:00",
           title: "뜸들이기",
           grams: 45,
-          illustration: "bloom",
+          illustration: "dv02-bloom",
           instruction:
             "첫 물이 가루에 닿을 때 타이머를 시작해요. 가루 전체를 적시고 35초까지 기다려요.",
         },
@@ -255,7 +384,7 @@ const brewPage = (() => {
           when: "0:35",
           title: "첫 번째 붓기",
           grams: 95,
-          illustration: "first-pour",
+          illustration: "dv02-first-pour",
           instruction:
             "가운데에서 가는 물줄기로 작은 원을 그려요. 물이 종이 벽에 직접 닿지 않게 가루 위에 부어요.",
         },
@@ -263,14 +392,14 @@ const brewPage = (() => {
           when: "가루 표면이 보이면",
           title: "마지막 붓기",
           grams: 100,
-          illustration: "pina-colada-center-pour",
+          illustration: "dv02-pina-colada-center-pour",
           instruction:
             "앞서 부은 물이 내려가 가루 표면이 보이기 시작하면, 가는 물줄기를 원두층 가운데에 두고 저울이 240g을 가리킬 때까지 부어요.",
         },
       ],
       finish:
         "가루 위의 물이 사라지고 아래로 뜸하게 한 방울씩 떨어지면 드리퍼를 들어 올려요. 뜸 시작부터 2분 20초~3분을 첫 비교 기준으로 삼아요.",
-      finishIllustration: "finish-pour",
+      finishIllustration: "dv02-finish-pour",
       basis:
         "92°C와 240g 분할 주입은 이 조합에서 비교할 까망커피의 첫 잔 설정이에요. 분쇄는 와블리스의 일반 핸드드립 시작값인 영점에서 굵게 72클릭(한 바퀴 반)을 적용했어요.",
       sources: [
@@ -324,6 +453,9 @@ const brewPage = (() => {
         dv02Source,
       ],
     },
+    ...dohaMethods.flatMap((method) =>
+      dohaCombinations.map((combination) => dohaRecipe(method, combination)),
+    ),
   ];
 
   function addOptions(select, options) {
@@ -365,8 +497,8 @@ const brewPage = (() => {
     if (!illustration) return;
 
     const image = document.createElement("img");
-    image.src = "./assets/dv02-" + illustration + ".webp";
-    image.alt = dv02Illustrations[illustration];
+    image.src = "./assets/" + illustration + ".webp";
+    image.alt = illustrations[illustration];
     image.width = 508;
     image.height = 508;
     image.loading = "lazy";
@@ -376,15 +508,15 @@ const brewPage = (() => {
   function renderPours(recipe) {
     let total = 0;
     const rows = recipe.pours.map(
-      ({ when, title, grams, instruction, illustration }) => {
-        total += grams;
+      ({ when, title, grams, quantity, instruction, illustration }) => {
+        if (grams !== undefined) total += grams;
         const row = page
           .querySelector("#brew-pour-row")
           .content.cloneNode(true);
         row.querySelector("[data-pour-when]").textContent = when;
         row.querySelector("[data-pour-title]").textContent = title;
         row.querySelector("[data-pour-grams]").textContent =
-          "이번 +" + grams + "g · 저울 " + total + "g";
+          quantity ?? ("이번 +" + grams + "g · 저울 " + total + "g");
         row.querySelector("p").textContent = instruction;
         renderIllustration(row.firstElementChild, illustration);
         return row;
@@ -440,12 +572,17 @@ const brewPage = (() => {
       ? choices.grinder[selected.grinder]
       : "이 모델의 눈금 자료 없음";
     result.querySelector("[data-brew-temp]").textContent = brew.temperature;
-    result.querySelector("[data-brew-doses]").textContent =
-      brew.coffeeGrams + "g / " + brew.waterGrams + "g";
-    result.querySelector("[data-brew-prep]").textContent =
-      "필터를 헹군 물을 비우고 가루 " +
-      brew.coffeeGrams +
-      "g을 담아 평평하게 정리해요. 저울을 0g으로 맞추고 타이머를 준비해요.";
+    result.querySelector("[data-brew-dose-label]").textContent = brew.extractMl
+      ? "원두 / 서버 목표 원액"
+      : "원두 / 주입할 물";
+    result.querySelector("[data-brew-doses]").textContent = brew.extractMl
+      ? `${brew.coffeeGrams}g / ${brew.extractMl}mL`
+      : `${brew.coffeeGrams}g / ${brew.waterGrams}g`;
+    const prep = result.querySelector("[data-brew-prep]");
+    prep.querySelector("p").textContent =
+      brew.prep ??
+      `필터를 헹군 물을 비우고 가루 ${brew.coffeeGrams}g을 담아 평평하게 정리해요. 저울을 0g으로 맞추고 타이머를 준비해요.`;
+    renderIllustration(prep, brew.prepIllustration);
     renderPours(brew);
     const finish = result.querySelector("[data-brew-finish]");
     finish.querySelector("p").textContent = brew.finish;
@@ -507,9 +644,9 @@ const brewPage = (() => {
   updateEquipment();
 
   return {
-    searchEntries: recipes.map(({ id, bean, beanNote, dripper, grinder }) => ({
+    searchEntries: recipes.map(({ id, title, bean, beanNote, dripper, grinder }) => ({
       href: "#brew?recipe=" + id,
-      title: choices.bean[bean],
+      title: title ?? choices.bean[bean],
       summary: [
         "핸드드립 레시피",
         choices.dripper[dripper],
