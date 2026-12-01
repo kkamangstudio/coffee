@@ -1,6 +1,6 @@
 const site = document.getElementById("coffee-brew-guide");
 const pages = Array.from(site.querySelectorAll("[data-page]"));
-const guides = pages.filter((page) => page.dataset.page.startsWith("guide/"));
+const referencePages = pages.filter((page) => page.matches("article"));
 const searchForm = site.querySelector('form[role="search"]');
 const searchField = searchForm.elements.q;
 const normalize = (text) =>
@@ -28,9 +28,9 @@ function renderSearch(query) {
       results.append(searchTile(href, title, summary));
     }
   }
-  for (const guide of guides) {
+  for (const page of referencePages) {
     const parts = [
-      ...guide.querySelectorAll("h1,h2,p,figcaption,caption,tr"),
+      ...page.querySelectorAll("h1,h2,p,figcaption,caption,tr,.bean-facts dd,.bean-shops li"),
     ].map((node) => node.textContent);
     const text = normalize(parts.join(" "));
     if (!words.length || !words.every((word) => text.includes(word))) continue;
@@ -39,7 +39,7 @@ function renderSearch(query) {
         .slice(1)
         .find((part) => words.some((word) => normalize(part).includes(word))) ||
       parts[1];
-    results.append(searchTile("#" + guide.dataset.page, parts[0], summary));
+    results.append(searchTile("#" + page.dataset.page, parts[0], summary));
   }
   const count = results.childElementCount;
   site.querySelector("[data-count]").textContent = !words.length
@@ -61,6 +61,8 @@ function renderPage(moveFocus = false) {
   for (const link of site.querySelectorAll("nav a, .brand")) {
     if (link.hash === "#" + current.dataset.page)
       link.setAttribute("aria-current", "page");
+    else if (current.dataset.page.startsWith("bean/") && link.hash === "#guide/beans")
+      link.setAttribute("aria-current", "location");
     else if (current.matches("article") && link.hash === "#know")
       link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");

@@ -75,7 +75,7 @@ const brewPage = (() => {
       "브라질산 · EA(에틸아세테이트) 디카페인 · 풀시티 중배전. 판매처는 땅콩, 마카다미아, 다크초콜릿 향미를 소개해요.",
     beanSource: [
       "에센티아팩토리 · 디카페인 브라질 원두 정보",
-      "https://essentiafactory.com/product/detail.html?product_no=73",
+      "https://essentiafactory.com/product/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8-%EB%B8%8C%EB%9D%BC%EC%A7%88-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/73/",
     ],
   };
   const illustrations = {
@@ -474,6 +474,19 @@ const brewPage = (() => {
     ),
   ];
 
+  const profiles = new Map();
+  for (const summary of document.querySelectorAll("[data-recipe-summary]")) {
+    const recipe = recipes.find(({ id }) => id === summary.dataset.recipeSummary);
+    profiles.set(recipe.id, "#" + summary.closest("article").dataset.page);
+    summary.textContent = [
+      choices.dripper[recipe.dripper],
+      compatibleFilters[recipe.dripper][recipe.filter],
+      choices.grinder[recipe.grinder] + " " + recipe.settings[recipe.grinder],
+      "물 " + recipe.temperature,
+      `원두 ${recipe.coffeeGrams}g / 총 주입 ${recipe.waterGrams}g`,
+    ].join(" · ");
+  }
+
   function addOptions(select, options) {
     for (const [value, label] of Object.entries(options)) {
       select.add(new Option(label, value));
@@ -621,6 +634,11 @@ const brewPage = (() => {
     ]
       .filter(Boolean)
       .join(" ");
+    const profile = profiles.get(recipe.id);
+    const profileLink = details.querySelector("[data-brew-bean-profile]");
+    profileLink.hidden = !profile;
+    if (profile) profileLink.href = profile;
+    else profileLink.removeAttribute("href");
     result.querySelector("[data-brew-grind]").textContent =
       setting || brew.grind;
     result.querySelector("[data-brew-grind-note]").textContent = setting

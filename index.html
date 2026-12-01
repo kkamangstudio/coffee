@@ -10,9 +10,9 @@
     />
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
-    <link rel="stylesheet" href="./style.css?v=drip-assist" />
-    <script defer src="./brew.js?v=brazil-decaf-wave-assist"></script>
-    <script defer src="./app.js?v=recipe-search"></script>
+    <link rel="stylesheet" href="./style.css?v=bean-profiles" />
+    <script defer src="./brew.js?v=bean-profiles"></script>
+    <script defer src="./app.js?v=bean-profiles"></script>
   </head>
   <body>
     <div id="coffee-brew-guide" lang="ko">
@@ -224,6 +224,21 @@
         <article data-page="guide/beans" hidden>
           <a class="plain" href="#know">← 커피 알아보기</a>
           <h1>원두</h1>
+          <h2>원두별 정보와 구매처</h2>
+          <div class="grid">
+            <a class="tile" href="#bean/brazil-decaf">
+              <b>디카페인 브라질</b>
+              <small>에센티아팩토리 · 중배전 · 견과와 다크초콜릿</small>
+            </a>
+            <a class="tile" href="#bean/pina-colada">
+              <b>로꼬 시리즈 015 피나 콜라다</b>
+              <small>커넥츠커피 · 중약배전 · 코코넛과 바나나</small>
+            </a>
+            <a class="tile" href="#bean/yirgacheffe-g2">
+              <b>에티오피아 예가체프 G2</b>
+              <small>에센티아팩토리 · 약배전 · 흑설탕과 홍차</small>
+            </a>
+          </div>
           <h2>원두 봉투에서 내 취향을 어떻게 찾을까?</h2>
           <p>
             봉투를 두 개 들고 고민한다면
@@ -325,6 +340,92 @@
                   >Counter Culture Coffee · Big Trouble의 배전과 향미 표기</a
                 >
               </li>
+            </ul>
+          </details>
+        </article>
+        <article data-page="bean/brazil-decaf" hidden>
+          <a class="plain" href="#guide/beans">← 원두 목록</a>
+          <h1>에센티아팩토리 디카페인 브라질</h1>
+          <h2>원두 정보</h2>
+          <dl class="bean-facts">
+            <div><dt>공식 상품명</dt><dd>디카페인 브라질 원두 커피</dd></div>
+            <div><dt>산지</dt><dd>브라질 100%</dd></div>
+            <div><dt>품종·생두 가공법</dt><dd>미확인</dd></div>
+            <div><dt>디카페인 공정</dt><dd>EA(에틸아세테이트)</dd></div>
+            <div><dt>배전</dt><dd>풀시티 · 중배전</dd></div>
+            <div><dt>판매처 향미</dt><dd>땅콩, 마카다미아, 다크초콜릿</dd></div>
+          </dl>
+          <h2>구매처</h2>
+          <ul class="bean-shops">
+            <li><a href="https://essentiafactory.com/product/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8-%EB%B8%8C%EB%9D%BC%EC%A7%88-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/73/">에센티아팩토리 공식몰</a> · 200g, 500g, 1kg · 홀빈과 분쇄 옵션</li>
+            <li><a href="https://item.gmarket.co.kr/Item?goodsCode=3417424787">G마켓 · 에센티아팩토리 500g</a></li>
+          </ul>
+          <h2>첫 추출용 시작값</h2>
+          <p data-recipe-summary="brazil-decaf"></p>
+          <a class="plain" href="#brew?recipe=brazil-decaf">핫 드립 순서 보기 →</a>
+          <a class="plain" href="#brew?recipe=brazil-decaf-wave-assist">W형 어시스트로 내리기 →</a>
+          <details class="guide-sources">
+            <summary>원두 정보 출처</summary>
+            <ul>
+              <li><a href="https://essentiafactory.com/web/upload/NNEditor/20260525/74fb3c5742e84173fbe750644e008e2d.jpg">에센티아팩토리 · 산지, 공정, 배전, 향미 표기</a></li>
+            </ul>
+          </details>
+        </article>
+        <article data-page="bean/pina-colada" hidden>
+          <a class="plain" href="#guide/beans">← 원두 목록</a>
+          <h1>커넥츠커피 콜롬비아 로꼬 시리즈 015 피나 콜라다</h1>
+          <h2>원두 정보</h2>
+          <dl class="bean-facts">
+            <div><dt>공식 상품명</dt><dd>콜롬비아 로꼬 시리즈 피나 콜라다</dd></div>
+            <div><dt>산지·로트</dt><dd>콜롬비아 리사랄다주 산타 로사 델 카발 · 로꼬 시리즈 #015</dd></div>
+            <div><dt>품종</dt><dd>카투라</dd></div>
+            <div><dt>가공법</dt><dd>카보닉 마세레이션과 락토바실러스 발효 후 워시드</dd></div>
+            <div><dt>배전</dt><dd>중약배전 (Medium Light)</dd></div>
+            <div><dt>판매처 향미</dt><dd>피나 콜라다, 체다치즈, 코코넛, 바나나, 허브와 크리미한 질감</dd></div>
+          </dl>
+          <h2>구매처</h2>
+          <ul class="bean-shops">
+            <li><a href="https://www.connectscoffee.com/30/?idx=479">커넥츠커피 공식몰 · 200g</a></li>
+          </ul>
+          <p>
+            <strong>공식몰 품절</strong> · <time datetime="2026-12-01">2026년 12월 1일</time> 확인.
+            재입고 일정은 미확인입니다.
+          </p>
+          <h2>첫 추출용 시작값</h2>
+          <p data-recipe-summary="pina-colada"></p>
+          <a class="plain" href="#brew?recipe=pina-colada">핫 드립 순서 보기 →</a>
+          <details class="guide-sources">
+            <summary>원두 정보 출처</summary>
+            <ul>
+              <li>커넥츠커피 상품 페이지의 배전·향미 표기</li>
+              <li><a href="https://amativo.com/loco11-15/">아마티보 · 로꼬 시리즈 로트 #015</a></li>
+            </ul>
+          </details>
+        </article>
+        <article data-page="bean/yirgacheffe-g2" hidden>
+          <a class="plain" href="#guide/beans">← 원두 목록</a>
+          <h1>에센티아팩토리 에티오피아 예가체프 G2</h1>
+          <h2>원두 정보</h2>
+          <dl class="bean-facts">
+            <div><dt>공식 상품명</dt><dd>에티오피아 예가체프 G2 원두 커피</dd></div>
+            <div><dt>산지</dt><dd>에티오피아 예가체프</dd></div>
+            <div><dt>품종·생두 등급</dt><dd>품종 미확인 · G2</dd></div>
+            <div><dt>가공법</dt><dd>워시드</dd></div>
+            <div><dt>배전</dt><dd>시티 · 약배전</dd></div>
+            <div><dt>판매처 향미</dt><dd>군고구마와 흑설탕의 단맛, 캐슈넛, 부드러운 산미와 홍차 같은 여운</dd></div>
+          </dl>
+          <h2>구매처</h2>
+          <ul class="bean-shops">
+            <li><a href="https://essentiafactory.com/product/%EC%97%90%ED%8B%B0%EC%98%A4%ED%94%BC%EC%95%84-%EC%98%88%EA%B0%80%EC%B2%B4%ED%94%84-g2-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/39/">에센티아팩토리 공식몰</a> · 200g, 500g, 1kg · 홀빈과 분쇄 옵션</li>
+            <li><a href="https://item.gmarket.co.kr/Item?goodsCode=2452167861">G마켓 · 에센티아팩토리 1kg</a></li>
+          </ul>
+          <h2>첫 추출용 시작값</h2>
+          <p data-recipe-summary="yirgacheffe-g2"></p>
+          <a class="plain" href="#brew?recipe=yirgacheffe-g2">핫 드립 순서 보기 →</a>
+          <details class="guide-sources">
+            <summary>원두 정보 출처</summary>
+            <ul>
+              <li><a href="https://essentiafactory.com/web/upload/NNEditor/20260303/b6a63a27c709bd27fad7b75e2647c983.jpg">에센티아팩토리 · 가공, 배전, 향미 표기</a></li>
             </ul>
           </details>
         </article>
@@ -1005,6 +1106,7 @@
                     설명서 기준이에요.
                   </p>
                   <p><a data-assist-bean-source></a></p>
+                  <a class="plain" href="#bean/brazil-decaf">원두 정보와 구매처 →</a>
                 </div>
                 <p class="brew-muted" data-assist-default>
                   설명서의 공통 기준이에요. 원두·그라인더별 분쇄 눈금과
@@ -1078,6 +1180,7 @@
               </div>
               <div data-brew-details hidden>
                 <p class="brew-muted" data-brew-confirmation></p>
+                <a class="plain" data-brew-bean-profile hidden>원두 정보와 구매처 →</a>
                 <dl class="brew-values">
                   <div>
                     <dt>분쇄도</dt>
