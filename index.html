@@ -6,12 +6,12 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="물 온도·원두·추출 기법·그라인더·드리퍼·필터를 쉽게 찾아보는 까망커피 핸드드립 입문 가이드."
+      content="물 온도·원두·추출 기법·그라인더·드리퍼·필터·어시스트를 쉽게 찾아보는 까망커피 핸드드립 입문 가이드."
     />
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
-    <link rel="stylesheet" href="./style.css?v=home-recipe-thumbnails" />
-    <script defer src="./brew.js?v=pina-colada-center-pour"></script>
+    <link rel="stylesheet" href="./style.css?v=drip-assist" />
+    <script defer src="./brew.js?v=drip-assist"></script>
     <script defer src="./app.js?v=recipe-search"></script>
   </head>
   <body>
@@ -34,6 +34,7 @@
             <li><a href="#guide/grinder">그라인더</a></li>
             <li><a href="#guide/dripper">드리퍼</a></li>
             <li><a href="#guide/filter">필터</a></li>
+            <li><a href="#guide/assist">어시스트</a></li>
           </ul>
           <a class="plain" href="#brew">내 커피 내리기</a>
         </nav>
@@ -113,6 +114,9 @@
               ><a class="tile" href="#guide/filter"
                 ><b>필터 ↗</b
                 ><small>종이필터는 어떻게 골라 접고 헹굴까?</small></a
+              ><a class="tile" href="#guide/assist"
+                ><b>어시스트 ↗</b>
+                ><small>하리오용과 웨이브용은 어떻게 구분할까?</small></a
               >
             </div>
           </div>
@@ -137,6 +141,9 @@
             ><a class="tile" href="#guide/filter"
               ><b>필터 ↗</b
               ><small>종이필터는 어떻게 골라 접고 헹굴까?</small></a
+            ><a class="tile" href="#guide/assist"
+              ><b>어시스트 ↗</b>
+              ><small>하리오용과 웨이브용은 어떻게 구분할까?</small></a
             >
           </div>
         </section>
@@ -869,6 +876,55 @@
             </ul>
           </details>
         </article>
+        <article data-page="guide/assist" hidden>
+          <a class="plain" href="#know">← 커피 알아보기</a>
+          <h1>핸드드립 어시스트</h1>
+          <p>
+            빈플러스 오토 핸드드립 어시스트는 드리퍼 위에 올려 물을 여러
+            물구멍으로 나누어 떨어뜨리는 도구예요. 드리퍼에 맞춰 하리오용
+            V(D)형 또는 웨이브용 W형을 골라요.
+          </p>
+          <h2>V(D)형 · 하리오용</h2>
+          <p>
+            하리오 V60 01·02 같은 원뿔형 드리퍼에 써요. 안쪽 물구멍은
+            빠르게, 바깥쪽 물구멍은 느리게 물을 흘려보내요. 물구멍 부분에서
+            <strong>V TYPE</strong> 각인을 찾아보세요.
+          </p>
+          <h2>W형 · 웨이브용</h2>
+          <p>
+            칼리타 웨이브 155·185와 빈플러스 12각 트라이탄 DV02 같은
+            웨이브형 드리퍼에 써요. 물구멍에서 같은 속도로 물을 내보내도록
+            설계됐어요. W형은 타입 각인이 없어요. DV02에는 웨이브 185
+            필터를 끼워요.
+          </p>
+          <h2>어떻게 사용하나요?</h2>
+          <p>
+            필터와 원두를 준비한 뒤 드리퍼 위에 어시스트를 수평으로 올려요.
+            사용할 주입 단계의 물을 어시스트에 부으면 원두층 위로 나뉘어
+            떨어져요. 두 타입 모두 트라이탄 재질이고 표기 용량은 150mL,
+            물구멍은 18개예요.
+          </p>
+          <p>
+            <a href="#brew">내 커피 내리기에서 드리퍼와 어시스트 고르기 →</a>
+          </p>
+          <details class="guide-sources">
+            <summary>제조사 안내</summary>
+            <ul>
+              <li>
+                <a
+                  href="https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003482"
+                  >빈플러스 · 오토 핸드드립 어시스트 사양과 호환 안내</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003983"
+                  >빈플러스 · 트라이탄 웨이브 185 드리퍼</a
+                >
+              </li>
+            </ul>
+          </details>
+        </article>
         <section data-page="brew" hidden>
           <h1>내 커피 내리기</h1>
           <div class="brew-layout">
@@ -902,6 +958,19 @@
               <small id="brew-filter-help"
                 >드리퍼를 고르면 맞는 필터가 표시돼요.</small
               >
+              <label for="brew-assist">어시스트</label>
+              <select
+                name="assist"
+                id="brew-assist"
+                aria-describedby="brew-assist-help"
+                disabled
+              >
+                <option value="">사용 안 함</option>
+              </select>
+              <small id="brew-assist-help">
+                <span data-assist-help>드리퍼를 고르면 맞는 어시스트가 표시돼요.</span>
+                <a href="#guide/assist">어시스트 가이드</a>
+              </small>
               <label for="brew-technique">추출 기법</label>
               <select name="technique" id="brew-technique" required>
                 <option value="">추출 기법 선택</option>
@@ -919,6 +988,14 @@
               <p class="brew-status" role="status">
                 조합을 고르고 ‘내 조합 레시피 보기’를 눌러 주세요.
               </p>
+              <div data-brew-assist hidden>
+                <h3></h3>
+                <p>
+                  필터와 원두를 준비한 드리퍼 위에 어시스트를 수평으로
+                  올리고, 사용할 주입 단계의 물을 어시스트에 부어요.
+                </p>
+                <p><a href="#guide/assist">타입별 사용법과 호환 드리퍼 보기</a></p>
+              </div>
               <div data-brew-details hidden>
                 <p class="brew-muted" data-brew-confirmation></p>
                 <dl class="brew-values">

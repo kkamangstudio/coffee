@@ -572,10 +572,14 @@ body {
 #coffee-brew-guide .brew-choices select:disabled {
   opacity: 0.7;
 }
-#coffee-brew-guide #brew-filter-help {
+#coffee-brew-guide :is(#brew-filter-help, #brew-assist-help) {
   display: block;
   margin-top: 4px;
   color: var(--dim);
+}
+#coffee-brew-guide :is(#brew-assist-help, [data-brew-assist]) a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 #coffee-brew-guide .brew-choices .brew-submit {
   margin-top: 16px;

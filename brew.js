@@ -4,6 +4,7 @@ const brewPage = (() => {
   const result = page.querySelector("[data-brew-result]");
   const status = result.querySelector("[role='status']");
   const details = result.querySelector("[data-brew-details]");
+  const assistDetails = result.querySelector("[data-brew-assist]");
   const choices = {
     bean: {
       light: "약배전 원두 · 기본 레시피",
@@ -41,6 +42,18 @@ const brewPage = (() => {
     wave155: { wavePaper155: "칼리타 웨이브 155 종이필터" },
     wave185: { wavePaper185: "칼리타 웨이브 185 종이필터" },
     dv02: { wavePaper185: "웨이브 185 종이필터" },
+  };
+
+  const compatibleAssists = {
+    v60_01: "vertical",
+    v60_02: "vertical",
+    wave155: "wave",
+    wave185: "wave",
+    dv02: "wave",
+  };
+  const assistNames = {
+    vertical: "빈플러스 V(D)형 · 하리오용",
+    wave: "빈플러스 W형 · 웨이브용",
   };
 
   const hg10aGrindSource = [
@@ -323,8 +336,9 @@ const brewPage = (() => {
     addOptions(form.elements[name], options);
   }
 
-  function updateFilters() {
-    const options = compatibleFilters[form.elements.dripper.value];
+  function updateEquipment() {
+    const dripper = form.elements.dripper.value;
+    const options = compatibleFilters[dripper];
     const select = form.elements.filter;
     select.replaceChildren(new Option("필터 선택", ""));
     if (options) addOptions(select, options);
@@ -332,6 +346,17 @@ const brewPage = (() => {
     page.querySelector("#brew-filter-help").textContent = options
       ? "고른 드리퍼에 맞는 필터만 표시돼요."
       : "드리퍼를 고르면 맞는 필터가 표시돼요.";
+
+    const assist = compatibleAssists[dripper];
+    const assistSelect = form.elements.assist;
+    assistSelect.replaceChildren(new Option("사용 안 함", ""));
+    if (assist) assistSelect.add(new Option(assistNames[assist], assist));
+    assistSelect.disabled = !assist;
+    page.querySelector("[data-assist-help]").textContent = assist
+      ? "직접 부을 때는 ‘사용 안 함’을 고르세요."
+      : dripper
+        ? "이 드리퍼에 공개된 호환 어시스트 정보가 없어요."
+        : "드리퍼를 고르면 맞는 어시스트가 표시돼요.";
   }
 
   function renderIllustration(container, illustration) {
@@ -370,6 +395,13 @@ const brewPage = (() => {
 
   function showRecipe() {
     const selected = Object.fromEntries(new FormData(form));
+    assistDetails.hidden = !selected.assist;
+    if (selected.assist) {
+      details.hidden = true;
+      status.textContent = "이 어시스트 조합으로 공개된 레시피가 아직 없어요.";
+      assistDetails.querySelector("h3").textContent = assistNames[selected.assist];
+      return;
+    }
     const recipe = recipes.find(
       (entry) =>
         (!entry.grinder || entry.grinder === selected.grinder) &&
@@ -442,7 +474,7 @@ const brewPage = (() => {
     form.elements.bean.value = bean;
     form.elements.grinder.value = exampleGrinder;
     form.elements.dripper.value = dripper;
-    updateFilters();
+    updateEquipment();
     form.elements.filter.value = filter;
     form.elements.technique.value = technique;
     form.requestSubmit();
@@ -456,8 +488,9 @@ const brewPage = (() => {
 
   form.addEventListener("change", (event) => {
     clearRecipeLink();
-    if (event.target === form.elements.dripper) updateFilters();
+    if (event.target === form.elements.dripper) updateEquipment();
     details.hidden = true;
+    assistDetails.hidden = true;
     status.textContent = "조합을 고르고 ‘내 조합 레시피 보기’를 눌러 주세요.";
   });
   form.addEventListener("submit", (event) => {
@@ -471,7 +504,7 @@ const brewPage = (() => {
       selectRecipe(recipes[index]);
     });
   });
-  updateFilters();
+  updateEquipment();
 
   return {
     searchEntries: recipes.map(({ id, bean, beanNote, dripper, grinder }) => ({
@@ -492,6 +525,7 @@ const brewPage = (() => {
         selectRecipe(recipe);
       } else {
         details.hidden = true;
+        assistDetails.hidden = true;
         status.textContent =
           "레시피를 찾을 수 없어요. 아래 등록된 조합을 골라 주세요.";
         result.querySelector("h2").focus();
