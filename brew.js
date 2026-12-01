@@ -56,6 +56,8 @@ const brewPage = (() => {
     bloom: "웨이브 필터 안에서 고르게 젖고 기포가 올라온 커피 가루",
     "first-pour": "가는 물줄기가 종이 벽 안쪽의 커피 가루에 닿는 모습",
     "second-pour": "서버에 커피가 모이는 동안 드리퍼에 다음 물을 붓는 모습",
+    "pina-colada-center-pour":
+      "가는 물줄기가 빈플러스 DV02의 원두층 한가운데에 닿는 모습",
     "finish-pour":
       "가루 표면이 드러나고 드리퍼 아래로 커피가 한 방울씩 떨어지는 모습",
     dilute: "드리퍼를 옆에 내려놓고 서버에 담긴 커피에 뜨거운 물을 더하는 모습",
@@ -248,9 +250,9 @@ const brewPage = (() => {
           when: "가루 표면이 보이면",
           title: "마지막 붓기",
           grams: 100,
-          illustration: "second-pour",
+          illustration: "pina-colada-center-pour",
           instruction:
-            "앞서 부은 물이 내려가 가루 표면이 드러나기 시작하면 같은 방식으로 부어요.",
+            "앞서 부은 물이 내려가 가루 표면이 보이기 시작하면, 가는 물줄기를 원두층 가운데에 두고 저울이 240g을 가리킬 때까지 부어요.",
         },
       ],
       finish:
@@ -262,6 +264,10 @@ const brewPage = (() => {
         [
           "커넥츠커피 · 콜롬비아 피나 콜라다 원두 정보",
           "https://www.connectscoffee.com/30/?idx=479",
+        ],
+        [
+          "양지원 · 마지막 주입에서 센터푸어를 쓰는 방법",
+          "https://www.youtube.com/watch?v=5Vkuin6M7gk&t=1018s",
         ],
         hg10aGrindSource,
         dv02Source,
