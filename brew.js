@@ -10,6 +10,7 @@ const brewPage = (() => {
       cafeKaldi: "칼디스 카페 칼디 블렌드",
       pinaColada: "커넥츠커피 콜롬비아 피나 콜라다",
       yirgacheffeG2: "에센티아팩토리 에티오피아 예가체프 G2",
+      brazilDecaf: "에센티아팩토리 디카페인 브라질",
       other: "그 밖의 원두",
     },
     grinder: {
@@ -58,6 +59,55 @@ const brewPage = (() => {
     "finish-pour":
       "가루 표면이 드러나고 드리퍼 아래로 커피가 한 방울씩 떨어지는 모습",
     dilute: "드리퍼를 옆에 내려놓고 서버에 담긴 커피에 뜨거운 물을 더하는 모습",
+  };
+  const essentiaDrip = {
+    grinder: "hg10a",
+    dripper: "dv02",
+    filter: "wavePaper185",
+    technique: "pulse",
+    exampleGrinder: "hg10a",
+    coffeeGrams: 20,
+    waterGrams: 190,
+    settings: { hg10a: hg10aSetting },
+    pours: [
+      {
+        when: "0:00",
+        title: "뜸들이기",
+        grams: 40,
+        illustration: "bloom",
+        instruction:
+          "타이머를 시작하고 마른 가루가 남지 않게 고루 적셔요. 30초까지 기다려요.",
+      },
+      {
+        when: "0:30",
+        title: "첫 번째 붓기",
+        grams: 60,
+        illustration: "first-pour",
+        instruction:
+          "가운데에서 바깥으로 원을 넓혔다가 다시 가운데로 돌아와요. 물줄기는 가루 위에 두세요.",
+      },
+      {
+        when: "물이 거의 빠지면",
+        title: "두 번째 붓기",
+        grams: 50,
+        illustration: "second-pour",
+        instruction: "가루 표면이 보이기 시작하면 같은 방식으로 부어요.",
+      },
+      {
+        when: "물이 거의 빠지면",
+        title: "마지막 붓기",
+        grams: 40,
+        illustration: "second-pour",
+        instruction:
+          "물높이가 다시 가루 표면 가까이 내려오면 마지막 물을 부어요.",
+      },
+    ],
+    finish:
+      "물이 거의 빠지면 드리퍼를 들어 올려요. 전자책의 기본 기준은 뜸부터 약 1분 50초 이내에 원액 약 100mL를 받는 거예요.",
+    finishIllustration: "finish-pour",
+    dilution:
+      "서버에 받은 원액에 뜨거운 물 100mL를 먼저 더하고 맛을 봐요. 진하면 조금씩 더해 농도를 맞춰요.",
+    dilutionIllustration: "dilute",
   };
 
   // A grinder restriction applies when the starting values were prepared for that model.
@@ -218,62 +268,38 @@ const brewPage = (() => {
       ],
     },
     {
+      ...essentiaDrip,
       id: "yirgacheffe-g2",
       bean: "yirgacheffeG2",
-      grinder: "hg10a",
-      dripper: "dv02",
-      filter: "wavePaper185",
-      technique: "pulse",
-      exampleGrinder: "hg10a",
-      coffeeGrams: 20,
-      waterGrams: 190,
       temperature: "90°C",
-      settings: { hg10a: hg10aSetting },
-      pours: [
-        {
-          when: "0:00",
-          title: "뜸들이기",
-          grams: 40,
-          illustration: "bloom",
-          instruction:
-            "타이머를 시작하고 마른 가루가 남지 않게 고루 적셔요. 30초까지 기다려요.",
-        },
-        {
-          when: "0:30",
-          title: "첫 번째 붓기",
-          grams: 60,
-          illustration: "first-pour",
-          instruction:
-            "가운데에서 바깥으로 원을 넓혔다가 다시 가운데로 돌아와요. 물줄기는 가루 위에 두세요.",
-        },
-        {
-          when: "물이 거의 빠지면",
-          title: "두 번째 붓기",
-          grams: 50,
-          illustration: "second-pour",
-          instruction: "가루 표면이 보이기 시작하면 같은 방식으로 부어요.",
-        },
-        {
-          when: "물이 거의 빠지면",
-          title: "마지막 붓기",
-          grams: 40,
-          illustration: "second-pour",
-          instruction:
-            "물높이가 다시 가루 표면 가까이 내려오면 마지막 물을 부어요.",
-        },
-      ],
-      finish:
-        "물이 거의 빠지면 드리퍼를 들어 올려요. 전자책의 기본 기준은 뜸부터 약 1분 50초 이내에 원액 약 100mL를 받는 거예요.",
-      finishIllustration: "finish-pour",
-      dilution:
-        "서버에 받은 원액에 뜨거운 물 100mL를 먼저 더하고 맛을 봐요. 진하면 조금씩 더해 농도를 맞춰요.",
-      dilutionIllustration: "dilute",
       basis:
         "에센티아팩토리의 핸드드립 전자책 10~11쪽, 15~19쪽을 참고했어요. 시티 배전 권장 범위 89~92°C에서 90°C를 골랐고, 뜸 30초와 HG10a 영점에서 굵게 72클릭(한 바퀴 반)을 이 조합의 첫 잔 설정으로 잡았어요.",
       sources: [
         [
           "에센티아팩토리 · 예가체프 G2 원두 및 전자책 안내",
           "https://essentiafactory.com/product/%EC%97%90%ED%8B%B0%EC%98%A4%ED%94%BC%EC%95%84-%EC%98%88%EA%B0%80%EC%B2%B4%ED%94%84-g2-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/39/",
+        ],
+        hg10aGrindSource,
+        dv02Source,
+      ],
+    },
+    {
+      ...essentiaDrip,
+      id: "brazil-decaf",
+      bean: "brazilDecaf",
+      beanNote:
+        "브라질산 · EA(에틸아세테이트) 디카페인 · 풀시티 중배전. 판매처는 땅콩, 마카다미아, 다크초콜릿 향미를 소개해요.",
+      temperature: "87°C",
+      basis:
+        "에센티아팩토리의 핸드드립 전자책 8~11쪽과 15~19쪽에 나온 공통 드립법을 이 원두에 적용했어요. 풀시티 권장 범위 85~88°C에서 87°C를 골랐어요. 전자책은 드립용 분쇄 사진을 제시해요. 뜸 30초와 HG10a 영점에서 굵게 72클릭(한 바퀴 반)은 이 조합의 첫 잔 설정이에요.",
+      sources: [
+        [
+          "에센티아팩토리 · 디카페인 브라질 원두 정보",
+          "https://essentiafactory.com/product/detail.html?product_no=73",
+        ],
+        [
+          "에센티아팩토리 · 핸드드립 전자책 신청 안내",
+          "https://essentiafactory.com/article/%EC%9D%B4%EB%B2%A4%ED%8A%B8-%ED%98%9C%ED%83%9D/1/18163/",
         ],
         hg10aGrindSource,
         dv02Source,
@@ -361,9 +387,15 @@ const brewPage = (() => {
     status.textContent = verified
       ? "실제 추출에서 확인한 값 · " + verified.date
       : "첫 추출용 시작값";
-    result.querySelector("[data-brew-confirmation]").textContent = verified
+    const confirmation = verified
       ? verified.note
       : "이 조합의 까망커피 실제 추출 확인값은 아직 없어요.";
+    result.querySelector("[data-brew-confirmation]").textContent = [
+      recipe.beanNote,
+      confirmation,
+    ]
+      .filter(Boolean)
+      .join(" ");
     result.querySelector("[data-brew-grind]").textContent =
       setting || brew.grind;
     result.querySelector("[data-brew-grind-note]").textContent = setting
@@ -436,13 +468,14 @@ const brewPage = (() => {
   updateFilters();
 
   return {
-    searchEntries: recipes.map(({ id, bean, dripper, grinder }) => ({
+    searchEntries: recipes.map(({ id, bean, beanNote, dripper, grinder }) => ({
       href: "#brew?recipe=" + id,
       title: choices.bean[bean],
       summary: [
         "핸드드립 레시피",
         choices.dripper[dripper],
         choices.grinder[grinder],
+        beanNote,
       ]
         .filter(Boolean)
         .join(" · "),
