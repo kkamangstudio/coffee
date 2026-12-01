@@ -69,6 +69,15 @@ const brewPage = (() => {
     "https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003983",
   ];
   const hg10aSetting = "영점에서 굵게 72클릭";
+  const brazilDecaf = {
+    bean: "brazilDecaf",
+    beanNote:
+      "브라질산 · EA(에틸아세테이트) 디카페인 · 풀시티 중배전. 판매처는 땅콩, 마카다미아, 다크초콜릿 향미를 소개해요.",
+    beanSource: [
+      "에센티아팩토리 · 디카페인 브라질 원두 정보",
+      "https://essentiafactory.com/product/detail.html?product_no=73",
+    ],
+  };
   const illustrations = {
     "dv02-bloom": "웨이브 필터 안에서 고르게 젖고 기포가 올라온 커피 가루",
     "dv02-first-pour": "가는 물줄기가 종이 벽 안쪽의 커피 가루에 닿는 모습",
@@ -433,18 +442,13 @@ const brewPage = (() => {
     },
     {
       ...essentiaDrip,
+      ...brazilDecaf,
       id: "brazil-decaf",
-      bean: "brazilDecaf",
-      beanNote:
-        "브라질산 · EA(에틸아세테이트) 디카페인 · 풀시티 중배전. 판매처는 땅콩, 마카다미아, 다크초콜릿 향미를 소개해요.",
       temperature: "87°C",
       basis:
         "에센티아팩토리의 핸드드립 전자책 8~11쪽과 15~19쪽에 나온 공통 드립법을 이 원두에 적용했어요. 풀시티 권장 범위 85~88°C에서 87°C를 골랐어요. 전자책은 드립용 분쇄 사진을 제시해요. 뜸 30초와 HG10a 영점에서 굵게 72클릭(한 바퀴 반)은 이 조합의 첫 잔 설정이에요.",
       sources: [
-        [
-          "에센티아팩토리 · 디카페인 브라질 원두 정보",
-          "https://essentiafactory.com/product/detail.html?product_no=73",
-        ],
+        brazilDecaf.beanSource,
         [
           "에센티아팩토리 · 핸드드립 전자책 신청 안내",
           "https://essentiafactory.com/article/%EC%9D%B4%EB%B2%A4%ED%8A%B8-%ED%98%9C%ED%83%9D/1/18163/",
@@ -452,6 +456,18 @@ const brewPage = (() => {
         hg10aGrindSource,
         dv02Source,
       ],
+    },
+    {
+      ...brazilDecaf,
+      id: "brazil-decaf-wave-assist",
+      title: "에센티아팩토리 디카페인 브라질 · W형 어시스트",
+      grinder: "hg10a",
+      exampleGrinder: "hg10a",
+      dripper: "dv02",
+      filter: "wavePaper185",
+      assist: "wave",
+      coffeeGrams: 20,
+      setting: hg10aSetting,
     },
     ...dohaMethods.flatMap((method) =>
       dohaCombinations.map((combination) => dohaRecipe(method, combination)),
@@ -542,22 +558,44 @@ const brewPage = (() => {
   function showRecipe() {
     const selected = Object.fromEntries(new FormData(form));
     const assist = assists[selected.assist];
+    const recipe = recipes.find(
+      (entry) =>
+        (!entry.grinder || entry.grinder === selected.grinder) &&
+        ["bean", "dripper", "filter"].every(
+          (key) => entry[key] === selected[key],
+        ) &&
+        (assist
+          ? entry.assist === selected.assist
+          : !entry.assist && entry.technique === selected.technique),
+    );
     assistDetails.hidden = !assist;
     if (assist) {
       details.hidden = true;
-      status.textContent = "빈플러스 설명서 · 1인분 기본 추출법";
-      assistDetails.querySelector("h3").textContent = assist.name;
+      status.textContent = recipe
+        ? "첫 추출용 시작값"
+        : "빈플러스 설명서 · 1인분 기본 추출법";
+      assistDetails.querySelector("h3").textContent = recipe
+        ? choices.bean[recipe.bean]
+        : assist.name;
+      assistDetails.querySelector("[data-assist-combination]").hidden = !recipe;
+      assistDetails.querySelector("[data-assist-default]").hidden = Boolean(recipe);
+      assistDetails.querySelector("[data-assist-dose]").textContent =
+        (recipe?.coffeeGrams ?? 20) + "g";
+      assistDetails.querySelector("[data-assist-prep-grind]").textContent = recipe
+        ? choices.grinder[recipe.grinder] + "를 " + recipe.setting + "에 맞춰 간 원두를"
+        : "평소 핸드드립보다 조금 곱게 간 원두를";
+      if (recipe) {
+        assistDetails.querySelector("[data-assist-bean-note]").textContent =
+          recipe.beanNote;
+        assistDetails.querySelector("[data-assist-grind]").textContent =
+          choices.grinder[recipe.grinder] + " · " + recipe.setting;
+        const beanSource = assistDetails.querySelector("[data-assist-bean-source]");
+        [beanSource.textContent, beanSource.href] = recipe.beanSource;
+      }
       assistDetails.querySelector("[data-assist-pour-time]").textContent =
         assist.pourTime;
       return;
     }
-    const recipe = recipes.find(
-      (entry) =>
-        (!entry.grinder || entry.grinder === selected.grinder) &&
-        ["bean", "dripper", "filter", "technique"].every(
-          (key) => entry[key] === selected[key],
-        ),
-    );
     details.hidden = !recipe;
     if (!recipe) {
       status.textContent =
@@ -624,14 +662,15 @@ const brewPage = (() => {
     );
   }
 
-  function selectRecipe({ bean, dripper, filter, technique, exampleGrinder }) {
+  function selectRecipe({ bean, dripper, filter, technique, assist, exampleGrinder }) {
     form.elements.bean.value = bean;
     form.elements.grinder.value = exampleGrinder;
     form.elements.dripper.value = dripper;
     updateEquipment();
+    form.elements.assist.value = assist ?? "";
     updateTechnique();
     form.elements.filter.value = filter;
-    form.elements.technique.value = technique;
+    form.elements.technique.value = technique ?? "";
     form.requestSubmit();
   }
 
@@ -666,13 +705,14 @@ const brewPage = (() => {
   updateEquipment();
 
   return {
-    searchEntries: recipes.map(({ id, title, bean, beanNote, dripper, grinder }) => ({
+    searchEntries: recipes.map(({ id, title, bean, beanNote, dripper, grinder, assist }) => ({
       href: "#brew?recipe=" + id,
       title: title ?? choices.bean[bean],
       summary: [
         "핸드드립 레시피",
         choices.dripper[dripper],
         choices.grinder[grinder],
+        assists[assist]?.name,
         beanNote,
       ]
         .filter(Boolean)

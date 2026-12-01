@@ -11,7 +11,7 @@
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
     <link rel="stylesheet" href="./style.css?v=drip-assist" />
-    <script defer src="./brew.js?v=assist-brew-method"></script>
+    <script defer src="./brew.js?v=brazil-decaf-wave-assist"></script>
     <script defer src="./app.js?v=recipe-search"></script>
   </head>
   <body>
@@ -996,13 +996,23 @@
               </p>
               <div data-brew-assist hidden>
                 <h3></h3>
-                <p class="brew-muted">
+                <div data-assist-combination hidden>
+                  <p class="brew-muted" data-assist-bean-note></p>
+                  <p><strong data-assist-grind></strong></p>
+                  <p class="brew-muted">
+                    빈플러스 W형을 사용해요. 이 조합의 첫 잔에 적용할
+                    분쇄도와 원두량이에요. 물 온도와 붓는 순서는 빈플러스
+                    설명서 기준이에요.
+                  </p>
+                  <p><a data-assist-bean-source></a></p>
+                </div>
+                <p class="brew-muted" data-assist-default>
                   설명서의 공통 기준이에요. 원두·그라인더별 분쇄 눈금과
                   실제 추출 시간은 조합에 따라 확인해 주세요.
                 </p>
                 <dl class="brew-values">
                   <div>
-                    <dt>원두</dt><dd>20g</dd>
+                    <dt>원두</dt><dd data-assist-dose>20g</dd>
                   </div>
                   <div>
                     <dt>붓기 전 물 온도</dt><dd>100°C</dd>
@@ -1017,9 +1027,9 @@
                     <div>
                       <strong>가루를 담고 어시스트 올리기</strong>
                       <p>
-                        평소 핸드드립보다 조금 곱게 간 원두를 필터에 담고
-                        표면을 고르게 펴요. 어시스트를 드리퍼 위에 수평으로
-                        올려요.
+                        <span data-assist-prep-grind>평소 핸드드립보다 조금 곱게 간 원두를</span>
+                        필터에 담고 표면을 고르게 펴요. 어시스트를 드리퍼
+                        위에 수평으로 올려요.
                       </p>
                     </div>
                   </li>
@@ -1124,6 +1134,11 @@
                 <li>
                   <button type="button" data-brew-example>
                     디카페인 브라질 + HG10a·DV02 · 나눠 붓기
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-brew-example>
+                    디카페인 브라질 + HG10a·DV02 · W형 어시스트
                   </button>
                 </li>
                 <li>
