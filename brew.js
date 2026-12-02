@@ -13,6 +13,7 @@ const brewPage = (() => {
       pinaColada: "커넥츠커피 콜롬비아 피나 콜라다",
       yirgacheffeG2: "에센티아팩토리 에티오피아 예가체프 G2",
       brazilDecaf: "에센티아팩토리 디카페인 브라질",
+      colombiaDecaf: "에센티아팩토리 디카페인 콜롬비아",
       other: "그 밖의 원두",
     },
     grinder: {
@@ -468,6 +469,26 @@ const brewPage = (() => {
       assist: "wave",
       coffeeGrams: 20,
       setting: hg10aSetting,
+    },
+    {
+      ...essentiaDrip,
+      id: "colombia-decaf",
+      bean: "colombiaDecaf",
+      temperature: "87°C",
+      basis:
+        "에센티아팩토리 핸드드립 전자책 8~11쪽, 15~19쪽의 공통 드립법을 적용했어요. 풀시티 권장 범위 85~88°C에서 87°C를 골랐어요. 원본 분쇄 기준은 드립용 분쇄 사진이에요. 뜸 30초와 HG10a 영점에서 굵게 72클릭(한 바퀴 반)은 이 장비 조합에서 시험할 시작값이에요.",
+      sources: [
+        [
+          "에센티아팩토리 · 디카페인 콜롬비아 배전과 향미",
+          "https://essentiafactory.com/web/upload/NNEditor/20260311/671687fdec0c6d6f7b4b9f57c83daa39.jpg",
+        ],
+        [
+          "에센티아팩토리 · 핸드드립 전자책 신청 안내",
+          "https://essentiafactory.com/article/%EC%9D%B4%EB%B2%A4%ED%8A%B8-%ED%98%9C%ED%83%9D/1/18163/",
+        ],
+        hg10aGrindSource,
+        dv02Source,
+      ],
     },
     ...dohaMethods.flatMap((method) =>
       dohaCombinations.map((combination) => dohaRecipe(method, combination)),
