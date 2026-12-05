@@ -14,6 +14,7 @@ const brewPage = (() => {
       yirgacheffeG2: "에센티아팩토리 에티오피아 예가체프 G2",
       brazilDecaf: "에센티아팩토리 디카페인 브라질",
       colombiaDecaf: "에센티아팩토리 디카페인 콜롬비아",
+      winterBreath: "오픈커피로스터스 겨울숨",
       other: "그 밖의 원두",
     },
     grinder: {
@@ -70,6 +71,15 @@ const brewPage = (() => {
     "https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003983",
   ];
   const hg10aSetting = "영점에서 굵게 72클릭";
+  const waveAssistStart = {
+    grinder: "hg10a",
+    exampleGrinder: "hg10a",
+    dripper: "dv02",
+    filter: "wavePaper185",
+    assist: "wave",
+    coffeeGrams: 20,
+    setting: hg10aSetting,
+  };
   const brazilDecaf = {
     bean: "brazilDecaf",
     beanNote:
@@ -459,16 +469,11 @@ const brewPage = (() => {
       ],
     },
     {
+      ...waveAssistStart,
       ...brazilDecaf,
       id: "brazil-decaf-wave-assist",
       title: "에센티아팩토리 디카페인 브라질 · W형 어시스트",
-      grinder: "hg10a",
-      exampleGrinder: "hg10a",
-      dripper: "dv02",
-      filter: "wavePaper185",
-      assist: "wave",
-      coffeeGrams: 20,
-      setting: hg10aSetting,
+      profile: "#bean/brazil-decaf",
     },
     {
       ...essentiaDrip,
@@ -489,6 +494,16 @@ const brewPage = (() => {
         hg10aGrindSource,
         dv02Source,
       ],
+    },
+    {
+      ...waveAssistStart,
+      id: "winter-breath-wave-assist",
+      title: "오픈커피로스터스 겨울숨 · W형 어시스트",
+      bean: "winterBreath",
+      profile: "#bean/winter-breath",
+      beanNote: "겨울숨 첫 잔을 비교하기 위한 시작값이에요. 제조사는 평소 핸드드립보다 조금 곱게 갈도록 안내해요. 이 조합은 HG10a의 일반 핸드드립 시작점인 72클릭(한 바퀴 반)으로 시험해요.",
+      beanSource: hg10aGrindSource,
+      finish: "어시스트와 드리퍼를 함께 들어내고 서버를 가볍게 돌려 섞어요. 한 김 식혀 맛보고, 진하면 컵에 뜨거운 물을 10g씩 더해 보세요.",
     },
     ...dohaMethods.flatMap((method) =>
       dohaCombinations.map((combination) => dohaRecipe(method, combination)),
@@ -618,7 +633,10 @@ const brewPage = (() => {
       assistDetails.querySelector("[data-assist-prep-grind]").textContent = recipe
         ? choices.grinder[recipe.grinder] + "를 " + recipe.setting + "에 맞춰 간 원두를"
         : "평소 핸드드립보다 조금 곱게 간 원두를";
+      assistDetails.querySelector("[data-assist-finish]").textContent =
+        recipe?.finish ?? "드리퍼를 들어내고 맛을 봐요. 진하게 느껴지면 받은 커피에 물을 조금씩 더해요.";
       if (recipe) {
+        assistDetails.querySelector("[data-assist-profile]").href = recipe.profile;
         assistDetails.querySelector("[data-assist-bean-note]").textContent =
           recipe.beanNote;
         assistDetails.querySelector("[data-assist-grind]").textContent =

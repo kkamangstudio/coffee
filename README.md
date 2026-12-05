@@ -28,7 +28,7 @@
 - [에센티아팩토리 디카페인 콜롬비아](https://kkamangstudio.github.io/coffee/#bean/colombia-decaf) · 공식몰, G마켓 500g
 - [커넥츠커피 콜롬비아 로꼬 시리즈 015 피나 콜라다](https://kkamangstudio.github.io/coffee/#bean/pina-colada) · 공식몰 200g
 - [에센티아팩토리 에티오피아 예가체프 G2](https://kkamangstudio.github.io/coffee/#bean/yirgacheffe-g2) · 공식몰, G마켓 1kg
-- [오픈커피로스터스 겨울숨](https://kkamangstudio.github.io/coffee/#bean/winter-breath) · 100g 봉투 표기와 로스터 공식 채널. 제품 판매가와 전용 추출법 미확인.
+- [오픈커피로스터스 겨울숨](https://kkamangstudio.github.io/coffee/#bean/winter-breath) · 100g 봉투 표기와 로스터 공식 채널. 제품 판매가 미확인. W형 첫 추출용 시작값 연결.
 
 ### 첫 추출용 시작값
 
@@ -39,6 +39,7 @@
 - 에센티아팩토리 디카페인 브라질 원두 정보와 핫 드립 + 와블리스 HG10a·빈플러스 DV02·웨이브 185
 - 에센티아팩토리 디카페인 브라질 + 와블리스 HG10a·빈플러스 DV02·웨이브 185·W형 어시스트. 첫 잔은 72클릭과 원두 20g에서 시작하고, 물 설정과 주입 순서는 빈플러스 설명서를 따릅니다.
 - 에센티아팩토리 디카페인 콜롬비아 + 와블리스 HG10a·빈플러스 DV02·웨이브 185. 에센티아팩토리의 풀시티 기준으로 첫 잔을 내리는 순서와 기존 DV02 추출 삽화를 연결합니다.
+- [오픈커피로스터스 겨울숨 W형 어시스트](https://kkamangstudio.github.io/coffee/#brew?recipe=winter-breath-wave-assist) · HG10a 72클릭, DV02·웨이브 185. 첫 잔은 20g에 물 50mL와 150mL를 붓는 빈플러스 1인분 순서를 따른다.
 - 도하커피 중·강배전 1·3·9와 약배전 1·5·5 · 하리오 V60 01과 전용 필터(15g), 와블리스 HG10a·빈플러스 DV02·웨이브 185 응용(30g)
 
 도하커피 레시피에는 마른 필터 준비, 바깥쪽 적시기, 중앙 붓기와 원액에 물 더하기 그림을 사용합니다. 추출 순서에서 본 추출의 진행과 종료는 서버의 원액량으로 확인합니다.
