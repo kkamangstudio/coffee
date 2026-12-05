@@ -18,7 +18,7 @@
 | 티 | 차 종류·산지·원료, 구매처와 중량별 가격, 찻잎량·물 온도·우림 시간. 현재 공개 상품 없음. |
 
 - 장비 상세 발행 대상은 빈플러스 DV02와 오토 핸드드립 어시스트다. 제품 정보와 표시가는 각 상세에 연결한 빈플러스 공식몰에서 확인했다.
-- 원두 네 상품의 공식몰 표시가를 기준 용량 및 확인일과 함께 싣는다. 개인 실구매액과 구매 횟수는 비공개 원본에서 관리한다.
+- 확인된 상품의 공식몰 표시가를 기준 용량 및 확인일과 함께 싣는다. 개인 실구매액과 구매 횟수는 비공개 원본에서 관리한다.
 
 ### 원두 상세와 구매처
 
@@ -28,6 +28,7 @@
 - [에센티아팩토리 디카페인 콜롬비아](https://kkamangstudio.github.io/coffee/#bean/colombia-decaf) · 공식몰, G마켓 500g
 - [커넥츠커피 콜롬비아 로꼬 시리즈 015 피나 콜라다](https://kkamangstudio.github.io/coffee/#bean/pina-colada) · 공식몰 200g
 - [에센티아팩토리 에티오피아 예가체프 G2](https://kkamangstudio.github.io/coffee/#bean/yirgacheffe-g2) · 공식몰, G마켓 1kg
+- [오픈커피로스터스 겨울숨](https://kkamangstudio.github.io/coffee/#bean/winter-breath) · 100g 봉투 표기와 로스터 공식 채널. 제품 판매가와 전용 추출법 미확인.
 
 ### 첫 추출용 시작값
 
