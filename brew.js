@@ -701,9 +701,9 @@ const brewPage = (() => {
     );
   }
 
-  function selectRecipe({ bean, dripper, filter, technique, assist, exampleGrinder }) {
+  function selectRecipe({ bean, dripper, filter, technique, assist, exampleGrinder }, grinder = exampleGrinder) {
     form.elements.bean.value = bean;
-    form.elements.grinder.value = exampleGrinder;
+    form.elements.grinder.value = grinder;
     form.elements.dripper.value = dripper;
     updateEquipment();
     form.elements.assist.value = assist ?? "";
@@ -744,23 +744,27 @@ const brewPage = (() => {
   updateEquipment();
 
   return {
-    searchEntries: recipes.map(({ id, title, bean, beanNote, dripper, grinder, assist }) => ({
-      href: "#brew?recipe=" + id,
-      title: title ?? choices.bean[bean],
-      summary: [
-        "핸드드립 레시피",
-        choices.dripper[dripper],
-        choices.grinder[grinder],
-        assists[assist]?.name,
-        beanNote,
-      ]
-        .filter(Boolean)
-        .join(" · "),
-    })),
-    openRecipe(id) {
+    searchEntries: recipes.map(({ id, title, bean, beanNote, dripper, grinder, technique, assist }) => {
+      const equipment = [choices.dripper[dripper], choices.grinder[grinder],
+        assists[assist]?.name ?? choices.technique[technique]].filter(Boolean).join(" · ");
+      return {
+        href: "#brew?recipe=" + id,
+        title: title ?? choices.bean[bean],
+        equipment,
+        summary: ["핸드드립 레시피", equipment, beanNote].filter(Boolean).join(" · "),
+      };
+    }),
+    publishedBrews: recipes.flatMap((recipe) =>
+      Object.entries(recipe.verifiedBrews ?? {}).map(([grinder, record]) => ({
+        href: "#brew?" + new URLSearchParams({ recipe: recipe.id, grinder }),
+        title: (recipe.title ?? choices.bean[recipe.bean]) + " · 까망커피 레시피",
+        summary: [record.date, choices.dripper[recipe.dripper], choices.grinder[grinder], record.note].join(" · "),
+      })),
+    ),
+    openRecipe(id, grinder) {
       const recipe = recipes.find((entry) => entry.id === id);
       if (recipe) {
-        selectRecipe(recipe);
+        selectRecipe(recipe, recipe.verifiedBrews?.[grinder] ? grinder : recipe.exampleGrinder);
       } else {
         details.hidden = true;
         assistDetails.hidden = true;

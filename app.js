@@ -1,12 +1,14 @@
 const site = document.getElementById("coffee-brew-guide");
 const pages = Array.from(site.querySelectorAll("[data-page]"));
-const referencePages = pages.filter((page) => page.matches("article"));
+const referencePages = pages.filter((page) =>
+  page.matches('article, [data-page="equipment"], [data-page="recipes"], [data-page="tea"]'),
+);
 const searchForm = site.querySelector('form[role="search"]');
 const searchField = searchForm.elements.q;
 const normalize = (text) =>
   text.normalize("NFKC").toLocaleLowerCase("ko").replace(/\s+/g, "");
 
-function searchTile(href, title, summary) {
+function catalogTile(href, title, summary) {
   const link = document.createElement("a");
   link.className = "tile";
   link.href = href;
@@ -18,14 +20,30 @@ function searchTile(href, title, summary) {
   return link;
 }
 
+const recipeList = site.querySelector("[data-recipe-list]");
+for (const { href, title, equipment } of brewPage.searchEntries) {
+  recipeList.append(catalogTile(href, title, equipment));
+}
+site.querySelector("[data-all-recipes]").textContent =
+  `전체 레시피 ${recipeList.childElementCount}개 보기 →`;
+
+const brewLog = site.querySelector("[data-brew-log]");
+for (const { href, title, summary } of brewPage.publishedBrews) {
+  brewLog.append(catalogTile(href, title, summary));
+}
+brewLog.hidden = !brewLog.childElementCount;
+site.querySelector("[data-brew-log-empty]").hidden = !brewLog.hidden;
+
 function renderSearch(query) {
   const results = site.querySelector("[data-hits]");
   results.replaceChildren();
   const words = query.trim().split(/\s+/).map(normalize).filter(Boolean);
-  for (const { href, title, summary } of brewPage.searchEntries) {
+  const matches = [];
+  const exactTitle = normalize(query);
+  for (const { href, title, summary } of [...brewPage.searchEntries, ...brewPage.publishedBrews]) {
     const text = normalize(title + " " + summary);
     if (words.length && words.every((word) => text.includes(word))) {
-      results.append(searchTile(href, title, summary));
+      matches.push({ href, title, summary, rank: normalize(title) === exactTitle ? 1 : 2 });
     }
   }
   for (const page of referencePages) {
@@ -39,9 +57,18 @@ function renderSearch(query) {
         .slice(1)
         .find((part) => words.some((word) => normalize(part).includes(word))) ||
       parts[1];
-    results.append(searchTile("#" + page.dataset.page, parts[0], summary));
+    matches.push({
+      href: "#" + page.dataset.page,
+      title: parts[0],
+      summary: summary || "",
+      rank: normalize(parts[0]) === exactTitle ? 0 : 2,
+    });
   }
-  const count = results.childElementCount;
+  matches.sort((a, b) => a.rank - b.rank);
+  for (const { href, title, summary } of matches) {
+    results.append(catalogTile(href, title, summary));
+  }
+  const count = matches.length;
   site.querySelector("[data-count]").textContent = !words.length
     ? "검색어를 입력하세요."
     : count
@@ -61,9 +88,7 @@ function renderPage(moveFocus = false) {
   for (const link of site.querySelectorAll("nav a, .brand")) {
     if (link.hash === "#" + current.dataset.page)
       link.setAttribute("aria-current", "page");
-    else if (current.dataset.page.startsWith("bean/") && link.hash === "#guide/beans")
-      link.setAttribute("aria-current", "location");
-    else if (current.matches("article") && link.hash === "#know")
+    else if (current.dataset.category && link.hash === "#" + current.dataset.category)
       link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
@@ -78,7 +103,7 @@ function renderPage(moveFocus = false) {
     window.scrollTo(0, 0);
   }
   if (current.dataset.page === "brew" && query.has("recipe")) {
-    brewPage.openRecipe(query.get("recipe"));
+    brewPage.openRecipe(query.get("recipe"), query.get("grinder"));
   }
 }
 

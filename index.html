@@ -6,13 +6,13 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="물 온도·원두·추출 기법·그라인더·드리퍼·필터·어시스트를 쉽게 찾아보는 까망커피 핸드드립 입문 가이드."
+      content="원두·장비·티 정보를 찾아보고, 레시피를 골라 한 잔씩 따라 내리는 까망커피 핸드드립 가이드."
     />
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
-    <link rel="stylesheet" href="./style.css?v=bean-profiles" />
-    <script defer src="./brew.js?v=colombia-decaf"></script>
-    <script defer src="./app.js?v=bean-profiles"></script>
+    <link rel="stylesheet" href="./style.css?v=coffee-catalog" />
+    <script defer src="./brew.js?v=coffee-catalog"></script>
+    <script defer src="./app.js?v=coffee-catalog"></script>
   </head>
   <body>
     <div id="coffee-brew-guide" lang="ko">
@@ -26,17 +26,10 @@
           />
         </a>
         <nav aria-label="주 메뉴">
-          <a class="plain" href="#know">커피 알아보기</a>
-          <ul class="guide-links">
-            <li><a href="#guide/water">물 온도</a></li>
-            <li><a href="#guide/beans">원두</a></li>
-            <li><a href="#guide/technique">추출 기법</a></li>
-            <li><a href="#guide/grinder">그라인더</a></li>
-            <li><a href="#guide/dripper">드리퍼</a></li>
-            <li><a href="#guide/filter">필터</a></li>
-            <li><a href="#guide/assist">어시스트</a></li>
-          </ul>
-          <a class="plain" href="#brew">내 커피 내리기</a>
+          <a class="plain" href="#guide/beans">원두</a>
+          <a class="plain" href="#equipment">장비</a>
+          <a class="plain" href="#recipes">레시피</a>
+          <a class="plain" href="#tea">티</a>
         </nav>
         <form role="search">
           <input
@@ -61,6 +54,7 @@
           <div class="section home-recipes">
             <div class="section-heading">
               <h1>핸드드립 레시피</h1>
+              <a class="plain" href="#recipes" data-all-recipes>전체 레시피 보기 →</a>
             </div>
             <div class="grid">
               <a class="tile" href="#brew?recipe=pina-colada">
@@ -92,34 +86,47 @@
             </div>
           </div>
           <div class="section">
-            <div class="section-heading">
-              <h2>커피 알아보기</h2>
-              <a class="plain" href="#know">전체 보기 →</a>
-            </div>
-            <div class="grid">
-              <a class="tile" href="#guide/water"
-                ><b>물 온도 ↗</b><small>내 원두는 몇 도로 내릴까?</small></a
-              ><a class="tile" href="#guide/beans"
-                ><b>원두 ↗</b
-                ><small>원두 봉투에서 내 취향을 어떻게 찾을까?</small></a
-              ><a class="tile" href="#guide/technique"
-                ><b>추출 기법 ↗</b
-                ><small>뜸들이기·나눠 붓기·센터푸어는 어떻게 할까?</small></a
-              ><a class="tile" href="#guide/grinder"
-                ><b>그라인더 ↗</b
-                ><small>핸드드립 원두는 얼마나 곱게 갈까?</small></a
-              ><a class="tile" href="#guide/dripper"
-                ><b>드리퍼 ↗</b
-                ><small>원뿔형과 평저형, 어떤 필터가 맞을까?</small></a
-              ><a class="tile" href="#guide/filter"
-                ><b>필터 ↗</b
-                ><small>종이필터는 어떻게 골라 접고 헹굴까?</small></a
-              ><a class="tile" href="#guide/assist"
-                ><b>어시스트 ↗</b>
-                ><small>하리오용과 웨이브용은 어떻게 구분할까?</small></a
-              >
+            <h2>카테고리</h2>
+            <div class="grid categories">
+              <a class="tile" href="#guide/beans"><b>원두</b><small>산지와 향미, 구매처와 어울리는 추출법</small></a>
+              <a class="tile" href="#equipment"><b>장비</b><small>제품 규격과 호환 필터, 사용법과 구매처</small></a>
+              <a class="tile" href="#recipes"><b>레시피</b><small>원두와 드리퍼별 추출 순서, 까망커피의 추출 기록</small></a>
+              <a class="tile" href="#tea"><b>티</b><small>차의 종류와 산지, 찻잎을 우리는 방법</small></a>
             </div>
           </div>
+        </section>
+        <section data-page="equipment" hidden>
+          <h1>장비</h1>
+          <h2>제품별 정보와 구매처</h2>
+          <div class="grid">
+              <a class="tile" href="#equipment/dv02"><b>빈플러스 DV02</b><small>드리퍼 · 웨이브 185 필터</small></a>
+              <a class="tile" href="#equipment/assist"><b>빈플러스 오토 핸드드립 어시스트</b><small>주입 보조 도구 · V(D)형과 W형</small></a>
+            </div>
+          <h2>종류별 사용 가이드</h2>
+          <div class="grid">
+              <a class="tile" href="#guide/grinder"><b>그라인더</b><small>영점과 분쇄 눈금 맞추기</small></a>
+              <a class="tile" href="#guide/dripper"><b>드리퍼</b><small>드리퍼 모양과 물 빠짐 비교</small></a>
+              <a class="tile" href="#guide/filter"><b>필터</b><small>드리퍼에 맞는 규격 고르기</small></a>
+              <a class="tile" href="#guide/assist"><b>어시스트</b><small>타입별 호환과 사용법</small></a>
+            </div>
+        </section>
+        <section data-page="recipes" hidden>
+          <h1>레시피</h1>
+          <h2>전체 레시피</h2>
+          <div class="grid" data-recipe-list></div>
+          <h2>까망커피 레시피</h2>
+          <p data-brew-log-empty>아직 공개한 추출 기록이 없어요. 직접 내린 잔의 설정과 맛을 이곳에 기록해요.</p>
+          <div class="grid" data-brew-log hidden></div>
+          <h2>추출 가이드</h2>
+          <div class="grid">
+              <a class="tile" href="#brew"><b>내 장비로 조합하기</b><small>원두와 장비를 선택해 추출 순서 확인</small></a>
+              <a class="tile" href="#guide/water"><b>물 온도</b><small>배전과 맛에 따라 온도 잡기</small></a>
+              <a class="tile" href="#guide/technique"><b>추출 기법</b><small>뜸들이기, 나눠 붓기, 센터푸어</small></a>
+            </div>
+        </section>
+        <section data-page="tea" hidden>
+          <h1>티</h1>
+          <p>아직 등록한 티가 없어요. 차마다 산지와 원료, 구매처, 물 온도와 우림 시간을 정리해요.</p>
         </section>
         <section data-page="know" hidden>
           <h1>커피 알아보기</h1>
@@ -147,8 +154,40 @@
             >
           </div>
         </section>
-        <article data-page="guide/water" hidden>
-          <a class="plain" href="#know">← 커피 알아보기</a>
+        <article data-page="equipment/dv02" data-category="equipment" hidden>
+          <a class="plain" href="#equipment">← 장비</a>
+          <h1>빈플러스 DV02</h1>
+          <h2>장비 정보</h2>
+          <dl class="bean-facts">
+            <div><dt>종류</dt><dd>드리퍼</dd></div>
+            <div><dt>규격과 호환</dt><dd>트라이탄 · 12각 · 웨이브 185 종이필터</dd></div>
+          </dl>
+          <h2>구매처와 가격</h2>
+          <ul class="bean-shops"><li><a href="https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003983">빈플러스 공식몰 · 트라이탄 웨이브 드리퍼 185</a></li></ul>
+          <p>상품 표시가 16,800원 · 2026년 12월 5일 확인</p>
+          <h2>사용법과 관련 레시피</h2>
+          <p>웨이브 185 필터를 끼우고, 선택한 레시피의 원두와 물을 계량해요. 어시스트를 쓸 때는 W형을 고르세요.</p>
+          <a class="plain" href="#guide/dripper">드리퍼 가이드 →</a>
+          <a class="plain" href="#brew?recipe=pina-colada">피나 콜라다 나눠 붓기 →</a>
+        </article>
+        <article data-page="equipment/assist" data-category="equipment" hidden>
+          <a class="plain" href="#equipment">← 장비</a>
+          <h1>빈플러스 오토 핸드드립 어시스트</h1>
+          <h2>장비 정보</h2>
+          <dl class="bean-facts">
+            <div><dt>종류</dt><dd>주입 보조 도구</dd></div>
+            <div><dt>규격과 호환</dt><dd>트라이탄 · 150mL · 물구멍 18개. V(D)형은 하리오 V60, W형은 웨이브형 드리퍼에 맞아요.</dd></div>
+          </dl>
+          <h2>구매처와 가격</h2>
+          <ul class="bean-shops"><li><a href="https://www.beanplus.kr/goods/goods_view.php?goodsNo=1000003482">빈플러스 공식몰 · 오토 핸드드립 어시스트</a></li></ul>
+          <p>상품 표시가 16,800원 · 2026년 12월 5일 확인</p>
+          <h2>사용법과 관련 레시피</h2>
+          <p>원두를 담은 드리퍼 위에 수평으로 올리고, 레시피에서 정한 물을 나누어 부어요.</p>
+          <a class="plain" href="#guide/assist">타입별 사용 가이드 →</a>
+          <a class="plain" href="#brew?recipe=brazil-decaf-wave-assist">브라질 디카페인 W형 추출 →</a>
+        </article>
+        <article data-page="guide/water" data-category="recipes" hidden>
+          <a class="plain" href="#recipes">← 레시피</a>
           <h1>물 온도</h1>
           <h2>내 원두는 몇 도로 내릴까?</h2>
           <p>
@@ -222,7 +261,7 @@
           </details>
         </article>
         <article data-page="guide/beans" hidden>
-          <a class="plain" href="#know">← 커피 알아보기</a>
+          <a class="plain" href="#home">← 홈</a>
           <h1>원두</h1>
           <h2>원두별 정보와 구매처</h2>
           <div class="grid">
@@ -347,7 +386,7 @@
             </ul>
           </details>
         </article>
-        <article data-page="bean/brazil-decaf" hidden>
+        <article data-page="bean/brazil-decaf" data-category="guide/beans" hidden>
           <a class="plain" href="#guide/beans">← 원두 목록</a>
           <h1>에센티아팩토리 디카페인 브라질</h1>
           <h2>원두 정보</h2>
@@ -359,11 +398,12 @@
             <div><dt>배전</dt><dd>풀시티 · 중배전</dd></div>
             <div><dt>판매처 향미</dt><dd>땅콩, 마카다미아, 다크초콜릿</dd></div>
           </dl>
-          <h2>구매처</h2>
+          <h2>구매처와 가격</h2>
           <ul class="bean-shops">
             <li><a href="https://essentiafactory.com/product/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8-%EB%B8%8C%EB%9D%BC%EC%A7%88-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/73/">에센티아팩토리 공식몰</a> · 200g, 500g, 1kg · 홀빈과 분쇄 옵션</li>
             <li><a href="https://item.gmarket.co.kr/Item?goodsCode=3417424787">G마켓 · 에센티아팩토리 500g</a></li>
           </ul>
+          <p>공식몰 표시가 · 홀빈 200g 11,400원 · 2026년 12월 5일 확인</p>
           <h2>첫 추출용 시작값</h2>
           <p data-recipe-summary="brazil-decaf"></p>
           <a class="plain" href="#brew?recipe=brazil-decaf">핫 드립 순서 보기 →</a>
@@ -375,7 +415,7 @@
             </ul>
           </details>
         </article>
-        <article data-page="bean/colombia-decaf" hidden>
+        <article data-page="bean/colombia-decaf" data-category="guide/beans" hidden>
           <a class="plain" href="#guide/beans">← 원두 목록</a>
           <h1>에센티아팩토리 디카페인 콜롬비아</h1>
           <h2>원두 정보</h2>
@@ -387,11 +427,12 @@
             <div><dt>배전</dt><dd>풀시티 · 중배전</dd></div>
             <div><dt>판매처 향미</dt><dd>캐러멜 같은 단맛, 은은한 코코넛의 고소함</dd></div>
           </dl>
-          <h2>구매처</h2>
+          <h2>구매처와 가격</h2>
           <ul class="bean-shops">
             <li><a href="https://essentiafactory.com/product/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8-%EC%BD%9C%EB%A1%AC%EB%B9%84%EC%95%84-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/72/">에센티아팩토리 공식몰</a> · 200g, 500g, 1kg · 홀빈과 분쇄 옵션</li>
             <li><a href="https://item.gmarket.co.kr/Item?goodscode=3417403946">G마켓 · 에센티아팩토리 500g</a></li>
           </ul>
+          <p>공식몰 표시가 · 홀빈 200g 11,400원 · 2026년 12월 5일 확인</p>
           <h2>첫 추출용 시작값</h2>
           <p data-recipe-summary="colombia-decaf"></p>
           <a class="plain" href="#brew?recipe=colombia-decaf">핫 드립 순서 보기 →</a>
@@ -403,7 +444,7 @@
             </ul>
           </details>
         </article>
-        <article data-page="bean/pina-colada" hidden>
+        <article data-page="bean/pina-colada" data-category="guide/beans" hidden>
           <a class="plain" href="#guide/beans">← 원두 목록</a>
           <h1>커넥츠커피 콜롬비아 로꼬 시리즈 015 피나 콜라다</h1>
           <h2>원두 정보</h2>
@@ -415,12 +456,13 @@
             <div><dt>배전</dt><dd>중약배전 (Medium Light)</dd></div>
             <div><dt>판매처 향미</dt><dd>피나 콜라다, 체다치즈, 코코넛, 바나나, 허브와 크리미한 질감</dd></div>
           </dl>
-          <h2>구매처</h2>
+          <h2>구매처와 가격</h2>
           <ul class="bean-shops">
             <li><a href="https://www.connectscoffee.com/30/?idx=479">커넥츠커피 공식몰 · 200g</a></li>
           </ul>
+          <p>공식몰 표시가 · 200g 26,000원 · 2026년 12월 5일 확인</p>
           <p>
-            <strong>공식몰 품절</strong> · <time datetime="2026-12-01">2026년 12월 1일</time> 확인.
+            <strong>공식몰 품절</strong> · <time datetime="2026-12-05">2026년 12월 5일</time> 확인.
             재입고 일정은 미확인입니다.
           </p>
           <h2>첫 추출용 시작값</h2>
@@ -434,7 +476,7 @@
             </ul>
           </details>
         </article>
-        <article data-page="bean/yirgacheffe-g2" hidden>
+        <article data-page="bean/yirgacheffe-g2" data-category="guide/beans" hidden>
           <a class="plain" href="#guide/beans">← 원두 목록</a>
           <h1>에센티아팩토리 에티오피아 예가체프 G2</h1>
           <h2>원두 정보</h2>
@@ -446,11 +488,12 @@
             <div><dt>배전</dt><dd>시티 · 약배전</dd></div>
             <div><dt>판매처 향미</dt><dd>군고구마와 흑설탕의 단맛, 캐슈넛, 부드러운 산미와 홍차 같은 여운</dd></div>
           </dl>
-          <h2>구매처</h2>
+          <h2>구매처와 가격</h2>
           <ul class="bean-shops">
             <li><a href="https://essentiafactory.com/product/%EC%97%90%ED%8B%B0%EC%98%A4%ED%94%BC%EC%95%84-%EC%98%88%EA%B0%80%EC%B2%B4%ED%94%84-g2-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/39/">에센티아팩토리 공식몰</a> · 200g, 500g, 1kg · 홀빈과 분쇄 옵션</li>
             <li><a href="https://item.gmarket.co.kr/Item?goodsCode=2452167861">G마켓 · 에센티아팩토리 1kg</a></li>
           </ul>
+          <p>공식몰 표시가 · 홀빈 200g 8,900원 · 2026년 12월 5일 확인</p>
           <h2>첫 추출용 시작값</h2>
           <p data-recipe-summary="yirgacheffe-g2"></p>
           <a class="plain" href="#brew?recipe=yirgacheffe-g2">핫 드립 순서 보기 →</a>
@@ -461,8 +504,8 @@
             </ul>
           </details>
         </article>
-        <article data-page="guide/technique" hidden>
-          <a class="plain" href="#know">← 커피 알아보기</a>
+        <article data-page="guide/technique" data-category="recipes" hidden>
+          <a class="plain" href="#recipes">← 레시피</a>
           <h1>추출 기법</h1>
           <h2>뜸들이기·나눠 붓기·센터푸어는 어떻게 할까?</h2>
           <p>
@@ -608,8 +651,8 @@
             </ul>
           </details>
         </article>
-        <article data-page="guide/grinder" hidden>
-          <a class="plain" href="#know">← 커피 알아보기</a>
+        <article data-page="guide/grinder" data-category="equipment" hidden>
+          <a class="plain" href="#equipment">← 장비</a>
           <h1>그라인더</h1>
           <h2>핸드드립 원두는 얼마나 곱게 갈까?</h2>
           <p>
@@ -715,8 +758,8 @@
             </ul>
           </details>
         </article>
-        <article data-page="guide/dripper" hidden>
-          <a class="plain" href="#know">← 커피 알아보기</a>
+        <article data-page="guide/dripper" data-category="equipment" hidden>
+          <a class="plain" href="#equipment">← 장비</a>
           <h1>드리퍼</h1>
           <h2>드리퍼 안쪽을 들여다보세요</h2>
           <p>
@@ -861,8 +904,8 @@
             </ul>
           </details>
         </article>
-        <article data-page="guide/filter" hidden>
-          <a class="plain" href="#know">← 커피 알아보기</a>
+        <article data-page="guide/filter" data-category="equipment" hidden>
+          <a class="plain" href="#equipment">← 장비</a>
           <h1>필터</h1>
           <h2>내 드리퍼에 맞는 종이필터 고르기</h2>
           <p>
@@ -1009,8 +1052,8 @@
             </ul>
           </details>
         </article>
-        <article data-page="guide/assist" hidden>
-          <a class="plain" href="#know">← 커피 알아보기</a>
+        <article data-page="guide/assist" data-category="equipment" hidden>
+          <a class="plain" href="#equipment">← 장비</a>
           <h1>핸드드립 어시스트</h1>
           <p>
             빈플러스 오토 핸드드립 어시스트는 드리퍼 위에 올려 물을 여러
@@ -1058,7 +1101,8 @@
             </ul>
           </details>
         </article>
-        <section data-page="brew" hidden>
+        <section data-page="brew" data-category="recipes" hidden>
+          <a class="plain" href="#recipes">← 전체 레시피</a>
           <h1>내 커피 내리기</h1>
           <div class="brew-layout">
             <form
