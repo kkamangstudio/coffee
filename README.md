@@ -17,8 +17,19 @@
 | 레시피 | 출처에 따른 원두·장비와 추출 순서. 보유 장비에 관계없이 수록한다. 직접 내린 잔 중 공개한 기록은 ‘까망커피 레시피’에서 날짜·설정·맛을 확인한다. |
 | 티 | 차 종류·산지·원료, 구매처와 중량별 가격, 찻잎량·물 온도·우림 시간. 현재 공개 상품 없음. |
 
-- 장비 상세 발행 대상은 빈플러스 DV02와 오토 핸드드립 어시스트다. 제품 정보와 표시가는 각 상세에 연결한 빈플러스 공식몰에서 확인했다.
+- 장비 상세 발행 목록은 아래에서 확인할 수 있습니다. 각 상세에 제품 규격과 호환 정보의 출처를 연결합니다.
 - 확인된 상품의 공식몰 표시가를 기준 용량 및 확인일과 함께 싣는다. 개인 실구매액과 구매 횟수는 비공개 원본에서 관리한다.
+
+### 장비 상세
+
+- [빈플러스 DV02](https://kkamangstudio.github.io/coffee/#equipment/dv02)
+- [빈플러스 오토 핸드드립 어시스트](https://kkamangstudio.github.io/coffee/#equipment/assist)
+- [와블리스 HG10a](https://kkamangstudio.github.io/coffee/#equipment/hg10a)
+- [노스트로 전기 드립포트](https://kkamangstudio.github.io/coffee/#equipment/nostro)
+- [칼리타 102 계열](https://kkamangstudio.github.io/coffee/#equipment/kalita-102)
+- [하리오 V60 네오 01](https://kkamangstudio.github.io/coffee/#equipment/v60-neo-01)
+- [하리오 스위치](https://kkamangstudio.github.io/coffee/#equipment/hario-switch)
+- [웨이브 185 종이필터](https://kkamangstudio.github.io/coffee/#equipment/wave-185-filter)
 
 ### 원두 상세와 구매처
 
