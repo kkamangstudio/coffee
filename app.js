@@ -1,7 +1,7 @@
 const site = document.getElementById("coffee-brew-guide");
 const pages = Array.from(site.querySelectorAll("[data-page]"));
 const referencePages = pages.filter((page) =>
-  page.matches('article, [data-page="equipment"], [data-page="recipes"], [data-page="tea"]'),
+  page.matches('article, [data-page="equipment"], [data-page="recipes"], [data-page="my-recipes"], [data-page="know"], [data-page="tea"]'),
 );
 const searchForm = site.querySelector('form[role="search"]');
 const searchField = searchForm.elements.q;
@@ -21,11 +21,12 @@ function catalogTile(href, title, summary) {
 }
 
 const recipeList = site.querySelector("[data-recipe-list]");
-for (const { href, title, equipment } of brewPage.searchEntries) {
-  recipeList.append(catalogTile(href, title, equipment));
+const adaptedRecipes = site.querySelector("[data-adapted-recipe-list]");
+for (const { href, title, equipment, adapted } of brewPage.searchEntries) {
+  (adapted ? adaptedRecipes : recipeList).append(catalogTile(href, title, equipment));
 }
 site.querySelector("[data-all-recipes]").textContent =
-  `전체 레시피 ${recipeList.childElementCount}개 보기 →`;
+  `전체 레시피 ${brewPage.searchEntries.length}개 보기 →`;
 
 const brewLog = site.querySelector("[data-brew-log]");
 for (const { href, title, summary } of brewPage.publishedBrews) {
@@ -85,6 +86,10 @@ function renderPage(moveFocus = false) {
     searchField.value = query.get("q") || "";
     renderSearch(searchField.value);
   }
+  if (current.dataset.page === "brew") {
+    if (query.has("recipe")) brewPage.openRecipe(query.get("recipe"), query.get("grinder"));
+    else brewPage.openTool();
+  }
   for (const link of site.querySelectorAll("nav a, .brand")) {
     if (link.hash === "#" + current.dataset.page)
       link.setAttribute("aria-current", "page");
@@ -101,9 +106,6 @@ function renderPage(moveFocus = false) {
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }
-  if (current.dataset.page === "brew" && query.has("recipe")) {
-    brewPage.openRecipe(query.get("recipe"), query.get("grinder"));
   }
 }
 

@@ -550,6 +550,13 @@ body {
   gap: clamp(12px, 2vw, 22px);
   margin-top: 16px;
 }
+#coffee-brew-guide .brew-layout.brew-reader {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 58rem;
+}
+#coffee-brew-guide :is([data-brew-equipment], [data-brew-log-empty], [data-brew-log], [data-page="know"] .grid) {
+  margin-top: 12px;
+}
 #coffee-brew-guide .brew-panel {
   min-width: 0;
   padding: clamp(14px, 2.25vw, 23px);
@@ -702,11 +709,5 @@ body {
 @media (max-width: 540px) {
   #coffee-brew-guide :is([data-page="equipment"], [data-page="recipes"]) .grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (min-width: 661px) {
-  #coffee-brew-guide .categories {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

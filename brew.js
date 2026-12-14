@@ -2,6 +2,11 @@ const brewPage = (() => {
   const page = document.querySelector('[data-page="brew"]');
   const form = page.querySelector("form");
   const result = page.querySelector("[data-brew-result]");
+  const back = page.querySelector("[data-brew-back]");
+  const heading = page.querySelector("h1");
+  const equipment = page.querySelector("[data-brew-equipment]");
+  const resultHeading = result.querySelector("h2");
+  const examples = result.querySelector("[data-brew-examples]");
   const status = result.querySelector("[role='status']");
   const details = result.querySelector("[data-brew-details]");
   const assistDetails = result.querySelector("[data-brew-assist]");
@@ -199,7 +204,7 @@ const brewPage = (() => {
 
     return {
       id: method.id + "-" + suffix,
-      title: method.title,
+      title: method.title + (withV60 ? "" : " · DV02 응용"),
       bean: method.bean,
       dripper,
       filter,
@@ -210,6 +215,7 @@ const brewPage = (() => {
       extractMl,
       temperature: method.temperature,
       grind: "약 950µm ±100µm",
+      referenceGrinders: withV60 ? ["c40", "ek43s"] : undefined,
       settings,
       prep:
         `눈금이 있는 서버 위에 드리퍼를 올려요. 마른 필터에 원두 ${coffeeGrams}g을 담아 평평하게 펴고 저울을 0g에 맞춰요. 뜸을 들인 뒤에는 서버에 모이는 양을 보고 진행해요. 본 추출의 회차별 주입량과 총 주입량은 정해져 있지 않아요.`,
@@ -258,17 +264,16 @@ const brewPage = (() => {
         `핫은 따뜻한 물 ${coffeeGrams * method.hotRatio}g을 원액에 더해요. 아이스는 물 ${coffeeGrams * method.iceMinRatio}~${coffeeGrams * 2}g을 섞은 뒤 얼음을 채운 잔에 따라요.`,
       dilutionIllustration: "doha-v60-dilute",
       basis:
-        (withV60
-          ? "영상 카드의 15g 예시를 1인용 V60과 전용 필터에 적용했어요. 원본 분쇄 기준은 코만단테 19~20클릭, EK43S 11~12, 참고 입도 약 950µm ±100µm예요. "
-          : "영상 카드의 30g 환산과 칼리타 웨이브 적용에 관한 제작자 답글을 바탕으로 DV02와 웨이브 185에 적용한 시험 조합이에요. ") +
-        "HG10a 60클릭은 와블리스 분쇄 그래프를 참고해 잡은 첫 잔 시험값이에요.",
+        withV60
+          ? "영상 카드의 15g 예시를 1인용 V60과 전용 필터에 적용했어요."
+          : "영상 카드의 30g 환산과 칼리타 웨이브 적용에 관한 제작자 답글을 바탕으로 DV02와 웨이브 185에 적용한 시험 조합이에요. HG10a 60클릭은 와블리스 분쇄 그래프를 참고한 첫 잔 시작값이에요.",
       sources: [
         ["양지원 브루잉 다이어리 · 도하커피 레시피 카드", "https://www.youtube.com/watch?v=OuyH0SSzqsg&t=" + method.cardTime + "s"],
         ["양지원 · 입도 안내 댓글", "https://www.youtube.com/watch?v=OuyH0SSzqsg&lc=UgxuSTwqbN-9AYvdcC54AaABAg"],
-        hg10aGrindSource,
         ...(withV60 ? [] : [
           ["양지원 · 웨이브 적용 답글", "https://www.youtube.com/watch?v=OuyH0SSzqsg&lc=UgwkAsYy3JJKvybUpuF4AaABAg"],
           dv02Source,
+          hg10aGrindSource,
         ]),
       ],
     };
@@ -606,24 +611,30 @@ const brewPage = (() => {
 
   function showRecipe() {
     const selected = Object.fromEntries(new FormData(form));
-    const assist = assists[selected.assist];
     const recipe = recipes.find(
       (entry) =>
         (!entry.grinder || entry.grinder === selected.grinder) &&
         ["bean", "dripper", "filter"].every(
           (key) => entry[key] === selected[key],
         ) &&
-        (assist
+        (selected.assist
           ? entry.assist === selected.assist
           : !entry.assist && entry.technique === selected.technique),
     );
+    renderRecipe(recipe, selected.assist, selected.grinder);
+  }
+
+  function renderRecipe(recipe, assistType, grinder, verified) {
+    const assist = verified ? undefined : assists[assistType];
     assistDetails.hidden = !assist;
     if (assist) {
       details.hidden = true;
       status.textContent = recipe
         ? "첫 추출용 시작값"
         : "빈플러스 설명서 · 1인분 기본 추출법";
-      assistDetails.querySelector("h3").textContent = recipe
+      const assistHeading = assistDetails.querySelector("h3");
+      assistHeading.hidden = form.hidden;
+      assistHeading.textContent = recipe
         ? choices.bean[recipe.bean]
         : assist.name;
       assistDetails.querySelector("[data-assist-combination]").hidden = !recipe;
@@ -655,21 +666,17 @@ const brewPage = (() => {
       return;
     }
 
-    // Verified records contain the full brew for the same grinder and the same four inputs.
-    const verified = recipe.verifiedBrews?.[selected.grinder];
     const brew = verified ?? recipe;
-    const setting = verified
-      ? verified.setting
-      : recipe.settings[selected.grinder];
+    const setting = verified?.setting ?? recipe.settings?.[grinder];
+    const referenceSettings = (recipe.referenceGrinders ?? Object.keys(recipe.settings ?? {}))
+      .map((model) => choices.grinder[model] + " " + recipe.settings[model])
+      .join(" · ");
     status.textContent = verified
       ? "실제 추출에서 확인한 값 · " + verified.date
-      : "첫 추출용 시작값";
-    const confirmation = verified
-      ? verified.note
-      : "이 조합의 까망커피 실제 추출 확인값은 아직 없어요.";
+      : recipe.grinder || !form.hidden ? "첫 추출용 시작값" : "레시피 기준";
     result.querySelector("[data-brew-confirmation]").textContent = [
       recipe.beanNote,
-      confirmation,
+      verified?.note,
     ]
       .filter(Boolean)
       .join(" ");
@@ -681,8 +688,8 @@ const brewPage = (() => {
     result.querySelector("[data-brew-grind]").textContent =
       setting || brew.grind;
     result.querySelector("[data-brew-grind-note]").textContent = setting
-      ? choices.grinder[selected.grinder]
-      : "이 모델의 눈금 자료 없음";
+      ? choices.grinder[grinder]
+      : grinder ? "이 모델의 눈금 자료 없음" : referenceSettings;
     result.querySelector("[data-brew-temp]").textContent = brew.temperature;
     result.querySelector("[data-brew-dose-label]").textContent = brew.extractMl
       ? "원두 / 서버 목표 원액"
@@ -706,9 +713,13 @@ const brewPage = (() => {
       dilution.querySelector(".brew-after-step"),
       brew.dilutionIllustration,
     );
-    result.querySelector("[data-brew-basis]").textContent = brew.basis;
+    const dohaConversion = !verified && grinder === "hg10a" && recipe.referenceGrinders;
+    result.querySelector("[data-brew-basis]").textContent = dohaConversion
+      ? brew.basis + " HG10a 60클릭은 와블리스 분쇄 그래프를 참고한 첫 잔 시작값이에요."
+      : brew.basis;
+    const sources = dohaConversion ? [...brew.sources, hg10aGrindSource] : brew.sources;
     result.querySelector("[data-brew-sources]").replaceChildren(
-      ...brew.sources.map(([title, url]) => {
+      ...sources.map(([title, url]) => {
         const item = document.createElement("li");
         const link = document.createElement("a");
         link.href = url;
@@ -731,31 +742,39 @@ const brewPage = (() => {
     form.requestSubmit();
   }
 
-  function clearRecipeLink() {
-    if (location.hash.startsWith("#brew?")) {
-      history.replaceState(history.state, "", "#brew");
-    }
+  function showToolPrompt() {
+    details.hidden = true;
+    assistDetails.hidden = true;
+    status.textContent = "조합을 고르고 ‘내 조합 레시피 보기’를 눌러 주세요.";
+  }
+
+  function setMode(reader, backRoute, backLabel) {
+    form.hidden = reader;
+    examples.hidden = reader;
+    equipment.hidden = true;
+    page.querySelector(".brew-layout").classList.toggle("brew-reader", reader);
+    back.href = "#" + backRoute;
+    back.textContent = "← " + backLabel;
+    resultHeading.textContent = reader ? "추출 순서" : "내 조합 레시피";
+    if (reader) page.dataset.category = backRoute;
+    else delete page.dataset.category;
   }
 
   form.addEventListener("change", (event) => {
-    clearRecipeLink();
     if (event.target === form.elements.dripper) updateEquipment();
     if (updateTechnique()) {
       showRecipe();
       return;
     }
-    details.hidden = true;
-    assistDetails.hidden = true;
-    status.textContent = "조합을 고르고 ‘내 조합 레시피 보기’를 눌러 주세요.";
+    showToolPrompt();
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     showRecipe();
-    result.querySelector("h2").focus();
+    resultHeading.focus();
   });
   page.querySelectorAll("[data-brew-example]").forEach((button, index) => {
     button.addEventListener("click", () => {
-      clearRecipeLink();
       selectRecipe(recipes[index]);
     });
   });
@@ -769,27 +788,47 @@ const brewPage = (() => {
         href: "#brew?recipe=" + id,
         title: title ?? choices.bean[bean],
         equipment,
-        summary: ["핸드드립 레시피", equipment, beanNote].filter(Boolean).join(" · "),
+        adapted: Boolean(grinder),
+        summary: [grinder ? "첫 추출용 시작값" : "핸드드립 레시피", equipment, beanNote].filter(Boolean).join(" · "),
       };
     }),
     publishedBrews: recipes.flatMap((recipe) =>
       Object.entries(recipe.verifiedBrews ?? {}).map(([grinder, record]) => ({
         href: "#brew?" + new URLSearchParams({ recipe: recipe.id, grinder }),
-        title: (recipe.title ?? choices.bean[recipe.bean]) + " · 까망커피 레시피",
+        title: (recipe.title ?? choices.bean[recipe.bean]) + " · 내가 먹는 레시피",
         summary: [record.date, choices.dripper[recipe.dripper], choices.grinder[grinder], record.note].join(" · "),
       })),
     ),
     openRecipe(id, grinder) {
       const recipe = recipes.find((entry) => entry.id === id);
-      if (recipe) {
-        selectRecipe(recipe, recipe.verifiedBrews?.[grinder] ? grinder : recipe.exampleGrinder);
-      } else {
+      const records = recipe?.verifiedBrews;
+      const verified = records && Object.hasOwn(records, grinder) ? records[grinder] : undefined;
+      setMode(true, verified ? "my-recipes" : "recipes", verified ? "내가 먹는 레시피" : "레시피");
+      if (!recipe) {
+        heading.textContent = "레시피를 찾을 수 없어요";
         details.hidden = true;
         assistDetails.hidden = true;
-        status.textContent =
-          "레시피를 찾을 수 없어요. 아래 등록된 조합을 골라 주세요.";
-        result.querySelector("h2").focus();
+        result.hidden = true;
+        return;
       }
+      heading.textContent = recipe.title ?? choices.bean[recipe.bean];
+      equipment.textContent = [
+        choices.dripper[recipe.dripper],
+        compatibleFilters[recipe.dripper][recipe.filter],
+        assists[recipe.assist]?.name ?? choices.technique[recipe.technique],
+      ].join(" · ");
+      equipment.hidden = false;
+      result.hidden = false;
+      renderRecipe(recipe, recipe.assist, verified ? grinder : recipe.grinder, verified);
+    },
+    openTool() {
+      setMode(false, "know", "추출 가이드");
+      heading.textContent = "내 장비로 조합하기";
+      result.hidden = false;
+      form.reset();
+      updateEquipment();
+      updateTechnique();
+      showToolPrompt();
     },
   };
 })();
