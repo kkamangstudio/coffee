@@ -52,6 +52,8 @@
 
 [레시피 도감](https://kkamangstudio.github.io/coffee/#recipes)에는 유튜브를 보고 정리한 레시피 17개와 비교 시연 1개를 싣습니다. `recipes.js`의 공개 목록으로 도감과 전체 검색을 구성합니다. [두 레시피 비교](https://kkamangstudio.github.io/coffee/#recipes/compare)와 [한 단계씩 보기](https://kkamangstudio.github.io/coffee/#recipe/an-hot/steps)를 지원합니다. 주입량, 저울 누적량, 서버에 받은 원액과 나중에 더하는 물을 구분합니다.
 
+맛과 용도는 영상의 시연·시음·조절 설명을 구분해 표시합니다. 기본 방식에 해당하는 레시피를 먼저 보여주고 물 붓기를 바꿔야 하는 경우에는 조절로 표시합니다. 원두 추천은 도감의 배전과 향미에 따른 제안이며 실제 추출 기록과 구분합니다. 장비는 해당 모델, 호환 예시 또는 규격 가이드로 연결합니다.
+
 - [안스타 · V60 기본 핫](https://kkamangstudio.github.io/coffee/#recipe/an-hot)
 - [카스야 테츠 · 두 온도 스위치](https://kkamangstudio.github.io/coffee/#recipe/switch-kasuya)
 - [정인성 · 484 핸드드립](https://kkamangstudio.github.io/coffee/#recipe/jung-484)

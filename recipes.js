@@ -14,6 +14,16 @@ const recipeLibrary = (() => {
   const recipes = [
     {
       id: "an-hot",
+      pairing: {
+        tone: "base",
+        heading: "처음 만난 원두의 기준을 잡을 때",
+        note: "안스타는 처음 쓰는 원두에 이 비율로 시작합니다. 225g을 유지하면서 산미와 향은 첫 번째 본 주입에, 단맛과 부드러움은 두 번째 본 주입에 물을 더 배분해 비교합니다.",
+        time: 635,
+        source: "영상 설명",
+        beans: ["yirgacheffe-g2", "colombia-decaf"],
+        gear: "cone",
+        adjust: ["bright", "sweet"],
+      },
       name: "V60 기본 핫",
       author: "안스타",
       kind: "V60",
@@ -67,6 +77,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "switch-kasuya",
+      pairing: {
+        tone: "temp",
+        heading: "온도를 바꿔 마지막 물만 우릴 때",
+        note: "앞의 200g과 마지막 100g의 온도가 다릅니다. 식으면서 향이 어떻게 달라지는지 살펴볼 원두를 골랐습니다.",
+        time: 342,
+        source: "추출 방식",
+        beans: ["pina-colada", "yirgacheffe-g2"],
+        gear: "switch",
+      },
       name: "두 온도 스위치",
       author: "카스야 테츠",
       kind: "스위치",
@@ -126,6 +145,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "jung-484",
+      pairing: {
+        tone: "strong",
+        heading: "원액을 내리고 물을 더할 때",
+        note: "96°C 물로 내린 뒤 원액에 80°C 물을 더합니다. 가수 전후에 고소한 향과 단맛의 농도를 비교해 보세요.",
+        time: 200,
+        source: "가수 방법",
+        beans: ["brazil-decaf", "colombia-decaf"],
+        gear: "basic",
+      },
       name: "484 핸드드립",
       author: "정인성",
       kind: "기타",
@@ -180,6 +208,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "park-ice",
+      pairing: {
+        tone: "ice",
+        heading: "서버에서 바로 식힐 때",
+        note: "서버에 얼음을 넣고 추출합니다. 차갑게 마실 때도 구별하기 쉬운 과일 향이나 홍차 여운을 기준으로 골랐습니다.",
+        time: 508,
+        source: "아이스 시연",
+        beans: ["pina-colada", "yirgacheffe-g2"],
+        gear: "cone",
+      },
       name: "V60 센터푸어 아이스",
       author: "박상호",
       kind: "V60",
@@ -234,6 +271,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "doha-139",
+      pairing: {
+        tone: "strong",
+        heading: "중·강배전으로 진하게 내릴 때",
+        note: "영상의 중·강배전 조건에 맞춰 중배전 두 종을 골랐습니다. 고소한 쪽과 캐러멜 향 중에서 선택해 보세요.",
+        time: 2184,
+        source: "배전 기준",
+        beans: ["brazil-decaf", "colombia-decaf"],
+        gear: "small",
+      },
       name: "전통 드립 1·3·9",
       author: "도하커피",
       kind: "V60",
@@ -290,6 +336,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "yang-wave",
+      pairing: {
+        tone: "strong",
+        heading: "원액 한 가지로 여러 음료를 만들 때",
+        note: "중약배전에는 영상에서 92~96°C를 제시합니다. 아주 밝고 밀도가 높은 원두는 향미가 덜 드러날 수 있다고 설명합니다.",
+        time: 187,
+        source: "배전 기준",
+        beans: ["pina-colada"],
+        gear: "wave",
+      },
       name: "칼리타 웨이브 정드립",
       author: "양지원",
       kind: "웨이브",
@@ -339,6 +394,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "an-ice",
+      pairing: {
+        tone: "ice",
+        heading: "얼음 잔에 옮겨 차갑게 마실 때",
+        note: "빈 서버에 진하게 내린 뒤 얼음 잔으로 옮기는 방식입니다. 과일 향과 캐러멜 향 중에서 골라 보세요.",
+        time: 841,
+        source: "아이스 시연",
+        beans: ["pina-colada", "colombia-decaf"],
+        gear: "cone",
+      },
       name: "V60 기본 아이스",
       author: "안스타",
       kind: "V60",
@@ -392,6 +456,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "kasuya-46",
+      pairing: {
+        tone: "sweet",
+        heading: "단맛을 더 살리고 싶을 때",
+        note: "단맛을 살리려면 영상처럼 첫 물은 50g, 두 번째 물은 70g을 붓습니다. 두 번에 120g을 채운 뒤 나머지 180g으로 농도를 맞춥니다.",
+        time: 140,
+        source: "영상 설명",
+        beans: ["yirgacheffe-g2", "colombia-decaf"],
+        gear: "cone",
+      },
       name: "4:6 메소드",
       author: "카스야 테츠",
       kind: "V60",
@@ -455,6 +528,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "park-hot",
+      pairing: {
+        tone: "light",
+        heading: "약배전 원두로 수위를 유지하며 내릴 때",
+        note: "기본 시연은 약배전 16g에 95°C입니다. 도감에서 같은 배전으로 표시된 원두를 골랐습니다.",
+        time: 195,
+        source: "배전 기준",
+        beans: ["yirgacheffe-g2"],
+        gear: "cone",
+      },
       name: "V60 센터푸어 핫",
       author: "박상호",
       kind: "V60",
@@ -509,6 +591,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "doha-155",
+      pairing: {
+        tone: "strong",
+        heading: "약배전으로 원액을 받을 때",
+        note: "약배전용 레시피입니다. 75mL를 받은 뒤 물을 더하면서 홍차 같은 여운을 살펴보세요.",
+        time: 2398,
+        source: "배전 기준",
+        beans: ["yirgacheffe-g2"],
+        gear: "small",
+      },
       name: "전통 드립 1·5·5",
       author: "도하커피",
       kind: "V60",
@@ -565,6 +656,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "doha-333",
+      pairing: {
+        tone: "strong",
+        heading: "중강배전으로 묵직한 원액을 받을 때",
+        note: "중강배전 20g에 맞춘 방식입니다. 봉투에 중강배전 또는 미디엄 다크로 적힌 원두를 찾으세요.",
+        time: 121,
+        source: "배전 기준",
+        beans: [],
+        gear: "wave",
+      },
       name: "웨이브 3·3·3",
       author: "도하커피",
       kind: "웨이브",
@@ -613,6 +713,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "chemex",
+      pairing: {
+        tone: "specific",
+        heading: "아부 게이샤의 향을 비교할 때",
+        note: "시연에 쓴 아부 게이샤를 기준으로 합니다. 첫 분쇄 뒤 체로 거르는 과정이 포함됩니다.",
+        time: 634,
+        source: "시연 원두",
+        beans: [],
+        gear: "chemex",
+      },
       name: "케멕스 아부 게이샤",
       author: "김승백",
       kind: "케멕스",
@@ -668,6 +777,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "jung-462",
+      pairing: {
+        tone: "strong",
+        heading: "원액을 받아 농도를 직접 맞출 때",
+        note: "원액 약 70~80g에 물을 따로 섞습니다. 같은 원액을 진하게 또는 부드럽게 마시며 단맛의 인상을 비교해 보세요.",
+        time: 635,
+        source: "가수 방법",
+        beans: ["colombia-decaf", "brazil-decaf"],
+        gear: "steady",
+      },
       name: "462 슈가드립",
       author: "정인성",
       kind: "기타",
@@ -716,6 +834,16 @@ const recipeLibrary = (() => {
     },
     {
       id: "switch-emi",
+      pairing: {
+        tone: "bright",
+        heading: "향과 산미를 또렷하게 느끼고 싶을 때",
+        note: "영상에서는 두 번째 물을 중앙에 부었을 때 향과 산미가 또렷했습니다. 단맛과 바디를 더하고 싶다면 영상 카드의 제안대로 원을 그리며 부어 보세요.",
+        time: 179,
+        source: "영상 시음",
+        beans: ["yirgacheffe-g2", "pina-colada"],
+        gear: "switch",
+        adjust: ["sweet"],
+      },
       name: "두 번 붓는 스위치",
       author: "에미 후카호리",
       kind: "스위치",
@@ -755,6 +883,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "switch-nelson",
+      pairing: {
+        tone: "sweet",
+        heading: "두 잔 분량에서 단맛을 느끼고 싶을 때",
+        note: "영상 시음에서 단맛이 두드러졌습니다. 캐러멜이나 흑설탕을 떠올리는 단맛이 표기된 두 원두를 골랐습니다.",
+        time: 246,
+        source: "영상 시음",
+        beans: ["colombia-decaf", "yirgacheffe-g2"],
+        gear: "switch",
+      },
       name: "두 잔 스위치",
       author: "넬슨 푸",
       kind: "스위치",
@@ -814,6 +951,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "switch-sherry",
+      pairing: {
+        tone: "immersion",
+        heading: "마지막 물만 잠시 가둬 우릴 때",
+        note: "앞의 두 번은 흘려보내고 마지막 90g만 우립니다. 향과 질감이 다른 두 원두를 같은 순서로 비교해 보세요.",
+        time: 460,
+        source: "추출 방식",
+        beans: ["pina-colada", "brazil-decaf"],
+        gear: "switch",
+      },
       name: "마지막에 우리기",
       author: "셰리 쉬",
       kind: "스위치",
@@ -867,6 +1013,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "switch-kim",
+      pairing: {
+        tone: "ice",
+        heading: "원두의 배전에 맞춰 아이스로 내릴 때",
+        note: "약배전은 20g, 중배전은 19g입니다. 배전에 따라 온도와 붓는 위치가 달라집니다. 아래 원두의 배전을 먼저 확인하세요.",
+        time: 698,
+        source: "배전 기준",
+        beans: ["yirgacheffe-g2", "colombia-decaf"],
+        gear: "switch",
+      },
       name: "스위치 아이스",
       author: "김승백",
       kind: "스위치",
@@ -915,6 +1070,15 @@ const recipeLibrary = (() => {
     },
     {
       id: "yang-4774",
+      pairing: {
+        tone: "contrast",
+        heading: "붓는 위치에 따른 차이를 비교할 때",
+        note: "페루 워시드 게이샤 비교에서 원을 그린 잔의 단맛과 바디가 더 두드러졌습니다. 도감에서는 약배전과 워시드 조건이 겹치는 원두를 골랐습니다.",
+        time: 882,
+        source: "비교 시음",
+        beans: ["yirgacheffe-g2"],
+        gear: "neo",
+      },
       name: "4·7·7·4 비교 시연",
       author: "양지원",
       kind: "오리가미·네오",
@@ -1151,6 +1315,257 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       .replaceAll("아이스", "iced")
       .replaceAll("switch", "스위치")
       .replaceAll("웨이브", "wave");
+  const profiles = {
+    base: ["기본 · 범용", "base"],
+    bright: ["산미 · 향", "bright"],
+    sweet: ["단맛", "sweet"],
+    strong: ["진한 원액", "strong"],
+    light: ["약배전", "base"],
+    temp: ["온도 조절", "base"],
+    ice: ["아이스", "bright"],
+    immersion: ["부분 침지", "base"],
+    specific: ["원두 지정", "base"],
+    contrast: ["향미 비교", "sweet"],
+  };
+
+  const accessories = {
+    switch: [
+      [
+        "equipment/hario-switch",
+        "하리오 스위치",
+        "밸브 사용법과 필터 크기",
+        "switch",
+      ],
+    ],
+    small: [
+      [
+        "equipment/v60-neo-01",
+        "소형 V60 예시 · 네오 01",
+        "도감의 01 규격 예시예요. 영상의 세부 모델은 미확인입니다.",
+        "neo",
+      ],
+    ],
+    neo: [
+      [
+        "equipment/v60-neo-01",
+        "하리오 네오 01",
+        "네오 계열의 01 규격 예시입니다.",
+        "neo",
+      ],
+    ],
+    wave: [
+      [
+        "guide/filter",
+        "웨이브 필터 크기",
+        "드리퍼 표기와 155·185 규격 대조하기",
+        "wave",
+      ],
+    ],
+    cone: [
+      [
+        "guide/filter",
+        "V60 필터 규격",
+        "사용하는 드리퍼의 01·02 표기 확인하기",
+        "cone",
+      ],
+    ],
+    steady: [
+      [
+        "equipment/kalita-102",
+        "대안 · 칼리타 102 계열",
+        "영상에서 제안한 칼리타 계열의 한 예입니다.",
+        "kalita",
+      ],
+    ],
+    chemex: [
+      [
+        "guide/grinder",
+        "분쇄도 가이드",
+        "그라인더의 영점과 눈금 읽는 법",
+        "mill",
+      ],
+    ],
+    basic: [
+      [
+        "guide/dripper",
+        "드리퍼 선택 가이드",
+        "모양에 따른 물 빠짐 차이 확인하기",
+        "cone",
+      ],
+    ],
+  };
+  const flavors = {
+    "yirgacheffe-g2": "부드러운 산미 · 흑설탕 · 홍차",
+    "colombia-decaf": "캐러멜 단맛 · 코코넛",
+    "brazil-decaf": "땅콩 · 마카다미아 · 다크초콜릿",
+    "pina-colada": "열대과일 향 · 허브 · 크리미한 질감",
+  };
+  const profile = (r) => profiles[r.pairing.tone];
+  const badge = (r) =>
+    '<span class="badge ' + profile(r)[1] + '">' + profile(r)[0] + "</span>";
+  const browse = (path, content, cls = "") =>
+    '<a class="' +
+    cls +
+    '" href="#' +
+    path +
+    '">' +
+    content +
+    '<span aria-hidden="true">→</span></a>';
+  const fitSource = (r) => {
+    const { time: t, source: e } = r.pairing;
+    return (
+      '<a class="watch" href="https://www.youtube.com/watch?v=' +
+      r.v +
+      "&amp;t=" +
+      t +
+      's" target="_blank" rel="noopener">' +
+      e +
+      " " +
+      Math.floor(t / 60) +
+      ":" +
+      String(t % 60).padStart(2, "0") +
+      " ↗</a>"
+    );
+  };
+  const useGear = (r) => [
+    ...accessories[r.pairing.gear],
+    [
+      "equipment/nostro",
+      "드립포트 예시 · 노스트로",
+      "온도와 물줄기 조절법",
+      "pot",
+    ],
+  ];
+  function equipLinks(r) {
+    return (
+      '<div class="equipRefs">' +
+      useGear(r)
+        .map(([url, name, desc, id]) =>
+          browse(
+            url,
+            '<svg aria-hidden="true" viewBox="0 0 300 230" stroke-linejoin="round" stroke-linecap="round">' +
+              (id === "cone" ? filterDrawing(id) : device(id)) +
+              "</svg><div><b>" +
+              name +
+              "</b><small>" +
+              desc +
+              "</small></div>",
+            "ref",
+          ),
+        )
+        .join("") +
+      "</div>"
+    );
+  }
+  function picks(r) {
+    const { heading, note: why, beans } = r.pairing;
+    const none =
+      r.id === "chemex"
+        ? "도감에 아부 게이샤가 아직 없습니다."
+        : "도감에 배전이 확인된 중강배전 원두가 아직 없습니다.";
+    const suggestions = beans
+      .map((slug) => {
+        const { title: name, roast } = beanLibrary.profiles.get(slug);
+        const flavor = flavors[slug];
+        return browse(
+          "bean/" + slug,
+          '<img alt="" src="./assets/beans/' +
+            slug +
+            '.webp"><div><b>' +
+            name +
+            "</b><small>" +
+            roast +
+            " · " +
+            flavor +
+            "</small></div>",
+          "ref beanLink",
+        );
+      })
+      .join("");
+    return (
+      '<section class="panel suggestion">' +
+      title("BEAN PAIRING", "어울리는 원두") +
+      '<div class="reason"><div class="row">' +
+      badge(r) +
+      fitSource(r) +
+      "</div><h3>" +
+      heading +
+      "</h3><p>" +
+      why +
+      "</p></div>" +
+      (beans.length
+        ? suggestions +
+          '<small class="basis">원두 도감의 배전과 향미를 기준으로 제안한 조합입니다. 실제 추출 결과는 원두와 장비에 따라 달라집니다.</small>'
+        : '<div class="missing"><p>' +
+          none +
+          "</p>" +
+          browse("guide/beans", "원두 도감 보기", "moreBeans") +
+          "</div>") +
+      "</section>"
+    );
+  }
+  function searchPairing(r) {
+    const { heading, beans, adjust = [] } = r.pairing;
+    return [
+      profile(r)[0],
+      heading,
+      ...adjust.map((k) => profiles[k][0]),
+      ...beans.map((id) => {
+        const { title, roast } = beanLibrary.profiles.get(id);
+        return [title, roast, flavors[id]].join(" ");
+      }),
+    ].join(" ");
+  }
+  const tasteMatch = (r) =>
+    st.taste === "all" ||
+    r.pairing.tone === st.taste ||
+    r.pairing.adjust?.includes(st.taste);
+  function tasteLabel(r) {
+    if (!r.pairing.adjust?.includes(st.taste)) return badge(r);
+    return (
+      '<span class="badge ' +
+      st.taste +
+      '">' +
+      (st.taste === "bright" ? "산미" : "단맛") +
+      " 조절</span>"
+    );
+  }
+  const pickTopics = ["all", "base", "bright", "sweet", "strong"];
+  const pickTitle = {
+    all: "전체",
+    base: "기본 · 범용",
+    bright: "산미 · 향",
+    sweet: "단맛",
+    strong: "진한 원액",
+  };
+  const topicNote = {
+    all: "",
+    base: "처음 쓰는 원두로 기준을 잡기 좋은 레시피입니다.",
+    bright:
+      "영상 시음에서 향과 산미가 돋보였거나, 산미를 살리는 조절법이 소개된 레시피입니다.",
+    sweet:
+      "단맛을 겨냥한 방식과 영상에서 단맛을 더하는 조절법을 소개한 레시피입니다.",
+    strong: "원액을 따로 받은 뒤 물이나 우유를 더해 농도를 조절합니다.",
+  };
+  function pickBar() {
+    return (
+      '<div class="tastebar" aria-label="원하는 맛과 추출 목적" role="group">' +
+      pickTopics
+        .map(
+          (k) =>
+            '<button data-taste="' +
+            k +
+            '" aria-pressed="' +
+            (st.taste === k) +
+            '">' +
+            pickTitle[k] +
+            "</button>",
+        )
+        .join("") +
+      '</div><p id="recipe-tasteHint" aria-live="polite"></p>'
+    );
+  }
+
   const searchable = (r) =>
     [
       r.name,
@@ -1164,6 +1579,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       r.desc,
       r.temp,
       r.amount,
+      searchPairing(r),
     ].join(" ");
   const get = (id) => recipes.find((r) => r.id === id);
   const opt = (v, t) => '<option value="' + v + '">' + t + "</option>";
@@ -1183,6 +1599,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     ko +
     "</h2></div></div>";
   const st = {
+    taste: "all",
     q: "",
     mode: "",
     kind: "",
@@ -1219,6 +1636,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       ill(r) +
       '<div class="copy"><div class="roaster">' +
       info(r) +
+      tasteLabel(r) +
       '</div><div class="row"><h2>' +
       r.name +
       '</h2><span class="arrow">→</span></div><p>' +
@@ -1233,7 +1651,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       mast("recipes") +
       '<div class="tools"><label class="field">' +
       icon("find") +
-      '<input id="recipe-q" type="search" placeholder="레시피, 바리스타, 장비로 검색" aria-label="레시피 검색"></label>' +
+      '<input id="recipe-q" type="search" placeholder="레시피, 원두, 장비, 바리스타 검색" aria-label="레시피 검색"></label>' +
       field("kind", "드리퍼 전체", [
         "V60",
         "스위치",
@@ -1243,7 +1661,9 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
         "기타",
       ]) +
       field("mode", "음료 전체", ["핫", "아이스", "카페오레"]) +
-      '</div><div class="bar row"><div><span id="recipe-total" aria-live="polite"></span><button id="recipe-reset">초기화</button></div><div class="pair">' +
+      "</div>" +
+      pickBar() +
+      '<div class="bar row"><div><span id="recipe-total" aria-live="polite"></span><button id="recipe-reset">초기화</button></div><div class="pair">' +
       field("order", "기본순", ["이름순", "원두 적은 순", "원두 많은 순"]) +
       '<button id="recipe-grid" aria-label="카드 보기">' +
       icon("grid") +
@@ -1252,6 +1672,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       '</button></div></div><div id="recipe-results"></div><div id="recipe-more"></div>';
     function reset() {
       Object.assign(st, {
+        taste: "all",
         q: "",
         mode: "",
         kind: "",
@@ -1262,14 +1683,33 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       listing();
       $("q").focus();
     }
+    const tasteButtons = main.querySelectorAll("[data-taste]");
+    for (const btn of tasteButtons)
+      btn.onclick = () => {
+        st.taste = btn.dataset.taste;
+        st.limit = 6;
+        st.y = 0;
+        results();
+      };
     function results() {
+      for (const btn of tasteButtons)
+        btn.setAttribute("aria-pressed", st.taste === btn.dataset.taste);
+      $("tasteHint").textContent = topicNote[st.taste];
       const terms = st.q.trim().split(/\s+/).map(norm);
       const out = recipes.filter(
         (r) =>
+          tasteMatch(r) &&
           (!st.kind || r.kind === st.kind) &&
           (!st.mode || r.mode.includes(st.mode)) &&
           terms.every((t) => norm(searchable(r)).includes(t)),
       );
+      // Put the demonstrated profile before recipes requiring an adjustment.
+      if (!st.order && st.taste !== "all")
+        out.sort(
+          (a, b) =>
+            Number(b.pairing.tone === st.taste) -
+            Number(a.pairing.tone === st.taste),
+        );
       if (st.order)
         out.sort((x, y) =>
           st.order === "이름순"
@@ -1278,7 +1718,13 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
               (st.order === "원두 적은 순" ? 1 : -1),
         );
       $("total").innerHTML = "레시피 <b>" + out.length + "</b>개";
-      $("reset").hidden = !(st.mode || st.q || st.kind || st.order);
+      $("reset").hidden = !(
+        st.taste !== "all" ||
+        st.mode ||
+        st.q ||
+        st.kind ||
+        st.order
+      );
       for (const k of ["grid", "list"])
         $(k).setAttribute("aria-pressed", k === st.view);
       $("results").className = out.length ? st.view : "";
@@ -1352,6 +1798,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
             '<div class="equip"><b>' + k + "</b><p>" + v + "</p></div>",
         )
         .join("") +
+      equipLinks(r) +
       "</section>"
     );
   }
@@ -1392,9 +1839,11 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       r.id +
       '">다른 레시피와 비교 →</a></div><article><div class="hero">' +
       ill(r) +
-      '<div><span class="roaster">' +
+      '<div><div class="tagline"><span class="roaster">' +
       info(r) +
-      "</span><h1>" +
+      "</span>" +
+      badge(r) +
+      "</div><h1>" +
       r.name +
       "</h1><p>" +
       r.desc +
@@ -1402,13 +1851,14 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       stats(r, true) +
       '</div></div><div class="setup">' +
       equipment(r) +
-      '<section class="panel prep">' +
+      picks(r) +
+      '</div><section class="panel prep">' +
       title("BEFORE BREWING", "시작하기 전에") +
       "<p>" +
       r.prep +
       "</p>" +
       (r.note ? '<p class="notice">' + r.note + "</p>" : "") +
-      '</section></div><section class="panel guide"><div class="row cap">' +
+      '</section><section class="panel guide"><div class="row cap">' +
       title("BREWING STEPS", "추출 순서") +
       '<a class="action" href="' +
       detailURL(r) +
@@ -1475,7 +1925,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
   }
   const optionLabel = (r) => r.author + " · " + r.name;
   function compare(preset) {
-    if (get(preset)) {
+    if (get(preset) && st.a !== preset) {
       st.a = preset;
       if (st.a === st.b) st.b = recipes.find((r) => r.id !== st.a).id;
     }
@@ -1485,11 +1935,28 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
         b = get(st.b);
       const duo = [a, b];
       const rows = [
+        ["맛과 용도", (r) => badge(r) + "<br>" + r.pairing.heading],
+        [
+          "어울리는 원두",
+          (r) =>
+            r.pairing.beans
+              .map((id) =>
+                browse("bean/" + id, beanLibrary.profiles.get(id).title),
+              )
+              .join("") ||
+            (r.id === "chemex" ? "아부 게이샤 · 미등록" : "중강배전 · 미등록"),
+        ],
         ["특징", (r) => r.desc],
         ["원두", (r) => r.grams],
         ["물 온도", (r) => r.temp],
         ["주입 또는 원액", (r) => totalName(r) + " " + totalVal(r)],
-        ["드리퍼와 필터", (r) => r.tool],
+        [
+          "드리퍼와 필터",
+          (r) => {
+            const [href, label] = accessories[r.pairing.gear][0];
+            return r.tool + browse(href, label);
+          },
+        ],
         ["분쇄 기준", (r) => r.grind],
         [
           "붓는 순서",
@@ -1549,6 +2016,8 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
         $(k).value = st[k];
         $(k).onchange = () => {
           st[k] = $(k).value;
+          if (location.hash.startsWith("#recipes/compare/"))
+            history.replaceState(null, "", "#recipes/compare");
           refresh();
           $(k).focus({ preventScroll: true });
         };
@@ -1591,10 +2060,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     const comparing = section === "recipes" && id === "compare";
     const recipe = section === "recipe" ? get(id) : undefined;
     root.hidden = !(listingPage || comparing || recipe);
-    if (root.hidden) {
-      st.y = 0;
-      return false;
-    }
+    if (root.hidden) return false;
     if (comparing) compare(part);
     else if (recipe && part === "steps") follow(recipe);
     else if (recipe) article(recipe);

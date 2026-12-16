@@ -696,5 +696,8 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
     }
     return true;
   }
-  return { open, searchEntries, globalSearch };
+  const profiles = new Map(
+    beans.map(({ id, title, level }) => [id, { title, roast: kor[level] }]),
+  );
+  return { open, searchEntries, globalSearch, profiles };
 })();
