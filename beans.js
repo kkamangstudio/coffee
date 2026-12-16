@@ -299,7 +299,7 @@ const beanLibrary = (() => {
       tones
         .map(
           (t, n) =>
-            '<i style="background:' + (n <= b.level ? t : "#e4e0d8") + '"></i>',
+            n <= b.level ? '<i class="filled" style="--tone:' + t + '"></i>' : "<i></i>",
         )
         .join("") +
       "<span>" +
@@ -469,7 +469,7 @@ const beanLibrary = (() => {
       b.scores
         .map((n, j) => {
           const v = Math.round((n / 6) * 100);
-          return `<div class="metric"><span>${["산미", "고소함", "바디감"][j]}</span><div class="track" style="--tone:${["#b05a36", "#af782e", "#326958"][j]};--fill:${v}%"></div><b aria-label="환산 ${v}, 판매처 표기 ${n}칸 (전체 6칸)">${v}<small>${n}/6</small></b></div>`;
+          return `<div class="metric"><span>${["산미", "고소함", "바디감"][j]}</span><div class="track" style="--tone:${["var(--acidity)", "var(--nutty)", "var(--body)"][j]};--fill:${v}%"></div><b aria-label="환산 ${v}, 판매처 표기 ${n}칸 (전체 6칸)">${v}<small>${n}/6</small></b></div>`;
         })
         .join("") +
       "<details><summary>100 눈금과 판매처 표기 읽는 법</summary><p>오른쪽 분수는 판매처가 채운 칸 수입니다. 이를 전체 칸 수로 나눈 뒤 100을 곱하고 반올림했습니다. 1–20, 21–40, 41–60, 61–80, 81–100의 다섯 구간으로 읽습니다. 품질 점수와는 별개이며 로스터마다 강도 기준이 다를 수 있습니다.</p><p>" +
