@@ -11,16 +11,18 @@
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
     <link rel="stylesheet" href="./style.css?v=home-1" />
-    <link rel="stylesheet" href="./beans.css?v=home-1" />
+    <link rel="stylesheet" href="./beans.css?v=journal-1" />
     <link rel="stylesheet" href="./equipment.css?v=gear-1" />
     <link rel="stylesheet" href="./recipes.css?v=related-1" />
     <link rel="stylesheet" href="./home.css?v=home-1" />
+    <link rel="stylesheet" href="./journal.css?v=journal-1" />
     <script defer src="./beans.js?v=related-1"></script>
     <script defer src="./brew.js?v=related-1"></script>
     <script defer src="./equipment.js?v=home-1"></script>
     <script defer src="./recipes.js?v=home-1"></script>
     <script defer src="./home.js?v=home-1"></script>
-    <script defer src="./app.js?v=home-1"></script>
+    <script defer src="./journal.js?v=journal-1"></script>
+    <script defer src="./app.js?v=journal-1"></script>
   </head>
   <body>
     <div id="landing" hidden>
@@ -148,11 +150,6 @@
             loading="lazy"
           />
         </div>
-        <section data-page="my-recipes" hidden>
-          <h1>내가 먹는 레시피</h1>
-          <p data-brew-log-empty>아직 공개한 레시피가 없어요. 직접 내려 마신 커피 중 공개한 레시피의 설정과 맛을 여기에 모아요.</p>
-          <div class="grid" data-brew-log hidden></div>
-        </section>
         <section data-page="tea" hidden>
           <h1>티</h1>
           <p>아직 등록한 티가 없어요. 차마다 산지와 원료, 구매처, 물 온도와 우림 시간을 정리해요.</p>
@@ -1126,6 +1123,10 @@
           <div class="grid" data-hits></div>
         </section>
       </main>
+    </div>
+    <div id="journal" hidden>
+      <main class="wrap"></main>
+      <footer><div class="wrap row"><span>까망커피 · 내가 먹는 레시피</span><a href="#home">홈으로</a></div></footer>
     </div>
     <div id="bean-library" hidden>
       <header>

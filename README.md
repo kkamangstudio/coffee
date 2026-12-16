@@ -17,11 +17,21 @@
 | 원두 | 산지·품종·가공·배전·향미, 공식 구매처, 중량, 판매처 분쇄 안내 |
 | [장비 도감](https://kkamangstudio.github.io/coffee/#equipment) | 장비별 특징과 사용법, 호환 필터, 관련 장비와 제품 정보 출처 |
 | [레시피](https://kkamangstudio.github.io/coffee/#recipes) | 유튜브 시연 기준의 특징, 준비물, 추출 순서, 영상 구간과 레시피 비교 |
-| [내가 먹는 레시피](https://kkamangstudio.github.io/coffee/#my-recipes) | 보유 장비로 직접 내려 마신 뒤 공개 대상으로 선택한 레시피의 날짜, 실제 설정과 맛. 현재 공개한 기록이 없습니다. |
+| [내가 먹는 레시피](https://kkamangstudio.github.io/coffee/#my-recipes) | 날짜별로 정리한 추출 기록, 드리퍼 비교와 시음 메모 |
 | 티 | 차 종류·산지·원료, 구매처와 중량별 가격, 찻잎량·물 온도·우림 시간. 현재 공개 상품 없음. |
 
 - 장비 상세 발행 목록은 아래에서 확인할 수 있습니다. 각 상세에 제품 규격과 호환 정보의 출처를 연결합니다.
 - 원두는 중량과 공식 구매처를 표시한다. 원두와 장비는 가격을 싣지 않는다. 티의 가격에는 확인일을 함께 표시한다. 개인 실구매액과 구매 횟수는 비공개 원본에서 관리한다.
+
+### 내가 먹는 레시피
+
+추출 일지와 전체 검색에는 `journal.js`의 공개 목록을 사용합니다. 기록에서 확인되는 원두·장비·기준 레시피만 각 도감과 양방향으로 연결합니다. 비슷한 레시피와 다음 잔 계획은 실제 추출 조건과 구분합니다.
+
+- [2026.12.12 디카페인 브라질 · 칼리타 102와 네오 01 비교](https://kkamangstudio.github.io/coffee/#my-recipes/brazil-pair)
+- [2026.12.12 에티오피아 G2 · 칼리타 102 물 빠짐](https://kkamangstudio.github.io/coffee/#my-recipes/g2-kalita)
+- [2026.12.10 겨울숨 · 484 핸드드립](https://kkamangstudio.github.io/coffee/#my-recipes/winter-484)
+- [2026.12.07 겨울숨 · 시음 메모](https://kkamangstudio.github.io/coffee/#my-recipes/winter-note)
+- [2026.12.06 예가체프 G2 · W형 어시스트](https://kkamangstudio.github.io/coffee/#my-recipes/yirgacheffe-assist)
 
 ### 장비 상세
 

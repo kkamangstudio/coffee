@@ -1,10 +1,12 @@
 #coffee-brew-guide[hidden],
+#journal[hidden],
 #bean-library[hidden],
 #equipment-library[hidden],
 #recipe-library[hidden] {
   display: none;
 }
 
+#journal,
 #bean-library,
 #equipment-library,
 #recipe-library {

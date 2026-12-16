@@ -2,7 +2,7 @@ const site = document.getElementById("coffee-brew-guide");
 const home = document.getElementById("landing");
 const pages = Array.from(site.querySelectorAll("[data-page]"));
 const referencePages = pages.filter((page) =>
-  page.matches('article, [data-page="my-recipes"], [data-page="know"], [data-page="tea"]'),
+  page.matches('article, [data-page="know"], [data-page="tea"]'),
 );
 const searchForm = site.querySelector('form[role="search"]');
 const searchField = searchForm.elements.q;
@@ -20,13 +20,6 @@ function catalogTile(href, title, summary) {
   link.append(label, description);
   return link;
 }
-
-const brewLog = site.querySelector("[data-brew-log]");
-for (const { href, title, summary } of brewPage.publishedBrews) {
-  brewLog.append(catalogTile(href, title, summary));
-}
-brewLog.hidden = !brewLog.childElementCount;
-site.querySelector("[data-brew-log-empty]").hidden = !brewLog.hidden;
 
 // Keep published Doha V60 links working without indexing the same recipes twice.
 const recipeAliases = new Map([
@@ -46,7 +39,7 @@ function renderSearch(query) {
     ...equipmentLibrary.searchEntries,
     ...recipeLibrary.searchEntries,
     ...brewSearchEntries,
-    ...brewPage.publishedBrews,
+    ...journal.searchEntries,
   ]) {
     const text = normalize([title, summary, keywords].join(" "));
     if (words.length && words.every((word) => text.includes(word))) {
@@ -88,7 +81,9 @@ function renderPage(moveFocus = false) {
   const beansOpen = beanLibrary.open(route, moveFocus);
   const equipmentOpen = equipmentLibrary.open(route, moveFocus);
   const recipesOpen = recipeLibrary.open(recipeAliases.get(location.hash) || route, moveFocus);
-  const libraryOpen = beansOpen || equipmentOpen || recipesOpen;
+  const journalOpen = journal.open(route, moveFocus);
+  const libraryOpen = beansOpen || equipmentOpen || recipesOpen || journalOpen;
+  if (libraryOpen && !journalOpen) journal.attach(route);
   const current = pages.find((page) => page.dataset.page === route) || home;
   home.hidden = libraryOpen || current !== home;
   site.hidden = libraryOpen || current === home;
@@ -135,5 +130,6 @@ home.querySelector('form[role="search"]').addEventListener("submit", submitSearc
 beanLibrary.globalSearch.addEventListener("submit", submitSearch);
 equipmentLibrary.globalSearch.addEventListener("submit", submitSearch);
 recipeLibrary.globalSearch.addEventListener("submit", submitSearch);
+journal.globalSearch.addEventListener("submit", submitSearch);
 window.addEventListener("hashchange", () => renderPage(true));
 renderPage();
