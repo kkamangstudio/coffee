@@ -41,8 +41,12 @@ function renderSearch(query) {
   const words = query.trim().split(/\s+/).map(normalize).filter(Boolean);
   const matches = [];
   const exactTitle = normalize(query);
-  for (const { href, title, summary } of [...brewPage.searchEntries, ...brewPage.publishedBrews]) {
-    const text = normalize(title + " " + summary);
+  for (const { href, title, summary, keywords = "" } of [
+    ...beanLibrary.searchEntries,
+    ...brewPage.searchEntries,
+    ...brewPage.publishedBrews,
+  ]) {
+    const text = normalize([title, summary, keywords].join(" "));
     if (words.length && words.every((word) => text.includes(word))) {
       matches.push({ href, title, summary, rank: normalize(title) === exactTitle ? 1 : 2 });
     }
@@ -79,6 +83,8 @@ function renderSearch(query) {
 
 function renderPage(moveFocus = false) {
   const [route, params] = location.hash.slice(1).split("?");
+  site.hidden = beanLibrary.open(route, moveFocus);
+  if (site.hidden) return;
   const query = new URLSearchParams(params);
   const current = pages.find((page) => page.dataset.page === route) || pages[0];
   for (const page of pages) page.hidden = page !== current;
@@ -109,12 +115,14 @@ function renderPage(moveFocus = false) {
   }
 }
 
-searchForm.addEventListener("submit", (event) => {
+function submitSearch(event) {
   event.preventDefault();
   const target =
-    "#search?" + new URLSearchParams({ q: searchField.value.trim() });
+    "#search?" + new URLSearchParams({ q: event.currentTarget.elements.q.value.trim() });
   if (location.hash === target) renderPage(true);
   else location.hash = target;
-});
+}
+searchForm.addEventListener("submit", submitSearch);
+beanLibrary.globalSearch.addEventListener("submit", submitSearch);
 window.addEventListener("hashchange", () => renderPage(true));
 renderPage();

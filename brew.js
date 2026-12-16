@@ -515,17 +515,21 @@ const brewPage = (() => {
     ),
   ];
 
-  const profiles = new Map();
-  for (const summary of document.querySelectorAll("[data-recipe-summary]")) {
-    const recipe = recipes.find(({ id }) => id === summary.dataset.recipeSummary);
-    profiles.set(recipe.id, "#" + summary.closest("article").dataset.page);
-    summary.textContent = [
-      choices.dripper[recipe.dripper],
-      compatibleFilters[recipe.dripper][recipe.filter],
-      choices.grinder[recipe.grinder] + " " + recipe.settings[recipe.grinder],
-      "물 " + recipe.temperature,
-      `원두 ${recipe.coffeeGrams}g / 총 주입 ${recipe.waterGrams}g`,
-    ].join(" · ");
+  function beanSettings(id) {
+    const recipe = recipes.find((item) => item.id === id);
+    const { dripper, filter, grinder, assist, coffeeGrams, waterGrams, temperature } = recipe;
+    const setting = recipe.settings?.[grinder] ?? recipe.setting;
+    return {
+      dose: assist
+        ? `원두 ${coffeeGrams}g · 물 200mL`
+        : `원두 ${coffeeGrams}g · 주입 ${waterGrams}g · ${temperature}`,
+      gear: [
+        choices.dripper[dripper],
+        compatibleFilters[dripper][filter],
+        choices.grinder[grinder] + " " + setting,
+        assists[assist]?.name,
+      ].filter(Boolean).join(" · "),
+    };
   }
 
   function addOptions(select, options) {
@@ -680,7 +684,7 @@ const brewPage = (() => {
     ]
       .filter(Boolean)
       .join(" ");
-    const profile = profiles.get(recipe.id);
+    const profile = beanLibrary.profiles.get(recipe.id);
     const profileLink = details.querySelector("[data-brew-bean-profile]");
     profileLink.hidden = !profile;
     if (profile) profileLink.href = profile;
@@ -781,6 +785,7 @@ const brewPage = (() => {
   updateEquipment();
 
   return {
+    beanSettings,
     searchEntries: recipes.map(({ id, title, bean, beanNote, dripper, grinder, technique, assist }) => {
       const equipment = [choices.dripper[dripper], choices.grinder[grinder],
         assists[assist]?.name ?? choices.technique[technique]].filter(Boolean).join(" · ");

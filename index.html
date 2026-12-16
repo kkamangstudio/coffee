@@ -11,8 +11,10 @@
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
     <link rel="stylesheet" href="./style.css?v=recipe-reader" />
-    <script defer src="./brew.js?v=recipe-reader"></script>
-    <script defer src="./app.js?v=recipe-reader"></script>
+    <link rel="stylesheet" href="./beans.css?v=beans-1" />
+    <script defer src="./beans.js?v=beans-1"></script>
+    <script defer src="./brew.js?v=beans-1"></script>
+    <script defer src="./app.js?v=beans-1"></script>
   </head>
   <body>
     <div id="coffee-brew-guide" lang="ko">
@@ -371,278 +373,6 @@
                 >
               </li>
             </ul>
-          </details>
-        </article>
-        <article data-page="guide/beans" hidden>
-          <a class="plain" href="#home">← 홈</a>
-          <h1>원두</h1>
-          <h2>원두별 정보와 구매처</h2>
-          <div class="grid">
-            <a class="tile" href="#bean/brazil-decaf">
-              <b>디카페인 브라질</b>
-              <small>에센티아팩토리 · 중배전 · 견과와 다크초콜릿</small>
-            </a>
-            <a class="tile" href="#bean/colombia-decaf">
-              <b>디카페인 콜롬비아</b>
-              <small>에센티아팩토리 · 중배전 · 캐러멜과 코코넛</small>
-            </a>
-            <a class="tile" href="#bean/pina-colada">
-              <b>로꼬 시리즈 015 피나 콜라다</b>
-              <small>커넥츠커피 · 중약배전 · 코코넛과 바나나</small>
-            </a>
-            <a class="tile" href="#bean/yirgacheffe-g2">
-              <b>에티오피아 예가체프 G2</b>
-              <small>에센티아팩토리 · 약배전 · 흑설탕과 홍차</small>
-            </a>
-            <a class="tile" href="#bean/winter-breath">
-              <b>겨울숨</b>
-              <small>오픈커피로스터스 · 겨울 시즌 블렌드 · 100g</small>
-            </a>
-          </div>
-          <h2>원두 봉투에서 내 취향을 어떻게 찾을까?</h2>
-          <p>
-            봉투를 두 개 들고 고민한다면
-            <strong>향미에서 내가 좋아하는 맛 한 단어</strong>를 먼저
-            찾아보세요. 그다음 배전을 보면 산뜻한 쪽인지, 볶은 맛이 진한 쪽인지
-            가늠하기 쉬워요.
-          </p>
-          <div class="taste-choices">
-            <p>
-              <strong>신맛은 부드럽고 고소했으면 좋겠어요.</strong>
-              헤이즐넛·캐러멜·밀크초콜릿이 적힌 중배전부터 보세요. 볶은 향과
-              쌉쌀한 끝맛도 좋아하면 중강배전까지 넓혀 보세요.
-            </p>
-            <p>
-              <strong>과일차처럼 향긋하고 산뜻한 맛이 좋아요.</strong>
-              레몬·자몽·재스민이 적힌 약배전을 찾아보세요. 그중 워시드는 과일
-              향과 꽃향이 또렷하게 느껴지는 커피를 고를 때 좋은 출발점이에요.
-            </p>
-            <p>
-              <strong>잘 익은 과일이나 잼 같은 향이 좋아요.</strong>
-              딸기·블루베리·베리잼이 적힌 봉투를 보세요. 내추럴 표기까지 있다면
-              풍성한 과일 향을 기대하고 골라볼 만해요.
-            </p>
-          </div>
-
-          <h2>봉투에 적힌 네 가지 단서</h2>
-          <p>
-            <strong>향미 · Tasting notes</strong><br />로스터가 커피를 맛보며
-            떠올린 향과 맛이에요. ‘다크초콜릿’은 카카오 같은 쌉쌀함, ‘레몬’은
-            향긋하고 톡 튀는 산미를 떠올리면 돼요. 실제 향료나 다른 재료를
-            넣었는지 궁금하면 봉투의 원재료나 가향 표기를 따로 확인하세요.
-          </p>
-          <p>
-            <strong>배전 · Roast level</strong><br />커피를 볶은 정도예요.
-            약배전(Light)은 과일의 산뜻함과 꽃향, 중배전(Medium)은 단맛과 볶은
-            향의 균형, 강배전(Dark)은 짙은 볶은 향과 쓴맛이 두드러지는 경향이
-            있어요. 같은 ‘미디엄’도 로스터마다 다르니 옆에 적힌 향미까지 함께
-            읽어 보세요.
-          </p>
-          <p>
-            <strong>가공법 · Process</strong><br />커피 열매에서 씨앗을 꺼내
-            말리는 방식이에요. <b>워시드(Washed)</b>는 과육과 끈적한 층을 제거한
-            뒤 말려 향이 깔끔하게 느껴지는 경우가 많아요.
-            <b>내추럴(Natural)</b>은 열매째 말려 잘 익은 과일 향이 풍성할 수
-            있어요. <b>허니(Honey)</b>는 씨앗 둘레의 끈적한 층을 일부 남겨
-            말리는 방식이에요. 둥근 단맛이나 도톰한 질감을 좋아한다면 향미
-            설명에서 그런 표현을 찾아보세요.
-          </p>
-          <p>
-            <strong>산지 · Origin</strong><br />원두가 자란 곳이에요.
-            ‘에티오피아 · 예가체프’에서 앞은 나라, 뒤는 그 안의 지역이에요.
-            <b>싱글 오리진</b>은 하나의 산지에서 온 커피로, 범위는 지역이나 농장
-            등으로 달라요. <b>블렌드</b>는 여러 원두를 섞어 원하는 맛을 낸
-            커피예요. 같은 산지에서도 가공과 배전에 따라 맛이 달라져요. 마음에
-            든 봉투는 산지와 함께 가공법·배전까지 기억해 두세요.
-          </p>
-
-          <h2>실제 원두 두 봉 중에서 골라볼까요?</h2>
-          <p>
-            <strong>Muse Coffee Roaster의 에티오피아 예가체프</strong>에는
-            에티오피아의 예가체프 지역, 약배전, 워시드가 함께 적혀 있어요.
-            로스터가 꼽은 향미에는 레몬·자몽·재스민이 있어요. 평소 레몬을 띄운
-            차나 꽃향 나는 차를 즐긴다면 이쪽이 취향에 가까운 후보예요.
-          </p>
-          <p>
-            <strong>Counter Culture의 Big Trouble</strong>은 중강배전
-            블렌드예요. 로스터는 캐러멜과 견과를 떠올리는 맛, 둥글고 부드러운
-            느낌을 소개해요. 아침에 토스트와 곁들일 고소한 커피를 찾는다면
-            이쪽부터 골라보세요.
-          </p>
-          <p>
-            봉투에 배전이나 가공법이 빠져 있으면 적혀 있는 향미만으로 후보를
-            좁혀도 좋아요. 매장에서는 “신맛이 부드럽고 견과처럼 고소한 쪽은 어느
-            원두예요?”처럼 내가 원하는 맛을 말하면 비교하기 쉬워요.
-          </p>
-          <details class="guide-sources">
-            <summary>라벨과 가공법 설명의 출처 보기</summary>
-            <ul>
-              <li>
-                <a href="https://www.aboutcoffee.org/beans/roasts/"
-                  >미국커피협회 · 배전 단계</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://troubadourcoffeeroasters.com/blogs/coffee-with-tony/washed-honey-natural-coffee-visual-guide"
-                  >Troubadour Coffee Roasters · 워시드·허니·내추럴 비교</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://musecoffeesolutions.com/products/filter-ethiopia-yirgacheffe-washed-process-light"
-                  >Muse Coffee Roaster · 예가체프 원두의 산지·배전·가공·향미
-                  표기</a
-                >
-              </li>
-              <li>
-                <a href="https://counterculturecoffee.com/products/big-trouble"
-                  >Counter Culture Coffee · Big Trouble의 배전과 향미 표기</a
-                >
-              </li>
-            </ul>
-          </details>
-        </article>
-        <article data-page="bean/brazil-decaf" data-category="guide/beans" hidden>
-          <a class="plain" href="#guide/beans">← 원두 목록</a>
-          <h1>에센티아팩토리 디카페인 브라질</h1>
-          <h2>원두 정보</h2>
-          <dl class="bean-facts">
-            <div><dt>공식 상품명</dt><dd>디카페인 브라질 원두 커피</dd></div>
-            <div><dt>산지</dt><dd>브라질 100%</dd></div>
-            <div><dt>품종·생두 가공법</dt><dd>미확인</dd></div>
-            <div><dt>디카페인 공정</dt><dd>EA(에틸아세테이트)</dd></div>
-            <div><dt>배전</dt><dd>풀시티 · 중배전</dd></div>
-            <div><dt>판매처 향미</dt><dd>땅콩, 마카다미아, 다크초콜릿</dd></div>
-          </dl>
-          <h2>구매처와 가격</h2>
-          <ul class="bean-shops">
-            <li><a href="https://essentiafactory.com/product/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8-%EB%B8%8C%EB%9D%BC%EC%A7%88-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/73/">에센티아팩토리 공식몰</a> · 200g, 500g, 1kg · 홀빈과 분쇄 옵션</li>
-            <li><a href="https://item.gmarket.co.kr/Item?goodsCode=3417424787">G마켓 · 에센티아팩토리 500g</a></li>
-          </ul>
-          <p>공식몰 표시가 · 홀빈 200g 11,400원 · 2026년 12월 5일 확인</p>
-          <h2>첫 추출용 시작값</h2>
-          <p data-recipe-summary="brazil-decaf"></p>
-          <a class="plain" href="#brew?recipe=brazil-decaf">핫 드립 순서 보기 →</a>
-          <a class="plain" href="#brew?recipe=brazil-decaf-wave-assist">W형 어시스트로 내리기 →</a>
-          <details class="guide-sources">
-            <summary>원두 정보 출처</summary>
-            <ul>
-              <li><a href="https://essentiafactory.com/web/upload/NNEditor/20260525/74fb3c5742e84173fbe750644e008e2d.jpg">에센티아팩토리 · 산지, 공정, 배전, 향미 표기</a></li>
-            </ul>
-          </details>
-        </article>
-        <article data-page="bean/colombia-decaf" data-category="guide/beans" hidden>
-          <a class="plain" href="#guide/beans">← 원두 목록</a>
-          <h1>에센티아팩토리 디카페인 콜롬비아</h1>
-          <h2>원두 정보</h2>
-          <dl class="bean-facts">
-            <div><dt>공식 상품명</dt><dd>디카페인 콜롬비아 원두 커피</dd></div>
-            <div><dt>산지</dt><dd>콜롬비아 100% · 세부 산지 미확인</dd></div>
-            <div><dt>품종·생두 가공법</dt><dd>미확인</dd></div>
-            <div><dt>디카페인 공정</dt><dd>슈가케인 · 사탕수수 발효로 얻은 에틸아세테이트(EA)</dd></div>
-            <div><dt>배전</dt><dd>풀시티 · 중배전</dd></div>
-            <div><dt>판매처 향미</dt><dd>캐러멜 같은 단맛, 은은한 코코넛의 고소함</dd></div>
-          </dl>
-          <h2>구매처와 가격</h2>
-          <ul class="bean-shops">
-            <li><a href="https://essentiafactory.com/product/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8-%EC%BD%9C%EB%A1%AC%EB%B9%84%EC%95%84-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/72/">에센티아팩토리 공식몰</a> · 200g, 500g, 1kg · 홀빈과 분쇄 옵션</li>
-            <li><a href="https://item.gmarket.co.kr/Item?goodscode=3417403946">G마켓 · 에센티아팩토리 500g</a></li>
-          </ul>
-          <p>공식몰 표시가 · 홀빈 200g 11,400원 · 2026년 12월 5일 확인</p>
-          <h2>첫 추출용 시작값</h2>
-          <p data-recipe-summary="colombia-decaf"></p>
-          <a class="plain" href="#brew?recipe=colombia-decaf">핫 드립 순서 보기 →</a>
-          <details class="guide-sources">
-            <summary>원두 정보 출처</summary>
-            <ul>
-              <li><a href="https://essentiafactory.com/web/upload/NNEditor/20260311/671687fdec0c6d6f7b4b9f57c83daa39.jpg">에센티아팩토리 · 산지, 배전, 향미 표기</a></li>
-              <li><a href="https://essentiafactory.com/web/upload/NNEditor/20260311/03f17596ead062200055ab6854445b31.jpg">에센티아팩토리 · 슈가케인 디카페인 공정 설명</a></li>
-            </ul>
-          </details>
-        </article>
-        <article data-page="bean/pina-colada" data-category="guide/beans" hidden>
-          <a class="plain" href="#guide/beans">← 원두 목록</a>
-          <h1>커넥츠커피 콜롬비아 로꼬 시리즈 015 피나 콜라다</h1>
-          <h2>원두 정보</h2>
-          <dl class="bean-facts">
-            <div><dt>공식 상품명</dt><dd>콜롬비아 로꼬 시리즈 피나 콜라다</dd></div>
-            <div><dt>산지·로트</dt><dd>콜롬비아 리사랄다주 산타 로사 델 카발 · 로꼬 시리즈 #015</dd></div>
-            <div><dt>품종</dt><dd>카투라</dd></div>
-            <div><dt>가공법</dt><dd>카보닉 마세레이션과 락토바실러스 발효 후 워시드</dd></div>
-            <div><dt>배전</dt><dd>중약배전 (Medium Light)</dd></div>
-            <div><dt>판매처 향미</dt><dd>피나 콜라다, 체다치즈, 코코넛, 바나나, 허브와 크리미한 질감</dd></div>
-          </dl>
-          <h2>구매처와 가격</h2>
-          <ul class="bean-shops">
-            <li><a href="https://www.connectscoffee.com/30/?idx=479">커넥츠커피 공식몰 · 200g</a></li>
-          </ul>
-          <p>공식몰 표시가 · 200g 26,000원 · 2026년 12월 5일 확인</p>
-          <p>
-            <strong>공식몰 품절</strong> · <time datetime="2026-12-05">2026년 12월 5일</time> 확인.
-            재입고 일정은 미확인입니다.
-          </p>
-          <h2>첫 추출용 시작값</h2>
-          <p data-recipe-summary="pina-colada"></p>
-          <a class="plain" href="#brew?recipe=pina-colada">핫 드립 순서 보기 →</a>
-          <details class="guide-sources">
-            <summary>원두 정보 출처</summary>
-            <ul>
-              <li>커넥츠커피 상품 페이지의 배전·향미 표기</li>
-              <li><a href="https://amativo.com/loco11-15/">아마티보 · 로꼬 시리즈 로트 #015</a></li>
-            </ul>
-          </details>
-        </article>
-        <article data-page="bean/yirgacheffe-g2" data-category="guide/beans" hidden>
-          <a class="plain" href="#guide/beans">← 원두 목록</a>
-          <h1>에센티아팩토리 에티오피아 예가체프 G2</h1>
-          <h2>원두 정보</h2>
-          <dl class="bean-facts">
-            <div><dt>공식 상품명</dt><dd>에티오피아 예가체프 G2 원두 커피</dd></div>
-            <div><dt>산지</dt><dd>에티오피아 예가체프</dd></div>
-            <div><dt>품종·생두 등급</dt><dd>품종 미확인 · G2</dd></div>
-            <div><dt>가공법</dt><dd>워시드</dd></div>
-            <div><dt>배전</dt><dd>시티 · 약배전</dd></div>
-            <div><dt>판매처 향미</dt><dd>군고구마와 흑설탕의 단맛, 캐슈넛, 부드러운 산미와 홍차 같은 여운</dd></div>
-          </dl>
-          <h2>구매처와 가격</h2>
-          <ul class="bean-shops">
-            <li><a href="https://essentiafactory.com/product/%EC%97%90%ED%8B%B0%EC%98%A4%ED%94%BC%EC%95%84-%EC%98%88%EA%B0%80%EC%B2%B4%ED%94%84-g2-%EC%9B%90%EB%91%90-%EC%BB%A4%ED%94%BC/39/">에센티아팩토리 공식몰</a> · 200g, 500g, 1kg · 홀빈과 분쇄 옵션</li>
-            <li><a href="https://item.gmarket.co.kr/Item?goodsCode=2452167861">G마켓 · 에센티아팩토리 1kg</a></li>
-          </ul>
-          <p>공식몰 표시가 · 홀빈 200g 8,900원 · 2026년 12월 5일 확인</p>
-          <h2>첫 추출용 시작값</h2>
-          <p data-recipe-summary="yirgacheffe-g2"></p>
-          <a class="plain" href="#brew?recipe=yirgacheffe-g2">핫 드립 순서 보기 →</a>
-          <details class="guide-sources">
-            <summary>원두 정보 출처</summary>
-            <ul>
-              <li><a href="https://essentiafactory.com/web/upload/NNEditor/20260303/b6a63a27c709bd27fad7b75e2647c983.jpg">에센티아팩토리 · 가공, 배전, 향미 표기</a></li>
-            </ul>
-          </details>
-        </article>
-        <article data-page="bean/winter-breath" data-category="guide/beans" hidden>
-          <a class="plain" href="#guide/beans">← 원두 목록</a>
-          <h1>오픈커피로스터스 겨울숨</h1>
-          <h2>원두 정보</h2>
-          <dl class="bean-facts">
-            <div><dt>봉투 표기</dt><dd>겨울숨 (Winter Season Blend)</dd></div>
-            <div><dt>로스터</dt><dd>오픈커피로스터스 · 판교</dd></div>
-            <div><dt>종류 · 중량</dt><dd>겨울 시즌 블렌드 · 100g</dd></div>
-            <div><dt>산지 · 블렌드 구성</dt><dd>미확인</dd></div>
-            <div><dt>배전 · 판매처 향미</dt><dd>미확인</dd></div>
-          </dl>
-          <h2>구매처와 가격</h2>
-          <ul class="bean-shops">
-            <li><a href="https://linktr.ee/opencoffee_roasters">오픈커피로스터스 공식 채널 · 스마트스토어와 매장 안내</a></li>
-          </ul>
-          <p>겨울숨 100g의 판매 여부와 가격은 미확인입니다.</p>
-          <h2>첫 추출용 시작값</h2>
-          <p>겨울숨 20g을 HG10a 영점에서 굵게 72클릭으로 갈아요. 빈플러스 DV02와 웨이브 185 필터 위에 W형 어시스트를 얹고, 갓 끓인 물을 50mL와 150mL로 나누어 부어요.</p>
-          <a class="plain" href="#brew?recipe=winter-breath-wave-assist">겨울숨 W형 어시스트 추출 순서 보기 →</a>
-          <details class="guide-sources">
-            <summary>원두 정보 출처</summary>
-            <p>로스터명, 상품명, 시즌 블렌드 표기와 중량은 겨울숨 100g 원두 봉투에서 확인했어요.</p>
           </details>
         </article>
         <article data-page="guide/technique" hidden>
@@ -1511,6 +1241,17 @@
           <div class="grid" data-hits></div>
         </section>
       </main>
+    </div>
+    <div id="bean-library" hidden>
+      <header>
+        <div class="wrap">
+          <a class="mark" href="#home" aria-label="까망커피 홈">
+            <img alt="" src="./assets/kkamang-coffee.webp" width="43" />까망커피
+          </a>
+        </div>
+      </header>
+      <main class="wrap"></main>
+      <footer><div class="wrap row"><span>까망커피 · 원두 도감</span><a href="#home">홈으로</a></div></footer>
     </div>
     <noscript>메뉴와 검색을 이용하려면 자바스크립트를 켜 주세요.</noscript>
   </body>
