@@ -1,4 +1,5 @@
 const site = document.getElementById("coffee-brew-guide");
+const home = document.getElementById("landing");
 const pages = Array.from(site.querySelectorAll("[data-page]"));
 const referencePages = pages.filter((page) =>
   page.matches('article, [data-page="my-recipes"], [data-page="know"], [data-page="tea"]'),
@@ -19,9 +20,6 @@ function catalogTile(href, title, summary) {
   link.append(label, description);
   return link;
 }
-
-site.querySelector("[data-all-recipes]").textContent =
-  `전체 레시피 ${recipeLibrary.count}개 보기 →`;
 
 const brewLog = site.querySelector("[data-brew-log]");
 for (const { href, title, summary } of brewPage.publishedBrews) {
@@ -90,10 +88,13 @@ function renderPage(moveFocus = false) {
   const beansOpen = beanLibrary.open(route, moveFocus);
   const equipmentOpen = equipmentLibrary.open(route, moveFocus);
   const recipesOpen = recipeLibrary.open(recipeAliases.get(location.hash) || route, moveFocus);
-  site.hidden = beansOpen || equipmentOpen || recipesOpen;
-  if (site.hidden) return;
+  const libraryOpen = beansOpen || equipmentOpen || recipesOpen;
+  const current = pages.find((page) => page.dataset.page === route) || home;
+  home.hidden = libraryOpen || current !== home;
+  site.hidden = libraryOpen || current === home;
+  if (libraryOpen) return;
+  if (current === home) homePage.show();
   const query = new URLSearchParams(params);
-  const current = pages.find((page) => page.dataset.page === route) || pages[0];
   for (const page of pages) page.hidden = page !== current;
   if (current.dataset.page === "search") {
     searchField.value = query.get("q") || "";
@@ -112,7 +113,7 @@ function renderPage(moveFocus = false) {
   }
   const heading = current.querySelector("h1");
   document.title =
-    current === pages[0]
+    current === home
       ? "까망커피 · 핸드드립 가이드"
       : heading.textContent + " · 까망커피";
   if (moveFocus) {
@@ -130,6 +131,7 @@ function submitSearch(event) {
   else location.hash = target;
 }
 searchForm.addEventListener("submit", submitSearch);
+home.querySelector('form[role="search"]').addEventListener("submit", submitSearch);
 beanLibrary.globalSearch.addEventListener("submit", submitSearch);
 equipmentLibrary.globalSearch.addEventListener("submit", submitSearch);
 recipeLibrary.globalSearch.addEventListener("submit", submitSearch);

@@ -10,7 +10,7 @@ body {
 }
 
 #coffee-brew-guide {
-  color-scheme: light dark;
+  color-scheme: inherit;
   --paper: light-dark(#fbf8f2, #211d19);
   --card: light-dark(#fffdf8, #2d2721);
   --ink: light-dark(#32291f, #f1e7d7);
@@ -103,9 +103,6 @@ body {
   padding: clamp(17px, 3.5vw, 34px);
 }
 
-#coffee-brew-guide .section {
-  margin-top: 22px;
-}
 #coffee-brew-guide .grid {
   margin-top: 12px;
   display: grid;
@@ -255,6 +252,9 @@ body {
   height: auto;
   border-radius: inherit;
 }
+#coffee-brew-guide .channel-banner {
+  margin-bottom: 20px;
+}
 #coffee-brew-guide .channel-banner img {
   display: block;
   width: 100%;
@@ -264,66 +264,11 @@ body {
   object-position: center 56%;
   border-radius: 12px;
 }
-#coffee-brew-guide .section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-#coffee-brew-guide #home {
-  scroll-margin-top: 150px;
-}
-@media (max-width: 660px) {
-  #coffee-brew-guide .channel-banner img {
-    aspect-ratio: 4 / 3;
-    object-position: 42% center;
-  }
-}
-#coffee-brew-guide .channel-banner {
-  margin-bottom: 20px;
-}
-#coffee-brew-guide .section {
-  margin-top: 0;
-}
-#coffee-brew-guide .section-heading :is(h1, h2) {
-  font-size: 1.65rem;
-  line-height: 1.16;
-  letter-spacing: -0.055em;
-}
-#coffee-brew-guide .home-recipes {
-  margin-bottom: 22px;
-}
-#coffee-brew-guide .home-recipes .grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-#coffee-brew-guide .home-recipes .tile {
-  padding: 0;
-}
-#coffee-brew-guide .home-recipes .tile img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 216px;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  object-position: center 43%;
-  border-radius: 8px 8px 0 0;
-}
-#coffee-brew-guide .home-recipe-copy {
-  padding: 10px clamp(9px, 2vw, 16px) 12px;
-}
-#coffee-brew-guide .home-recipes .tile b {
-  font-size: clamp(17px, 2.35vw, 23px);
-  line-height: 1.3;
-}
-#coffee-brew-guide .home-recipe-copy small {
-  margin-top: 3px;
-}
 #coffee-brew-guide nav a[aria-current="location"] {
   font-weight: 800;
 }
 @media (max-width: 660px) {
-  #coffee-brew-guide main:has(#home[hidden]) .channel-banner img {
+  #coffee-brew-guide .channel-banner img {
     aspect-ratio: 2.85;
     object-position: center 53%;
   }

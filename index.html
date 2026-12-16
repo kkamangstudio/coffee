@@ -10,18 +10,109 @@
     />
     <title>까망커피 · 핸드드립 가이드</title>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
-    <link rel="stylesheet" href="./style.css?v=recipe-reader" />
-    <link rel="stylesheet" href="./beans.css?v=library-2" />
+    <link rel="stylesheet" href="./style.css?v=home-1" />
+    <link rel="stylesheet" href="./beans.css?v=home-1" />
     <link rel="stylesheet" href="./equipment.css?v=gear-1" />
     <link rel="stylesheet" href="./recipes.css?v=related-1" />
+    <link rel="stylesheet" href="./home.css?v=home-1" />
     <script defer src="./beans.js?v=related-1"></script>
     <script defer src="./brew.js?v=related-1"></script>
-    <script defer src="./equipment.js?v=related-1"></script>
-    <script defer src="./recipes.js?v=related-1"></script>
-    <script defer src="./app.js?v=recipes-1"></script>
+    <script defer src="./equipment.js?v=home-1"></script>
+    <script defer src="./recipes.js?v=home-1"></script>
+    <script defer src="./home.js?v=home-1"></script>
+    <script defer src="./app.js?v=home-1"></script>
   </head>
   <body>
-    <div id="coffee-brew-guide" lang="ko">
+    <div id="landing" hidden>
+      <header>
+        <div class="bound">
+          <a class="sign" href="#home"
+            ><img
+              src="./assets/kkamang-coffee.webp"
+              alt=""
+              width="42"
+              height="42"
+            />까망커피</a
+          >
+          <nav aria-label="주 메뉴">
+            <a href="#home" aria-current="page">홈</a><a href="#guide/beans">원두</a
+            ><a href="#equipment">장비</a><a href="#recipes">레시피</a
+            ><a href="#my-recipes">내가 먹는 레시피</a><a href="#tea">티</a>
+          </nav>
+          <div class="extra">
+            <a href="#know"
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 6Q8 2 2 4v15q6-2 10 1 4-3 10-1V4q-6-2-10 2v14" /></svg
+              >추출 가이드</a
+            ><button
+              type="button"
+              id="theme"
+              aria-label="야간 테마"
+              title="낮과 밤 테마 전환"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20.5 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.5 14Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <section class="welcome">
+          <div class="panorama"></div>
+          <div class="bound">
+            <div class="copy">
+              <div class="sup"><span></span>한 잔씩 배우는 핸드드립</div>
+              <h1 tabindex="-1">오늘은 어떤 커피를<br />내려 볼까요?</h1>
+              <form role="search" aria-label="홈 통합 검색">
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="원두, 장비, 레시피 통합 검색"
+                  aria-label="원두, 장비, 레시피 통합 검색"
+                  required
+                /><button aria-label="검색">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="10.7" cy="10.7" r="7.2" />
+                    <path d="m16 16 5 5" />
+                  </svg>
+                </button>
+              </form>
+              <div class="suggest">
+                <b>추천 검색어</b><a href="#search?q=예가체프">예가체프</a
+                ><a href="#search?q=스위치">스위치</a
+                ><a href="#search?q=단맛">단맛</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="bound">
+          <section class="portals" aria-label="도감 바로가기"></section>
+          <section class="pairing" aria-labelledby="pairName">
+            <div class="head">
+              <div>
+                <div class="label">COFFEE PAIRING</div>
+                <h2 id="pairName">취향별 추천 조합</h2>
+              </div>
+              <div class="tastes" role="group" aria-label="취향 선택"></div>
+            </div>
+            <div id="chosen" aria-live="polite" aria-atomic="true"></div>
+          </section>
+          <section class="extras">
+            <h2>핸드드립 길잡이</h2>
+            <a href="#guide/beans/basics">원두 봉투 읽는 법</a
+            ><a href="#equipment/match">필터 짝 맞추기</a
+            ><a href="#recipes/compare">레시피 비교하기</a>
+          </section>
+        </div>
+      </main>
+      <footer>
+        <div class="bound">
+          까망커피 <span>한 잔씩 배우는 핸드드립</span><a href="#home">맨 위로 ↑</a>
+        </div>
+      </footer>
+    </div>
+    <div id="coffee-brew-guide" lang="ko" hidden>
       <header>
         <a class="brand" href="#home" aria-label="까망커피 홈">
           <img
@@ -54,56 +145,9 @@
             width="1920"
             height="1080"
             alt="까망커피 · 한 잔씩 배우는 핸드드립. 들판 옆 시골 카페와 창가에 손님이 모인 도시 카페 사이로 커피를 내리는 그림."
-            fetchpriority="high"
+            loading="lazy"
           />
         </div>
-        <section data-page="home" id="home">
-          <div class="section home-recipes">
-            <div class="section-heading">
-              <h1>핸드드립 레시피</h1>
-              <a class="plain" href="#recipes" data-all-recipes>전체 레시피 보기 →</a>
-            </div>
-            <div class="grid">
-              <a class="tile" href="#recipe/doha-139">
-                <img
-                  src="./assets/doha-v60-center.webp"
-                  alt=""
-                  width="508"
-                  height="508"
-                  loading="lazy"
-                />
-                <div class="home-recipe-copy">
-                  <b>도하커피 1·3·9</b>
-                  <small>중·강배전 · 하리오 V60 01</small>
-                </div>
-              </a>
-              <a class="tile" href="#recipe/doha-155">
-                <img
-                  src="./assets/doha-v60-wet.webp"
-                  alt=""
-                  width="508"
-                  height="508"
-                  loading="lazy"
-                />
-                <div class="home-recipe-copy">
-                  <b>도하커피 1·5·5</b>
-                  <small>약배전 · 하리오 V60 01</small>
-                </div>
-              </a>
-            </div>
-          </div>
-          <div class="section">
-            <h2>카테고리</h2>
-            <div class="grid">
-              <a class="tile" href="#guide/beans"><b>원두</b><small>산지와 향미, 구매처와 어울리는 추출법</small></a>
-              <a class="tile" href="#equipment"><b>장비</b><small>제품 규격과 호환 필터, 사용법과 구매처</small></a>
-              <a class="tile" href="#recipes"><b>레시피</b><small>추출법별 준비물과 붓는 순서</small></a>
-              <a class="tile" href="#my-recipes"><b>내가 먹는 레시피</b><small>직접 내려 마신 커피의 설정과 맛</small></a>
-              <a class="tile" href="#tea"><b>티</b><small>차의 종류와 산지, 찻잎을 우리는 방법</small></a>
-              <a class="tile" href="#know"><b>추출 가이드</b><small>물 온도, 붓는 기법, 장비 조합 도구</small></a>
-            </div>
-          </div>
-        </section>
         <section data-page="my-recipes" hidden>
           <h1>내가 먹는 레시피</h1>
           <p data-brew-log-empty>아직 공개한 레시피가 없어요. 직접 내려 마신 커피 중 공개한 레시피의 설정과 맛을 여기에 모아요.</p>

@@ -1,0 +1,933 @@
+#landing {
+  --paper: light-dark(#efe2cf, #211d19);
+  --card: light-dark(#fbf1e2, #302822);
+  --ink: light-dark(#342419, #f6e8d6);
+  --sub: light-dark(#695140, #d1bba6);
+  --line: light-dark(#d4bc9f, #564737);
+  --accent: light-dark(#8f4022, #f2ae77);
+  --rich: light-dark(#5b3724, #efbf91);
+  --invert: light-dark(#fff8e8, #281a11);
+  --sun: light-dark(#ef9850, #fff0b1);
+  --cloud: light-dark(#fff3d9, #e6e1c92b);
+  --bird: light-dark(#915b35, #ead2ac);
+  --sky: light-dark(#efc894, #1b303a);
+  --haze: light-dark(#ffe6b8, #725448);
+  --rock: light-dark(#dfaa72, #5c514d);
+  --hill: light-dark(#b4a36c, #364e50);
+  --far: light-dark(#879364, #2c4447);
+  --straw: light-dark(#d4ad62, #a77b43);
+  --grass: light-dark(#e3c478, #886643);
+  --tree: light-dark(#244e40, #122c2c);
+  --forest: light-dark(#416653, #1b3536);
+  --wood1: light-dark(#e8bd82, #97633d);
+  --wood2: light-dark(#c28b4c, #493225);
+  --fade: light-dark(#f6e7d0, #28211d);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  font:
+    16px/1.5 -apple-system,
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    sans-serif;
+  word-break: keep-all;
+  letter-spacing: -0.025em;
+  * {
+    box-sizing: border-box;
+  }
+  .bound {
+    width: min(92%, 1140px);
+    margin: auto;
+  }
+  header,
+  footer {
+    border-bottom: 1px solid var(--line);
+  }
+  :where(
+    header .bound,
+    .sign,
+    nav,
+    nav a,
+    .extra,
+    .extra a,
+    button,
+    .suggest,
+    .sup,
+    .portals a,
+    .head,
+    .tastes,
+    .blend a,
+    .hint,
+    .hint a,
+    .extras,
+    footer .bound
+  ) {
+    display: flex;
+    align-items: center;
+  }
+  header .bound {
+    height: 76px;
+    gap: 56px;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  button {
+    cursor: pointer;
+    justify-content: center;
+  }
+  :is(button, a):focus-visible,
+  form:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .sign {
+    font:
+      900 23px "AppleMyungjo",
+      serif;
+    letter-spacing: -0.09em;
+    gap: 11px;
+  }
+  .sign img {
+    height: auto;
+    border-radius: 11px;
+  }
+  nav {
+    gap: 32px;
+    height: 100%;
+  }
+  nav a {
+    height: 100%;
+    color: var(--sub);
+    font-weight: 600;
+  }
+  nav a[aria-current] {
+    box-shadow: inset 0 -3px var(--rich);
+    color: var(--rich);
+  }
+  .extra {
+    margin-left: auto;
+    gap: 19px;
+  }
+  .extra a {
+    font-size: 15px;
+    font-weight: 600;
+    gap: 7px;
+    color: var(--sub);
+  }
+  :is(button, .extra a) svg,
+  .go {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+  #theme {
+    border: 1px solid var(--line);
+    width: 40px;
+    height: 40px;
+    border-radius: 100px;
+    background: var(--card);
+  }
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+  h1:focus {
+    outline: none;
+  }
+  .welcome {
+    position: relative;
+    overflow: hidden;
+    background: var(--fade);
+    border-bottom: 1px solid var(--line);
+  }
+  .panorama {
+    position: absolute;
+    left: calc(50% - 226px);
+    top: 0;
+    bottom: 0;
+    width: 1300px;
+    pointer-events: none;
+  }
+  .panorama svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 24%,
+      #000 85%,
+      transparent 99%
+    );
+    mask-clip: no-clip;
+  }
+  .stars {
+    display: none;
+  }
+  html.night & .stars {
+    display: block;
+  }
+  html.night & :is(.objects, .pic) {
+    filter: brightness(0.82);
+  }
+  .copy {
+    position: relative;
+    height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(445px, 44%);
+  }
+  .sup {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+    gap: 11px;
+    letter-spacing: 0.03em;
+  }
+  .sup span {
+    height: 1px;
+    background: currentColor;
+    width: 34px;
+  }
+  h1 {
+    font:
+      900 clamp(37px, 4.75vw, 51px) / 1.19 "AppleMyungjo",
+      "Batang",
+      serif;
+    letter-spacing: -0.07em;
+    margin: 14px 0 26px;
+  }
+  form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 6px 6px 6px 21px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    box-shadow: 0 4px 10px #6537120d;
+  }
+  form input {
+    font-size: 16px;
+    min-width: 0;
+    flex: 1;
+    height: 42px;
+    outline: 0;
+  }
+  input::placeholder {
+    opacity: 1;
+    color: var(--sub);
+  }
+  form button {
+    width: 48px;
+    height: 44px;
+    border-radius: 9px;
+    background: var(--rich);
+    color: var(--invert);
+  }
+  form svg {
+    width: 23px;
+    height: 23px;
+  }
+  .suggest {
+    gap: 18px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--sub);
+  }
+  .suggest a {
+    padding: 5px 0;
+  }
+  .suggest b {
+    color: var(--rich);
+  }
+  .portals,
+  .blend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .portals {
+    margin-top: 28px;
+  }
+  .portals a,
+  .blend a {
+    min-width: 0;
+    padding: 23px 20px 23px 16px;
+    position: relative;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .piece {
+    width: 28%;
+    flex: none;
+  }
+  .portals strong,
+  .blend strong {
+    font-size: 23px;
+    line-height: 1.35;
+    letter-spacing: -0.05em;
+  }
+  .portals small {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 700;
+    padding-left: 4px;
+  }
+  .portals span,
+  .blend span {
+    display: block;
+    color: var(--sub);
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  .go {
+    color: var(--rich);
+    margin-left: auto;
+  }
+  .pairing {
+    margin-top: 40px;
+  }
+  .head {
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 21px;
+  }
+  .label {
+    font:
+      700 12px/1.5 Georgia,
+      serif;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  h2 {
+    font-size: 30px;
+    letter-spacing: -0.05em;
+    line-height: 1.25;
+  }
+  .tastes {
+    gap: 8px;
+  }
+  .tastes button {
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    gap: 7px;
+    height: 42px;
+    padding: 0 17px;
+    background: var(--card);
+    color: var(--sub);
+  }
+  .tastes button::before {
+    content: "";
+    background: var(--dot);
+    width: 8px;
+    height: 8px;
+    border-radius: 100%;
+  }
+  .tastes button[aria-pressed="true"] {
+    background: var(--rich);
+    color: var(--invert);
+    border-color: var(--rich);
+  }
+  .tastes button[aria-pressed="true"]::before {
+    background: currentColor;
+  }
+  .blend {
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    gap: 0;
+  }
+  .blend a {
+    padding: 24px 25px 24px 22px;
+    border: 0;
+    gap: 16px;
+    background: none;
+  }
+  .blend a + a::before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    transform: translateX(-50%);
+    color: var(--accent);
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+  .blend a:last-child::before {
+    content: "→";
+  }
+  .pic {
+    width: 33%;
+    flex: none;
+  }
+  .pic .scene {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.16;
+    object-fit: cover;
+    border-radius: 11px;
+  }
+  .scene text {
+    display: none;
+  }
+  .blend small {
+    display: block;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .blend strong {
+    font-size: 20px;
+  }
+  .blend .go {
+    width: 17px;
+  }
+  .hint {
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--sub);
+    padding: 12px 3px;
+    font-size: 15px;
+  }
+  .hint a {
+    gap: 8px;
+    font-weight: 700;
+    color: var(--rich);
+    padding: 7px 0;
+    flex: none;
+  }
+  .extras {
+    border-top: 1px solid var(--line);
+    margin: 20px 0 32px;
+    padding-top: 26px;
+    gap: 38px;
+  }
+  .extras h2 {
+    font-size: 20px;
+    margin-right: auto;
+  }
+  .extras a {
+    font-weight: 600;
+    color: var(--sub);
+    padding: 10px 0;
+  }
+  .extras a::after {
+    content: " →";
+    margin-left: 6px;
+  }
+  footer {
+    color: var(--sub);
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+  }
+  footer .bound {
+    padding: 27px 0;
+    gap: 14px;
+  }
+  footer a {
+    margin-left: auto;
+  }
+  :is(.portals a, .tastes button, #theme):hover {
+    border-color: var(--rich);
+  }
+  .blend a:hover {
+    background: #b9894c19;
+  }
+  a:hover,
+  .extra a:hover,
+  .extras a:hover,
+  .hint a:hover {
+    color: var(--accent);
+  }
+  .blend a:not(:last-child) .go {
+    display: none;
+  }
+  @media (max-width: 1199px) {
+    .panorama {
+      left: calc(50% - 188px);
+      width: 1200px;
+    }
+    .copy {
+      height: 360px;
+    }
+    .portals a,
+    .blend a {
+      padding: 18px 13px;
+      gap: 10px;
+    }
+    .portals strong {
+      font-size: 20px;
+    }
+    .blend strong {
+      font-size: 18px;
+    }
+    .portals {
+      gap: 14px;
+    }
+    .portals span {
+      font-size: 13px;
+    }
+    .blend a {
+      padding: 20px;
+    }
+  }
+  @media (max-width: 1000px) {
+    header .bound {
+      gap: 30px;
+    }
+    nav {
+      gap: 21px;
+    }
+    .copy {
+      height: 330px;
+    }
+    .panorama {
+      left: calc(51% - 178px);
+      width: 1100px;
+    }
+    .portals a {
+      padding: 17px 12px;
+    }
+    .portals .go,
+    .blend .go {
+      display: none;
+    }
+    .blend a {
+      padding: 16px;
+      gap: 10px;
+    }
+    .blend strong {
+      font-size: 17px;
+    }
+    .blend span {
+      font-size: 13px;
+    }
+    .extras {
+      gap: 18px;
+      font-size: 15px;
+    }
+    .hint {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 900px) {
+    .extra {
+      gap: 12px;
+    }
+    .extra a {
+      font-size: 14px;
+    }
+    header .bound {
+      gap: 22px;
+    }
+    nav {
+      gap: 16px;
+      font-size: 15px;
+    }
+    .sign {
+      font-size: 20px;
+      gap: 9px;
+    }
+    .sign img {
+      width: 36px;
+    }
+    .panorama {
+      left: calc(50% - 145px);
+      width: 1000px;
+    }
+    .copy {
+      height: 300px;
+      width: 45%;
+    }
+    h1 {
+      margin: 12px 0 20px;
+    }
+    form {
+      padding: 5px 5px 5px 12px;
+    }
+    form input {
+      height: 36px;
+    }
+    form button {
+      height: 40px;
+      width: 44px;
+    }
+    .suggest {
+      gap: 13px;
+      font-size: 13px;
+    }
+    .portals a {
+      gap: 8px;
+    }
+    .portals span {
+      font-size: 12px;
+    }
+    .portals strong {
+      font-size: 18px;
+    }
+    .portals small {
+      font-size: 13px;
+    }
+    .tastes button {
+      padding: 0 13px;
+    }
+    .blend a {
+      flex-direction: column;
+      text-align: center;
+      gap: 7px;
+      justify-content: flex-start;
+    }
+    .blend a + a::before {
+      top: 35%;
+    }
+    .pic {
+      width: 100%;
+      max-width: 250px;
+    }
+    .pic .scene {
+      aspect-ratio: 2;
+    }
+    .blend small {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 790px) {
+    header .bound {
+      height: auto;
+      flex-wrap: wrap;
+      gap: 0;
+      padding-top: 10px;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+      gap: 25px;
+      height: 47px;
+    }
+    .extras h2 {
+      font-size: 18px;
+    }
+    .extras {
+      font-size: 14px;
+    }
+    .portals {
+      gap: 10px;
+    }
+    .portals span {
+      display: none;
+    }
+    .piece {
+      width: 34%;
+    }
+    .portals a {
+      justify-content: center;
+      padding: 16px 5px;
+    }
+    .portals small {
+      display: block;
+      margin-top: 3px;
+      padding: 0;
+    }
+    .tastes button {
+      font-size: 14px;
+      padding: 0 12px;
+      height: 40px;
+    }
+    h2 {
+      font-size: 26px;
+    }
+    .panorama {
+      left: calc(51% - 126px);
+      width: 960px;
+    }
+    .copy {
+      height: 288px;
+      width: 47%;
+    }
+    .hint {
+      gap: 12px;
+    }
+    h1 {
+      font-size: clamp(31px, 4.95vw, 37px);
+    }
+  }
+  @media (max-width: 675px) {
+    .bound {
+      width: 91%;
+    }
+    .sign {
+      font-size: 20px;
+    }
+    nav {
+      font-size: 14px;
+      justify-content: space-between;
+      gap: 6px;
+      height: 44px;
+    }
+    .extra a {
+      gap: 5px;
+      font-size: 13px;
+    }
+    .extra a svg {
+      width: 17px;
+    }
+    #theme {
+      width: 36px;
+      height: 36px;
+    }
+    .copy {
+      height: auto;
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+      padding: 24px 0 0;
+      align-items: center;
+    }
+    h1:focus {
+      outline: none;
+    }
+    .welcome {
+      display: flex;
+      flex-direction: column;
+    }
+    .panorama {
+      order: 2;
+      position: relative;
+      left: 0;
+      width: 100%;
+      height: min(46vw, 240px);
+      margin-top: -4px;
+      overflow: hidden;
+    }
+    .panorama svg {
+      mask-image: linear-gradient(transparent, #000 29%);
+      position: absolute;
+      width: auto;
+      left: 50%;
+      transform: translateX(-39%);
+      height: 100%;
+    }
+    .sup {
+      font-size: 13px;
+      gap: 9px;
+    }
+    .sup span,
+    .sup::after {
+      content: "";
+      width: 21px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      font-size: clamp(30px, 8.6vw, 39px);
+      margin: 10px 0 17px;
+      line-height: 1.17;
+      text-align: center;
+    }
+    .suggest {
+      gap: 16px;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+    form {
+      padding: 4px 4px 4px 15px;
+    }
+    .portals {
+      margin-top: 18px;
+      gap: 9px;
+    }
+    .portals a {
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 0;
+      border-radius: 13px;
+      text-align: center;
+    }
+    .portals strong {
+      font-size: clamp(14px, 4vw, 18px);
+    }
+    .portals small {
+      margin: 0;
+      color: var(--sub);
+      font-size: 12px;
+    }
+    .piece {
+      width: 60%;
+      max-width: 84px;
+    }
+    .pairing {
+      margin-top: 28px;
+    }
+    .head {
+      display: block;
+      margin-bottom: 13px;
+    }
+    .label {
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+    h2 {
+      font-size: 24px;
+    }
+    .tastes {
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .tastes button {
+      white-space: nowrap;
+      font-size: 14px;
+      gap: 5px;
+      padding: 0 5px;
+      flex: auto;
+      height: 40px;
+    }
+    .tastes button::before {
+      width: 7px;
+      height: 7px;
+    }
+    .blend {
+      grid-template-columns: 1fr;
+      padding: 0 14px;
+    }
+    .blend a {
+      flex-direction: row;
+      text-align: left;
+      gap: 16px;
+      padding: 16px 0;
+      border-radius: 0;
+    }
+    .pic {
+      width: 30%;
+      max-width: 115px;
+    }
+    .pic .scene {
+      aspect-ratio: 1.33;
+    }
+    .blend a + a::before {
+      display: none;
+    }
+    .blend a + a {
+      border-top: 1px solid var(--line);
+    }
+    .blend .go,
+    .blend a:not(:last-child) .go {
+      display: block;
+    }
+    .blend strong {
+      font-size: 18px;
+    }
+    .blend small,
+    .blend span {
+      margin: 0;
+    }
+    .hint {
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      align-items: stretch;
+      padding: 14px 0;
+    }
+    .hint a {
+      background: var(--rich);
+      color: var(--invert);
+      border-radius: 11px;
+      justify-content: center;
+      height: 48px;
+      font-size: 16px;
+    }
+    .hint a .go {
+      margin: 0;
+      color: inherit;
+    }
+    .extras {
+      display: block;
+      margin-bottom: 18px;
+      padding-top: 22px;
+    }
+    .extras h2 {
+      font-size: 20px;
+      margin-bottom: 9px;
+    }
+    .extras a {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      padding: 12px 0;
+    }
+    footer .bound {
+      font-size: 13px;
+      padding: 20px 0;
+      gap: 8px;
+    }
+  }
+  @media (max-width: 365px) {
+    nav {
+      font-size: 13px;
+    }
+    .extra {
+      gap: 8px;
+    }
+    .tastes button {
+      font-size: 13px;
+      gap: 4px;
+      padding: 0 3px;
+    }
+    .portals {
+      gap: 6px;
+    }
+    .portals a {
+      gap: 2px;
+    }
+    .blend a {
+      gap: 12px;
+    }
+    .blend strong {
+      font-size: 16px;
+    }
+    .blend span {
+      font-size: 12px;
+    }
+    footer span {
+      display: none;
+    }
+  }
+  html.night & .piece {
+    filter: brightness(1.1);
+  }
+  @media (min-width: 1600px) {
+    .panorama {
+      left: calc(50% - 246px);
+      width: 1466.67px;
+    }
+    .copy {
+      height: 440px;
+    }
+  }
+}

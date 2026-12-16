@@ -2122,9 +2122,24 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     }
     return true;
   }
+  function preview(id, bean) {
+    const recipe = get(id);
+    if (!recipe?.pairing.beans.includes(bean)) return;
+    const [path] = accessories[recipe.pairing.gear][0];
+    const gear = equipmentLibrary.preview(path);
+    if (!gear) return;
+    return {
+      href: detailURL(recipe),
+      title: recipe.name,
+      image: ill(recipe),
+      byline: info(recipe),
+      gear: { ...gear, href: "#" + path },
+    };
+  }
   return {
     open,
     related,
+    preview,
     searchEntries,
     globalSearch,
     count: recipes.length,

@@ -8,7 +8,7 @@
 #bean-library,
 #equipment-library,
 #recipe-library {
-  color-scheme: light dark;
+  color-scheme: inherit;
   min-height: 100vh;
   --paper: light-dark(#efe2cf, #211d19);
   --card: light-dark(#faf0e1, #2d2721);
@@ -257,7 +257,7 @@
       no-repeat right 12px center;
     appearance: none;
   }
-  @media (prefers-color-scheme: dark) {
+  html.night & {
     select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23f1e7d7' stroke-width='1.6'/%3E%3C/svg%3E");
     }

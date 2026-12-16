@@ -1372,5 +1372,10 @@ ${[
     return true;
   }
   const art = { many, path, stroke, oval, grp, espresso, cream, palettes, device, filterDrawing };
-  return { open, searchEntries, globalSearch, art };
+  function preview(path) {
+    const item = items.find((b) => detailsHref(b.id) === "#" + path);
+    if (!item) return;
+    return { title: item.brand + " " + item.name, image: ill(item) };
+  }
+  return { open, searchEntries, globalSearch, art, preview, count: items.length };
 })();
