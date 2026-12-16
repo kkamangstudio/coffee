@@ -1,11 +1,13 @@
 #coffee-brew-guide[hidden],
 #bean-library[hidden],
-#equipment-library[hidden] {
+#equipment-library[hidden],
+#recipe-library[hidden] {
   display: none;
 }
 
 #bean-library,
-#equipment-library {
+#equipment-library,
+#recipe-library {
   color-scheme: light dark;
   min-height: 100vh;
   --paper: light-dark(#efe2cf, #211d19);
@@ -325,7 +327,7 @@
   .bar .pair {
     gap: 4px;
   }
-  .bar :is(#reset, #gear-reset) {
+  .bar :is(#reset, #gear-reset, #recipe-reset) {
     width: auto;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -974,7 +976,7 @@
     .bar .pair {
       gap: 1px;
     }
-    .bar :is(#reset, #gear-reset) {
+    .bar :is(#reset, #gear-reset, #recipe-reset) {
       font-size: 13px;
       margin-left: 6px;
     }

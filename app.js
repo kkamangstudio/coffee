@@ -1,7 +1,7 @@
 const site = document.getElementById("coffee-brew-guide");
 const pages = Array.from(site.querySelectorAll("[data-page]"));
 const referencePages = pages.filter((page) =>
-  page.matches('article, [data-page="recipes"], [data-page="my-recipes"], [data-page="know"], [data-page="tea"]'),
+  page.matches('article, [data-page="my-recipes"], [data-page="know"], [data-page="tea"]'),
 );
 const searchForm = site.querySelector('form[role="search"]');
 const searchField = searchForm.elements.q;
@@ -20,13 +20,8 @@ function catalogTile(href, title, summary) {
   return link;
 }
 
-const recipeList = site.querySelector("[data-recipe-list]");
-const adaptedRecipes = site.querySelector("[data-adapted-recipe-list]");
-for (const { href, title, equipment, adapted } of brewPage.searchEntries) {
-  (adapted ? adaptedRecipes : recipeList).append(catalogTile(href, title, equipment));
-}
 site.querySelector("[data-all-recipes]").textContent =
-  `전체 레시피 ${brewPage.searchEntries.length}개 보기 →`;
+  `전체 레시피 ${recipeLibrary.count}개 보기 →`;
 
 const brewLog = site.querySelector("[data-brew-log]");
 for (const { href, title, summary } of brewPage.publishedBrews) {
@@ -34,6 +29,13 @@ for (const { href, title, summary } of brewPage.publishedBrews) {
 }
 brewLog.hidden = !brewLog.childElementCount;
 site.querySelector("[data-brew-log-empty]").hidden = !brewLog.hidden;
+
+// Keep published Doha V60 links working without indexing the same recipes twice.
+const recipeAliases = new Map([
+  ["#brew?recipe=doha-139-v60", "recipe/doha-139"],
+  ["#brew?recipe=doha-155-v60", "recipe/doha-155"],
+]);
+const brewSearchEntries = brewPage.searchEntries.filter(({ href }) => !recipeAliases.has(href));
 
 function renderSearch(query) {
   const results = site.querySelector("[data-hits]");
@@ -44,7 +46,8 @@ function renderSearch(query) {
   for (const { href, title, summary, keywords = "" } of [
     ...beanLibrary.searchEntries,
     ...equipmentLibrary.searchEntries,
-    ...brewPage.searchEntries,
+    ...recipeLibrary.searchEntries,
+    ...brewSearchEntries,
     ...brewPage.publishedBrews,
   ]) {
     const text = normalize([title, summary, keywords].join(" "));
@@ -86,7 +89,8 @@ function renderPage(moveFocus = false) {
   const [route, params] = location.hash.slice(1).split("?");
   const beansOpen = beanLibrary.open(route, moveFocus);
   const equipmentOpen = equipmentLibrary.open(route, moveFocus);
-  site.hidden = beansOpen || equipmentOpen;
+  const recipesOpen = recipeLibrary.open(recipeAliases.get(location.hash) || route, moveFocus);
+  site.hidden = beansOpen || equipmentOpen || recipesOpen;
   if (site.hidden) return;
   const query = new URLSearchParams(params);
   const current = pages.find((page) => page.dataset.page === route) || pages[0];
@@ -128,5 +132,6 @@ function submitSearch(event) {
 searchForm.addEventListener("submit", submitSearch);
 beanLibrary.globalSearch.addEventListener("submit", submitSearch);
 equipmentLibrary.globalSearch.addEventListener("submit", submitSearch);
+recipeLibrary.globalSearch.addEventListener("submit", submitSearch);
 window.addEventListener("hashchange", () => renderPage(true));
 renderPage();

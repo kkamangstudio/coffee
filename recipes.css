@@ -1,0 +1,557 @@
+#recipe-library {
+  .numbers,
+  .move,
+  .progress,
+  .credit {
+    display: flex;
+    align-items: center;
+  }
+
+  .tools select {
+    min-width: 165px;
+  }
+  .tile h2 {
+    font-size: 22px;
+    margin: 4px 0 6px;
+  }
+  .copy p,
+  .explain,
+  .how p,
+  .prep p,
+  .equip p,
+  .matrix p {
+    color: var(--sub);
+    line-height: 1.7;
+  }
+  .copy p {
+    font-size: 15px;
+  }
+  .numbers {
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-top: 13px;
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+    gap: 8px;
+  }
+  .numbers > div {
+    min-width: 0;
+  }
+  .numbers small,
+  .dose small,
+  .view small {
+    display: block;
+    color: var(--sub);
+    font-size: 13px;
+  }
+  .numbers b,
+  .dose b,
+  .clock {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    font-size: 16px;
+  }
+  .list .numbers {
+    grid-column: 2;
+    grid-row: 1/4;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    gap: 8px;
+  }
+  .list .copy {
+    grid-template-columns: 1fr 43%;
+    padding: 10px 20px;
+  }
+  .list .copy p,
+  .list text {
+    display: none;
+  }
+  .list .art svg {
+    height: 100%;
+    width: 100%;
+  }
+  .list .art {
+    align-self: stretch;
+  }
+  .route a,
+  .credit a,
+  .view {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .hero .numbers b {
+    font-size: 18px;
+  }
+  .setup,
+  .vsTop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .equip {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 10px;
+    padding: 10px 0;
+  }
+  .equip + .equip,
+  .phase {
+    border-top: 1px solid var(--line);
+  }
+  .gear .sectiontop {
+    margin-bottom: 10px;
+  }
+  .prep .notice {
+    background: var(--inset);
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-top: 14px;
+    color: var(--ink);
+    font-size: 15px;
+  }
+  .guide {
+    margin: 22px 0 16px;
+  }
+  .cap .sectiontop {
+    margin: 0;
+  }
+  .explain {
+    font-size: 15px;
+    margin: 10px 0 20px;
+  }
+  .phase {
+    padding: 23px 0;
+    display: grid;
+    grid-template-columns: 172px 1fr 235px;
+    align-items: start;
+    gap: 25px;
+  }
+  .phase:last-child {
+    padding-bottom: 4px;
+    grid-template-columns: 172px 1fr;
+  }
+  .clock {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 650;
+  }
+  .clock span {
+    background: var(--inset);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font:
+      italic bold 16px/1.45 Georgia,
+      serif;
+  }
+  .how h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+  }
+  .dose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--inset);
+    padding: 10px 0;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .dose > div + div {
+    border-left: 1px solid var(--control-line);
+  }
+  .dose b {
+    font-size: 19px;
+  }
+  .credit {
+    gap: 18px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+  }
+  .credit a {
+    font-size: 15px;
+    text-decoration: underline;
+  }
+  .credit span {
+    font-size: 13px;
+  }
+  .reader {
+    max-width: 650px;
+    margin: auto;
+  }
+  .reader .back {
+    display: flex;
+  }
+  .reader h1 {
+    font-size: 30px;
+  }
+  .reader .numbers {
+    margin-bottom: 22px;
+  }
+  .reader .panel > .row span {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .progress {
+    gap: 6px;
+    margin: 12px 0 20px;
+  }
+  .progress i {
+    height: 6px;
+    flex: 1;
+    background: var(--inset);
+    border-radius: 5px;
+  }
+  .progress i.past {
+    background: var(--accent);
+  }
+  .reader .phase {
+    display: block;
+    border: none;
+    padding: 5px 0 20px;
+  }
+  .reader .dose {
+    margin-top: 18px;
+  }
+  .reader .dose b {
+    font-size: 28px;
+  }
+  .reader .how h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+  }
+  .reader .how p {
+    font-size: 18px;
+  }
+  .reader .clock {
+    display: none;
+  }
+  .move {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .move button {
+    height: 50px;
+  }
+  .move .action {
+    flex: 1;
+  }
+  .move button:disabled {
+    opacity: 0.45;
+  }
+  .vsTop select {
+    width: 100%;
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .view {
+    display: block;
+  }
+  .view .art {
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+  .view b {
+    font-size: 21px;
+  }
+  .matrix {
+    margin-top: 18px;
+  }
+  .matrix > div {
+    display: grid;
+    grid-template-columns: 145px 1fr 1fr;
+    gap: 20px;
+    padding: 16px 0;
+  }
+  .matrix > div + div {
+    border-top: 1px solid var(--line);
+  }
+  .matrix b {
+    color: var(--accent);
+  }
+  .matrix p + p {
+    border-left: 1px solid var(--line);
+    padding-left: 20px;
+  }
+  .field:focus-within {
+    outline: 2px solid var(--terr);
+  }
+  @media (max-width: 1000px) {
+    .list .copy {
+      display: block;
+    }
+    .list .numbers {
+      margin-top: 6px;
+    }
+    .list .art svg {
+      max-height: 195px;
+    }
+    .phase,
+    .phase:last-child {
+      grid-template-columns: 148px 1fr;
+      gap: 14px;
+    }
+    .phase .dose {
+      grid-column: 2;
+    }
+    .setup {
+      grid-template-columns: 1fr;
+    }
+    .tools select {
+      min-width: 120px;
+    }
+  }
+  @media (max-width: 800px) {
+    .mast {
+      align-items: center;
+    }
+    .hero .art {
+      max-width: none;
+    }
+    .matrix > div {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .matrix b {
+      grid-column: 1/-1;
+    }
+    .matrix p + p {
+      padding-left: 10px;
+    }
+  }
+  @media (max-width: 680px) {
+    .mast {
+      display: block;
+      padding-bottom: 15px;
+    }
+    .switch {
+      margin-top: 10px;
+      gap: 28px;
+    }
+    .switch .icon {
+      display: inline-block;
+      width: 18px;
+    }
+    .tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .tools .field {
+      grid-column: 1/-1;
+    }
+    .tools input {
+      font-size: 16px;
+    }
+    .tools select {
+      width: 100%;
+      min-width: 0;
+    }
+    .tile h2 {
+      font-size: 20px;
+    }
+    .numbers b,
+    .hero .numbers b {
+      font-size: 15px;
+    }
+    .list .tile {
+      grid-template-columns: 30% 1fr;
+    }
+    .list .copy {
+      padding: 10px 11px;
+    }
+    .list h2 {
+      font-size: 17px;
+    }
+    .list .numbers small,
+    .list .arrow {
+      display: none;
+    }
+    .list .numbers b {
+      font-size: 13px;
+    }
+    .list .numbers {
+      justify-content: flex-start;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .list .roaster {
+      font-size: 12px;
+    }
+    .route {
+      font-size: 14px;
+    }
+    .hero h1 {
+      font-size: 27px;
+    }
+    .hero .numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .hero .numbers b {
+      font-size: 18px;
+    }
+    .panel {
+      padding: 18px;
+    }
+    .equip {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .equip b {
+      color: var(--accent);
+      font-size: 14px;
+    }
+    .equip p,
+    .how p,
+    .prep p {
+      font-size: 15px;
+    }
+    .sectiontop {
+      margin-bottom: 12px;
+    }
+    .explain {
+      font-size: 14px;
+    }
+    .setup {
+      gap: 14px;
+    }
+    .cap .action {
+      font-size: 14px;
+      padding: 10px;
+    }
+    .phase,
+    .phase:last-child {
+      display: block;
+      padding: 18px 0;
+    }
+    .clock {
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .clock span {
+      font-size: 13px;
+    }
+    .dose {
+      margin-top: 13px;
+    }
+    .how h3 {
+      font-size: 18px;
+    }
+    .credit {
+      display: block;
+    }
+    .credit a {
+      display: block;
+      margin-top: 6px;
+    }
+    .vsTop {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .vsTop select {
+      font-size: 14px;
+      padding-left: 8px;
+      height: 44px;
+      text-overflow: ellipsis;
+    }
+    .view b {
+      font-size: 16px;
+    }
+    .matrix {
+      font-size: 14px;
+      padding: 12px;
+    }
+    .reader .how p {
+      font-size: 17px;
+    }
+    .reader .how h3 {
+      font-size: 22px;
+    }
+    footer .row {
+      display: grid;
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 360px) {
+    .switch {
+      gap: 12px;
+    }
+    .panel {
+      padding: 13px;
+    }
+    .bar .pair {
+      gap: 1px;
+    }
+    .bar button {
+      width: 30px;
+    }
+    .bar #recipe-reset {
+      font-size: 12px;
+      margin-left: 4px;
+    }
+    .bar select {
+      font-size: 13px;
+    }
+    .move .action {
+      padding: 8px;
+    }
+  }
+}
+#recipe-library {
+  h1[tabindex="-1"]:focus {
+    outline: none;
+  }
+  .chip::before {
+    display: none;
+  }
+
+  #recipe-more {
+    display: flex;
+    justify-content: center;
+    margin: 26px auto;
+  }
+  #recipe-more .chip {
+    min-width: 200px;
+    justify-content: center;
+  }
+  .grid .tile {
+    display: flex;
+    flex-direction: column;
+  }
+  .grid .copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .grid .copy p {
+    margin-bottom: 15px;
+  }
+  .grid .numbers {
+    margin-top: auto;
+  }
+  .reader .phase {
+    padding-top: 0;
+  }
+  @media (max-width: 680px) {
+    .bar #recipe-reset {
+      margin-left: 6px;
+    }
+    .bar select {
+      min-width: 0;
+    }
+    .bar .pair select {
+      max-width: 108px;
+    }
+    .reader .panel {
+      padding: 18px;
+    }
+  }
+  @media (max-width: 360px) {
+    .bar .pair select {
+      max-width: 82px;
+    }
+  }
+}

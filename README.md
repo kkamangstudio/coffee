@@ -14,7 +14,7 @@
 | --- | --- |
 | 원두 | 산지·품종·가공·배전·향미, 공식 구매처, 중량, 판매처 분쇄 안내 |
 | [장비 도감](https://kkamangstudio.github.io/coffee/#equipment) | 장비별 특징과 사용법, 호환 필터, 관련 장비와 제품 정보 출처 |
-| [레시피](https://kkamangstudio.github.io/coffee/#recipes) | 추출법별 준비물과 순서. 원두와 특정 장비 조합을 위해 조정한 값은 응용 레시피에서 시작값으로 표시합니다. |
+| [레시피](https://kkamangstudio.github.io/coffee/#recipes) | 유튜브 시연 기준의 특징, 준비물, 추출 순서, 영상 구간과 레시피 비교 |
 | [내가 먹는 레시피](https://kkamangstudio.github.io/coffee/#my-recipes) | 보유 장비로 직접 내려 마신 뒤 공개 대상으로 선택한 레시피의 날짜, 실제 설정과 맛. 현재 공개한 기록이 없습니다. |
 | 티 | 차 종류·산지·원료, 구매처와 중량별 가격, 찻잎량·물 온도·우림 시간. 현재 공개 상품 없음. |
 
@@ -40,7 +40,7 @@
 
 판매처가 6칸으로 표시한 산미·고소함·바디감은 원래 값과 100 눈금 환산값을 함께 표시합니다. 배전은 판매처의 구간 표기를 따르며, 원두와 분쇄 그림은 안내용입니다.
 
-[원두 도감](https://kkamangstudio.github.io/coffee/#guide/beans)과 검색에서 각 상품의 산지·품종·가공·배전·판매처 향미, 원두 정보 출처, 공식 구매처를 찾을 수 있습니다. 첫 추출 설정과 순서는 레시피 메뉴에서 안내합니다. 판매 상태를 표시할 때는 확인한 날짜를 함께 실습니다.
+[원두 도감](https://kkamangstudio.github.io/coffee/#guide/beans)과 검색에서 각 상품의 산지·품종·가공·배전·판매처 향미, 원두 정보 출처, 공식 구매처를 찾을 수 있습니다. 조합별 첫 추출 설정은 추출 가이드에서 안내합니다. 판매 상태를 표시할 때는 확인한 날짜를 함께 실습니다.
 
 - [에센티아팩토리 디카페인 브라질](https://kkamangstudio.github.io/coffee/#bean/brazil-decaf) · 공식몰 200g
 - [에센티아팩토리 디카페인 콜롬비아](https://kkamangstudio.github.io/coffee/#bean/colombia-decaf) · 공식몰 200g
@@ -48,7 +48,32 @@
 - [에센티아팩토리 에티오피아 예가체프 G2](https://kkamangstudio.github.io/coffee/#bean/yirgacheffe-g2) · 공식몰 200g
 - [오픈커피로스터스 겨울숨](https://kkamangstudio.github.io/coffee/#bean/winter-breath) · 100g 봉투 표기와 공식 스마트스토어. 판매 여부 미확인.
 
+### 레시피 도감
+
+[레시피 도감](https://kkamangstudio.github.io/coffee/#recipes)에는 유튜브를 보고 정리한 레시피 17개와 비교 시연 1개를 싣습니다. `recipes.js`의 공개 목록으로 도감과 전체 검색을 구성합니다. [두 레시피 비교](https://kkamangstudio.github.io/coffee/#recipes/compare)와 [한 단계씩 보기](https://kkamangstudio.github.io/coffee/#recipe/an-hot/steps)를 지원합니다. 주입량, 저울 누적량, 서버에 받은 원액과 나중에 더하는 물을 구분합니다.
+
+- [안스타 · V60 기본 핫](https://kkamangstudio.github.io/coffee/#recipe/an-hot)
+- [카스야 테츠 · 두 온도 스위치](https://kkamangstudio.github.io/coffee/#recipe/switch-kasuya)
+- [정인성 · 484 핸드드립](https://kkamangstudio.github.io/coffee/#recipe/jung-484)
+- [박상호 · V60 센터푸어 아이스](https://kkamangstudio.github.io/coffee/#recipe/park-ice)
+- [도하커피 · 전통 드립 1·3·9](https://kkamangstudio.github.io/coffee/#recipe/doha-139)
+- [양지원 · 칼리타 웨이브 정드립](https://kkamangstudio.github.io/coffee/#recipe/yang-wave)
+- [안스타 · V60 기본 아이스](https://kkamangstudio.github.io/coffee/#recipe/an-ice)
+- [카스야 테츠 · 4:6 메소드](https://kkamangstudio.github.io/coffee/#recipe/kasuya-46)
+- [박상호 · V60 센터푸어 핫](https://kkamangstudio.github.io/coffee/#recipe/park-hot)
+- [도하커피 · 전통 드립 1·5·5](https://kkamangstudio.github.io/coffee/#recipe/doha-155)
+- [도하커피 · 웨이브 3·3·3](https://kkamangstudio.github.io/coffee/#recipe/doha-333)
+- [김승백 · 케멕스 아부 게이샤](https://kkamangstudio.github.io/coffee/#recipe/chemex)
+- [정인성 · 462 슈가드립](https://kkamangstudio.github.io/coffee/#recipe/jung-462)
+- [에미 후카호리 · 두 번 붓는 스위치](https://kkamangstudio.github.io/coffee/#recipe/switch-emi)
+- [넬슨 푸 · 두 잔 스위치](https://kkamangstudio.github.io/coffee/#recipe/switch-nelson)
+- [셰리 쉬 · 마지막에 우리기](https://kkamangstudio.github.io/coffee/#recipe/switch-sherry)
+- [김승백 · 스위치 아이스](https://kkamangstudio.github.io/coffee/#recipe/switch-kim)
+- [양지원 · 4·7·7·4 비교 시연](https://kkamangstudio.github.io/coffee/#recipe/yang-4774)
+
 ### 첫 추출용 시작값
+
+기존 원두·장비별 응용과 조합별 시작값은 [추출 가이드](https://kkamangstudio.github.io/coffee/#know)와 기존 개별 링크에서 확인할 수 있습니다.
 
 - 약배전 원두 + 하리오 V60 02
 - 카페 칼디 블렌드 + 칼리타 웨이브 185

@@ -492,7 +492,7 @@ const equipmentLibrary = (() => {
     ],
   ];
   const body = (d, colors) => path(d, colors[0], colors[1] || ink, 2.4);
-  function device(id) {
+  function device(id, withBase = true) {
     const disk = (x, y, w, c) =>
       oval(x, y + 6, w, 13, ink) + oval(x, y, w, 14, c, ink, 2);
     const cone = (clear = false) => {
@@ -667,7 +667,7 @@ const equipmentLibrary = (() => {
     if (id === "pot")
       return grp(
         "translate(15 -3) scale(.93 1)",
-        disk(153, 207, 108, "#615e55") +
+        (withBase ? disk(153, 207, 108, "#615e55") : "") +
           stroke("M111 174C17 183 74 59 5 47", "#54443b", 16) +
           stroke("M111 174C17 183 74 59 5 47", "#f1e9d6", 12) +
           stroke("M212 68Q278 51 277 103L277 123", "#554434", 23) +
@@ -1370,5 +1370,6 @@ ${[
     }
     return true;
   }
-  return { open, searchEntries, globalSearch };
+  const art = { many, path, stroke, oval, grp, espresso, cream, palettes, device, filterDrawing };
+  return { open, searchEntries, globalSearch, art };
 })();
