@@ -1,7 +1,7 @@
 const site = document.getElementById("coffee-brew-guide");
 const pages = Array.from(site.querySelectorAll("[data-page]"));
 const referencePages = pages.filter((page) =>
-  page.matches('article, [data-page="equipment"], [data-page="recipes"], [data-page="my-recipes"], [data-page="know"], [data-page="tea"]'),
+  page.matches('article, [data-page="recipes"], [data-page="my-recipes"], [data-page="know"], [data-page="tea"]'),
 );
 const searchForm = site.querySelector('form[role="search"]');
 const searchField = searchForm.elements.q;
@@ -43,6 +43,7 @@ function renderSearch(query) {
   const exactTitle = normalize(query);
   for (const { href, title, summary, keywords = "" } of [
     ...beanLibrary.searchEntries,
+    ...equipmentLibrary.searchEntries,
     ...brewPage.searchEntries,
     ...brewPage.publishedBrews,
   ]) {
@@ -83,7 +84,9 @@ function renderSearch(query) {
 
 function renderPage(moveFocus = false) {
   const [route, params] = location.hash.slice(1).split("?");
-  site.hidden = beanLibrary.open(route, moveFocus);
+  const beansOpen = beanLibrary.open(route, moveFocus);
+  const equipmentOpen = equipmentLibrary.open(route, moveFocus);
+  site.hidden = beansOpen || equipmentOpen;
   if (site.hidden) return;
   const query = new URLSearchParams(params);
   const current = pages.find((page) => page.dataset.page === route) || pages[0];
@@ -124,5 +127,6 @@ function submitSearch(event) {
 }
 searchForm.addEventListener("submit", submitSearch);
 beanLibrary.globalSearch.addEventListener("submit", submitSearch);
+equipmentLibrary.globalSearch.addEventListener("submit", submitSearch);
 window.addEventListener("hashchange", () => renderPage(true));
 renderPage();

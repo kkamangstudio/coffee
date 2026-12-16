@@ -13,15 +13,17 @@
 | 메뉴 | 공개 항목 |
 | --- | --- |
 | 원두 | 산지·품종·가공·배전·향미, 공식 구매처, 중량, 판매처 분쇄 안내 |
-| 장비 | 제품명·종류·호환 규격, 구매처와 확인일 기준 표시가, 사용법, 관련 레시피 |
+| [장비 도감](https://kkamangstudio.github.io/coffee/#equipment) | 장비별 특징과 사용법, 호환 필터, 관련 장비와 제품 정보 출처 |
 | [레시피](https://kkamangstudio.github.io/coffee/#recipes) | 추출법별 준비물과 순서. 원두와 특정 장비 조합을 위해 조정한 값은 응용 레시피에서 시작값으로 표시합니다. |
 | [내가 먹는 레시피](https://kkamangstudio.github.io/coffee/#my-recipes) | 보유 장비로 직접 내려 마신 뒤 공개 대상으로 선택한 레시피의 날짜, 실제 설정과 맛. 현재 공개한 기록이 없습니다. |
 | 티 | 차 종류·산지·원료, 구매처와 중량별 가격, 찻잎량·물 온도·우림 시간. 현재 공개 상품 없음. |
 
 - 장비 상세 발행 목록은 아래에서 확인할 수 있습니다. 각 상세에 제품 규격과 호환 정보의 출처를 연결합니다.
-- 원두는 중량과 공식 구매처를 표시하고 가격은 싣지 않는다. 장비와 티의 가격에는 확인일을 함께 표시한다. 개인 실구매액과 구매 횟수는 비공개 원본에서 관리한다.
+- 원두는 중량과 공식 구매처를 표시한다. 원두와 장비는 가격을 싣지 않는다. 티의 가격에는 확인일을 함께 표시한다. 개인 실구매액과 구매 횟수는 비공개 원본에서 관리한다.
 
 ### 장비 상세
+
+장비 목록과 전용 검색, 전체 검색은 `equipment.js`의 공개 목록을 사용합니다. [필터 짝 맞추기](https://kkamangstudio.github.io/coffee/#equipment/match)에서 드리퍼와 필터를 양방향으로 찾을 수 있습니다. [장비 상식](https://kkamangstudio.github.io/coffee/#equipment/basics)에는 필터 모양별 사용법, 자주 묻는 질문과 종류별 가이드를 모았습니다. 장비와 필터 그림은 설명용 삽화입니다.
 
 - [빈플러스 DV02](https://kkamangstudio.github.io/coffee/#equipment/dv02)
 - [빈플러스 오토 핸드드립 어시스트](https://kkamangstudio.github.io/coffee/#equipment/assist)

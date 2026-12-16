@@ -1,9 +1,11 @@
 #coffee-brew-guide[hidden],
-#bean-library[hidden] {
+#bean-library[hidden],
+#equipment-library[hidden] {
   display: none;
 }
 
-#bean-library {
+#bean-library,
+#equipment-library {
   color-scheme: light dark;
   min-height: 100vh;
   --paper: light-dark(#efe2cf, #211d19);
@@ -154,7 +156,7 @@
     color: var(--sub);
     font-size: 16px;
   }
-  nav a:first-child {
+  nav a[aria-current] {
     color: var(--accent);
     box-shadow: inset 0 -3px;
   }
@@ -323,7 +325,7 @@
   .bar .pair {
     gap: 4px;
   }
-  .bar #reset {
+  .bar :is(#reset, #gear-reset) {
     width: auto;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -972,7 +974,7 @@
     .bar .pair {
       gap: 1px;
     }
-    .bar #reset {
+    .bar :is(#reset, #gear-reset) {
       font-size: 13px;
       margin-left: 6px;
     }
