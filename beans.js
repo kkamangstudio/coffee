@@ -69,7 +69,6 @@ const beanLibrary = (() => {
           "https://essentiafactory.com/web/upload/NNEditor/20260303/b6a63a27c709bd27fad7b75e2647c983.jpg",
         ],
       ],
-      recipes: [["핫 드립 순서 보기", "yirgacheffe-g2"]],
       color: "#183f35",
       grind: "essentia",
     },
@@ -107,10 +106,6 @@ const beanLibrary = (() => {
           "에센티아팩토리 · 산지, 공정, 배전, 향미 표기",
           "https://essentiafactory.com/web/upload/NNEditor/20260525/74fb3c5742e84173fbe750644e008e2d.jpg",
         ],
-      ],
-      recipes: [
-        ["핫 드립 순서 보기", "brazil-decaf"],
-        ["W형 어시스트로 내리기", "brazil-decaf-wave-assist"],
       ],
       color: "#43282a",
       grind: "essentia",
@@ -155,7 +150,6 @@ const beanLibrary = (() => {
       sources: [
         ["아마티보 · 로꼬 시리즈 로트 #015", "https://amativo.com/loco11-15/"],
       ],
-      recipes: [["핫 드립 순서 보기", "pina-colada"]],
       color: "#123639",
       grind: "connects",
       availability: "2026년 12월 16일 기준 공식몰 품절",
@@ -199,7 +193,6 @@ const beanLibrary = (() => {
           "https://essentiafactory.com/web/upload/NNEditor/20260311/03f17596ead062200055ab6854445b31.jpg",
         ],
       ],
-      recipes: [["핫 드립 순서 보기", "colombia-decaf"]],
       color: "#322c42",
       grind: "essentia",
     },
@@ -229,7 +222,6 @@ const beanLibrary = (() => {
       sources: [
         ["오픈커피로스터스 공식 채널", "https://linktr.ee/opencoffee_roasters"],
       ],
-      recipes: [["추출 순서 보기", "winter-breath-wave-assist"]],
       color: "#1f394d",
     },
   ];
@@ -496,7 +488,6 @@ const beanLibrary = (() => {
 <div class="row" style="flex-wrap:wrap"><small>입자 차이를 설명하는 개념도입니다. ${connects ? "1,000 μm는 1 mm입니다." : "판매처에서 기구별 입자 크기는 확인되지 않았습니다."}</small>${link(connects ? "https://cdn-optimized.imweb.me/upload/S201903135c88f4c37d5b3/a44121d2606ad.jpeg?w=1920" : b.shops[0][1], "판매처 안내")}</div></section>`;
   }
   function detail(b) {
-    const settings = brewPage.beanSettings(b.recipes[0][1]);
     const title =
       b.id === "winter-breath"
         ? "봉투에서 확인한 내용"
@@ -528,8 +519,6 @@ const beanLibrary = (() => {
         .join("")
     }</div></details></section></div>
 ${grind(b)}
-<div class="brew row"><div><h2>${b.id === "winter-breath" ? "W형 어시스트" : "핸드드립"} 첫 추출 설정</h2><p>${settings.dose}</p><p class="small">${settings.gear}</p><small>까망커피가 이 조합에 제안하는 시작값입니다.</small></div>
-<div class="pair">${b.recipes.map(([label, id]) => '<a class="action" href="#brew?recipe=' + id + '">' + label + " →</a>").join("")}</div></div>
 </article>`;
   }
   function pack() {
@@ -681,9 +670,6 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
     summary: "원두 봉투 읽는 법과 산미, 향미, 바디감, 배전도 안내",
     keywords: basics.content.querySelector("article").textContent,
   });
-  const profiles = new Map(
-    beans.flatMap((b) => b.recipes.map(([, id]) => [id, "#bean/" + b.id])),
-  );
   let lastScroll = 0;
   main.addEventListener("click", (event) => {
     if (event.target.closest(".tile")) lastScroll = window.scrollY;
@@ -710,5 +696,5 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
     }
     return true;
   }
-  return { open, profiles, searchEntries, globalSearch };
+  return { open, searchEntries, globalSearch };
 })();

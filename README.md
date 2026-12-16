@@ -12,7 +12,7 @@
 
 | 메뉴 | 공개 항목 |
 | --- | --- |
-| 원두 | 산지·품종·가공·배전·향미, 공식 구매처, 중량, 관련 추출법 |
+| 원두 | 산지·품종·가공·배전·향미, 공식 구매처, 중량, 판매처 분쇄 안내 |
 | 장비 | 제품명·종류·호환 규격, 구매처와 확인일 기준 표시가, 사용법, 관련 레시피 |
 | [레시피](https://kkamangstudio.github.io/coffee/#recipes) | 추출법별 준비물과 순서. 원두와 특정 장비 조합을 위해 조정한 값은 응용 레시피에서 시작값으로 표시합니다. |
 | [내가 먹는 레시피](https://kkamangstudio.github.io/coffee/#my-recipes) | 보유 장비로 직접 내려 마신 뒤 공개 대상으로 선택한 레시피의 날짜, 실제 설정과 맛. 현재 공개한 기록이 없습니다. |
@@ -34,17 +34,17 @@
 
 ### 원두 상세와 구매처
 
-[원두 상식](https://kkamangstudio.github.io/coffee/#guide/beans/basics)과 아래 5종을 공개합니다. 목록, 원두 전용 검색, 전체 검색, 레시피 연결은 `beans.js`의 공개 목록을 사용합니다. 구매처에는 공식몰 상품과 브랜드가 공식 채널에서 연결한 스토어만 표시합니다. 스토어 홈 링크와 개별 상품의 판매 상태는 구분합니다.
+[원두 상식](https://kkamangstudio.github.io/coffee/#guide/beans/basics)과 아래 5종을 공개합니다. 목록, 원두 전용 검색, 전체 검색은 `beans.js`의 공개 목록을 사용합니다. 구매처에는 공식몰 상품과 브랜드가 공식 채널에서 연결한 스토어만 표시합니다. 스토어 홈 링크와 개별 상품의 판매 상태는 구분합니다.
 
 판매처가 6칸으로 표시한 산미·고소함·바디감은 원래 값과 100 눈금 환산값을 함께 표시합니다. 배전은 판매처의 구간 표기를 따르며, 원두와 분쇄 그림은 안내용입니다.
 
-[원두 도감](https://kkamangstudio.github.io/coffee/#guide/beans)과 검색에서 각 상품의 산지·품종·가공·배전·판매처 향미, 원두 정보 출처, 공식 구매처, 첫 추출용 시작값을 찾을 수 있습니다. 판매 상태를 표시할 때는 확인한 날짜를 함께 실습니다.
+[원두 도감](https://kkamangstudio.github.io/coffee/#guide/beans)과 검색에서 각 상품의 산지·품종·가공·배전·판매처 향미, 원두 정보 출처, 공식 구매처를 찾을 수 있습니다. 첫 추출 설정과 순서는 레시피 메뉴에서 안내합니다. 판매 상태를 표시할 때는 확인한 날짜를 함께 실습니다.
 
 - [에센티아팩토리 디카페인 브라질](https://kkamangstudio.github.io/coffee/#bean/brazil-decaf) · 공식몰 200g
 - [에센티아팩토리 디카페인 콜롬비아](https://kkamangstudio.github.io/coffee/#bean/colombia-decaf) · 공식몰 200g
 - [커넥츠커피 콜롬비아 로꼬 시리즈 015 피나 콜라다](https://kkamangstudio.github.io/coffee/#bean/pina-colada) · 공식몰 200g, 공식 네이버스토어
 - [에센티아팩토리 에티오피아 예가체프 G2](https://kkamangstudio.github.io/coffee/#bean/yirgacheffe-g2) · 공식몰 200g
-- [오픈커피로스터스 겨울숨](https://kkamangstudio.github.io/coffee/#bean/winter-breath) · 100g 봉투 표기와 공식 스마트스토어. 판매 여부 미확인. W형 첫 추출용 시작값 연결.
+- [오픈커피로스터스 겨울숨](https://kkamangstudio.github.io/coffee/#bean/winter-breath) · 100g 봉투 표기와 공식 스마트스토어. 판매 여부 미확인.
 
 ### 첫 추출용 시작값
 

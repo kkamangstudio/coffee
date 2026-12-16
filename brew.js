@@ -386,6 +386,7 @@ const brewPage = (() => {
     },
     {
       id: "pina-colada",
+      profile: "#bean/pina-colada",
       bean: "pinaColada",
       grinder: "hg10a",
       dripper: "dv02",
@@ -443,6 +444,7 @@ const brewPage = (() => {
     {
       ...essentiaDrip,
       id: "yirgacheffe-g2",
+      profile: "#bean/yirgacheffe-g2",
       bean: "yirgacheffeG2",
       temperature: "90°C",
       basis:
@@ -460,6 +462,7 @@ const brewPage = (() => {
       ...essentiaDrip,
       ...brazilDecaf,
       id: "brazil-decaf",
+      profile: "#bean/brazil-decaf",
       temperature: "87°C",
       basis:
         "에센티아팩토리의 핸드드립 전자책 8~11쪽과 15~19쪽에 나온 공통 드립법을 이 원두에 적용했어요. 풀시티 권장 범위 85~88°C에서 87°C를 골랐어요. 전자책은 드립용 분쇄 사진을 제시해요. 뜸 30초와 HG10a 영점에서 굵게 72클릭(한 바퀴 반)은 이 조합의 첫 잔 설정이에요.",
@@ -483,6 +486,7 @@ const brewPage = (() => {
     {
       ...essentiaDrip,
       id: "colombia-decaf",
+      profile: "#bean/colombia-decaf",
       bean: "colombiaDecaf",
       temperature: "87°C",
       basis:
@@ -514,23 +518,6 @@ const brewPage = (() => {
       dohaCombinations.map((combination) => dohaRecipe(method, combination)),
     ),
   ];
-
-  function beanSettings(id) {
-    const recipe = recipes.find((item) => item.id === id);
-    const { dripper, filter, grinder, assist, coffeeGrams, waterGrams, temperature } = recipe;
-    const setting = recipe.settings?.[grinder] ?? recipe.setting;
-    return {
-      dose: assist
-        ? `원두 ${coffeeGrams}g · 물 200mL`
-        : `원두 ${coffeeGrams}g · 주입 ${waterGrams}g · ${temperature}`,
-      gear: [
-        choices.dripper[dripper],
-        compatibleFilters[dripper][filter],
-        choices.grinder[grinder] + " " + setting,
-        assists[assist]?.name,
-      ].filter(Boolean).join(" · "),
-    };
-  }
 
   function addOptions(select, options) {
     for (const [value, label] of Object.entries(options)) {
@@ -684,7 +671,7 @@ const brewPage = (() => {
     ]
       .filter(Boolean)
       .join(" ");
-    const profile = beanLibrary.profiles.get(recipe.id);
+    const profile = recipe.profile;
     const profileLink = details.querySelector("[data-brew-bean-profile]");
     profileLink.hidden = !profile;
     if (profile) profileLink.href = profile;
@@ -785,7 +772,6 @@ const brewPage = (() => {
   updateEquipment();
 
   return {
-    beanSettings,
     searchEntries: recipes.map(({ id, title, bean, beanNote, dripper, grinder, technique, assist }) => {
       const equipment = [choices.dripper[dripper], choices.grinder[grinder],
         assists[assist]?.name ?? choices.technique[technique]].filter(Boolean).join(" · ");
