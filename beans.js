@@ -41,7 +41,7 @@ const beanLibrary = (() => {
       level: 0,
       scores: [4, 4, 3],
       notes: ["군고구마", "흑설탕", "캐슈넛", "홍차"],
-      price: "200g · 8,900원",
+      weight: "200g",
       intro:
         "에티오피아 예가체프에서 생산한 워시드 커피입니다. 에센티아팩토리는 군고구마와 흑설탕을 떠올리는 단맛, 캐슈넛의 고소함과 홍차처럼 길게 남는 여운을 특징으로 꼽습니다.",
       extra:
@@ -83,7 +83,7 @@ const beanLibrary = (() => {
       level: 2,
       scores: [2, 5, 3],
       notes: ["땅콩", "마카다미아", "다크초콜릿"],
-      price: "200g · 11,400원",
+      weight: "200g",
       intro:
         "브라질 원두에 EA 공정을 적용해 카페인을 줄인 커피입니다. 에센티아팩토리는 땅콩과 마카다미아의 고소함에 다크초콜릿 같은 쌉쌀함과 단맛이 이어진다고 소개합니다.",
       extra:
@@ -123,7 +123,7 @@ const beanLibrary = (() => {
       title: "피나 콜라다",
       level: 1,
       notes: ["코코넛", "바나나", "허브", "피나 콜라다", "체다치즈"],
-      price: "200g · 26,000원",
+      weight: "200g",
       intro:
         "콜롬비아 리사랄다의 카투라 품종으로 만든 로꼬 시리즈 015입니다. 커넥츠커피는 피나 콜라다와 체다치즈, 열대과일과 허브를 닮은 향미에 크리미한 질감이 어우러진다고 설명합니다.",
       extra:
@@ -158,7 +158,7 @@ const beanLibrary = (() => {
       recipes: [["핫 드립 순서 보기", "pina-colada"]],
       color: "#123639",
       grind: "connects",
-      soldOut: true,
+      availability: "2026년 12월 16일 기준 공식몰 품절",
     },
     {
       id: "colombia-decaf",
@@ -170,7 +170,7 @@ const beanLibrary = (() => {
       level: 2,
       scores: [2, 3, 4],
       notes: ["캐러멜", "코코넛"],
-      price: "200g · 11,400원",
+      weight: "200g",
       intro:
         "사탕수수 발효에서 얻은 에틸아세테이트로 카페인을 줄인 콜롬비아 커피입니다. 에센티아팩토리는 캐러멜을 떠올리는 단맛과 은은하게 퍼지는 코코넛 향을 소개합니다.",
       extra:
@@ -211,7 +211,8 @@ const beanLibrary = (() => {
       title: "겨울숨",
       level: -1,
       notes: [],
-      price: "100g · 가격 미확인",
+      weight: "100g",
+      availability: "로스터의 스토어입니다. 겨울숨의 판매 여부는 확인되지 않았습니다.",
       intro:
         "판교 오픈커피로스터스의 겨울 시즌 블렌드입니다. 봉투에는 겨울숨이라는 이름과 영문 표기 Winter Season Blend, 중량 100g이 적혀 있습니다.",
       extra:
@@ -400,7 +401,7 @@ const beanLibrary = (() => {
           .slice(0, store.limit)
           .map(
             (b) =>
-              `<a class="tile" href="#bean/${b.id}">${scene(b)}<div class="copy"><div class="roaster">${b.roaster} · ${b.country}</div><div class="row"><h2>${b.title}</h2><span class="arrow">→</span></div>${tags(b)}<div class="meta row">${mini(b)}<span>${b.price}</span></div></div></a>`,
+              `<a class="tile" href="#bean/${b.id}">${scene(b)}<div class="copy"><div class="roaster">${b.roaster} · ${b.country}</div><div class="row"><h2>${b.title}</h2><span class="arrow">→</span></div>${tags(b)}<div class="meta row">${mini(b)}<span>${b.weight}</span></div></div></a>`,
           )
           .join("") ||
         '<div class="empty"><h2>조건에 맞는 원두가 없어요</h2><p>검색어를 줄이거나 필터를 해제해 보세요.</p><button class="action" id="clear">전체 원두 보기</button></div>';
@@ -433,7 +434,7 @@ const beanLibrary = (() => {
     show();
     main.insertAdjacentHTML(
       "beforeend",
-      '<div class="brew row"><div><h2>원두 봉투 읽는 법</h2><p>산지부터 향미까지, 봉투 한 장에서 네 가지 단서를 찾아보세요.</p></div><a class="action" href="#guide/beans/basics">원두 상식 읽기 →</a></div><p style="margin-top:20px" class="small">가격은 2026년 12월 16일 공식몰 기준입니다. 산미·바디감 수치가 없는 원두는 해당 정렬에서 마지막에 표시됩니다.</p>',
+      '<div class="brew row"><div><h2>원두 봉투 읽는 법</h2><p>산지부터 향미까지, 봉투 한 장에서 네 가지 단서를 찾아보세요.</p></div><a class="action" href="#guide/beans/basics">원두 상식 읽기 →</a></div><p style="margin-top:20px" class="small">산미·바디감 수치가 없는 원두는 해당 정렬에서 마지막에 표시됩니다.</p>',
     );
   }
 
@@ -508,7 +509,7 @@ const beanLibrary = (() => {
           '<div class="shop">' +
           link(url, k) +
           "<span>" +
-          (j === 0 ? b.price : "스토어 홈 · 상품 재고 미확인") +
+          (j === 0 ? b.weight : "스토어 홈 · 상품 재고 미확인") +
           "</span></div>",
       )
       .join("");
@@ -518,7 +519,7 @@ const beanLibrary = (() => {
 <p class="small">${b.level < 0 ? "배전을 확인할 수 없어 다섯 단계 중 어느 곳에도 표시하지 않았습니다." : "판매처가 표시한 " + kor[b.level] + "에 해당하는 구간입니다. 숫자는 까망커피의 비교용 눈금입니다."} <a href="#guide/beans/basics">배전 읽는 법 →</a></p></section>
 <section class="panel">${section("CUP PROFILE", title, b.scores ? "100 눈금 · 판매처 표기" : "")}${metrics(b)}</section></div>
 <div class="split sheet"><section>${section("ORIGIN & PROCESS", "원두 정보")}${facts(b.facts.filter((x) => !["배전", "판매처 향미", "배전 · 판매처 향미"].includes(x[0])))}</section>
-<section>${section("WHERE TO BUY", "구매처")}${choices}<small>${b.id === "winter-breath" ? "로스터의 매장 링크입니다. 겨울숨의 판매 여부와 가격은 미확인입니다." : "공식몰 " + (b.grind === "essentia" ? "홀빈 " : "") + "표시가 · 2026년 12월 16일 확인" + (b.soldOut ? " · 당시 공식몰 품절" : "")}</small>
+<section>${section("WHERE TO BUY", "구매처")}${choices}${b.availability ? `<small>${b.availability}</small>` : ""}
 <details><summary>정보 출처</summary><div class="links">${
       (b.id === "winter-breath" ? "겨울숨 100g 봉투" : "") +
       b.sources
