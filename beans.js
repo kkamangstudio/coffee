@@ -509,6 +509,7 @@ const beanLibrary = (() => {
 <div class="split"><section class="panel">${section("ROAST LEVEL", "배전도", roastName || "미확인")}${roast(b.level)}
 <p class="small">${b.level < 0 ? "배전을 확인할 수 없어 다섯 단계 중 어느 곳에도 표시하지 않았습니다." : "판매처가 표시한 " + kor[b.level] + "에 해당하는 구간입니다. 숫자는 까망커피의 비교용 눈금입니다."} <a href="#guide/beans/basics">배전 읽는 법 →</a></p></section>
 <section class="panel">${section("CUP PROFILE", title, b.scores ? "100 눈금 · 판매처 표기" : "")}${metrics(b)}</section></div>
+${recipeLibrary.related("#bean/" + b.id)}
 <div class="split sheet"><section>${section("ORIGIN & PROCESS", "원두 정보")}${facts(b.facts.filter((x) => !["배전", "판매처 향미", "배전 · 판매처 향미"].includes(x[0])))}</section>
 <section>${section("WHERE TO BUY", "구매처")}${choices}${b.availability ? `<small>${b.availability}</small>` : ""}
 <details><summary>정보 출처</summary><div class="links">${

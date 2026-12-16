@@ -1154,6 +1154,7 @@ ${field("paper", "호환 필터 전체", [
 <div class="split"><section class="panel" id="gear-pairing">${pairing(b)}</section>
 <section class="panel">${heading("HOW TO USE", "사용 순서")}<ol class="steps">${b.steps.map(([title, desc], j) => "<li><b>" + title + "</b><p>" + desc + "</p></li>").join("")}</ol></section></div>
 <aside><b>기억해 두세요</b><p>${b.tip}</p></aside>
+${recipeLibrary.related(detailsHref(b.id))}
 ${b.related.length ? '<section class="sheet">' + heading("RELATED EQUIPMENT", "함께 쓰는 장비") + shortcuts(b.related) + "</section>" : ""}
 <section class="sheet">${heading("REFERENCES", b.id === "pot" ? "제품 정보 출처" : "공식 제품 정보와 참고 자료")}${sources(b.refs)}</section></article>`;
     const update = () => {

@@ -772,13 +772,20 @@ const brewPage = (() => {
   updateEquipment();
 
   return {
-    searchEntries: recipes.map(({ id, title, bean, beanNote, dripper, grinder, technique, assist }) => {
+    searchEntries: recipes.map(({ id, title, bean, beanNote, profile, dripper, filter, grinder, technique, assist }) => {
       const equipment = [choices.dripper[dripper], choices.grinder[grinder],
         assists[assist]?.name ?? choices.technique[technique]].filter(Boolean).join(" · ");
       return {
         href: "#brew?recipe=" + id,
         title: title ?? choices.bean[bean],
         equipment,
+        related: [
+          profile,
+          dripper === "dv02" && "#equipment/dv02",
+          filter === "wavePaper185" && "#equipment/wave-185-filter",
+          grinder === "hg10a" && "#equipment/hg10a",
+          assist === "wave" && "#equipment/assist",
+        ].filter(Boolean),
         adapted: Boolean(grinder),
         summary: [grinder ? "첫 추출용 시작값" : "핸드드립 레시피", equipment, beanNote].filter(Boolean).join(" · "),
       };

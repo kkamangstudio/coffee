@@ -1615,6 +1615,49 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     r.amount.startsWith("원액") ? "서버 원액" : "총 주입";
   const totalVal = (r) => r.amount.replace("원액 ", "");
   const info = (r) => r.author + " · " + r.mode.join(" / ");
+  const gearNotes = {
+    "#equipment/nostro": "물 온도와 물줄기를 조절하는 드립포트의 예로 노스트로를 소개한 레시피입니다. 영상 속 제품은 다를 수 있습니다.",
+    "#equipment/v60-neo-01": "소형 V60이나 네오 계열을 쓰는 레시피입니다. 영상 속 모델과 크기는 다를 수 있습니다.",
+    "#equipment/kalita-102": "영상에서 대안으로 소개한 칼리타 계열의 예로 102를 연결했습니다.",
+    "#equipment/hario-switch": "스위치의 밸브를 여닫는 시점과 물 온도를 비교해 보세요.",
+  };
+  function related(href) {
+    const bean = href.startsWith("#bean/") && href.slice("#bean/".length);
+    const matches = recipes.filter((r) =>
+      bean
+        ? r.pairing.beans.includes(bean)
+        : useGear(r).some(([path]) => "#" + path === href),
+    );
+    const guides = !matches.length;
+    const entries = guides
+      ? brewPage.searchEntries.filter((entry) => entry.related.includes(href))
+      : matches;
+    if (!entries.length) return "";
+
+    const heading = guides
+      ? title("BREW GUIDES", "관련 추출 가이드")
+      : title("RELATED RECIPES", "어울리는 레시피");
+    const note = guides
+      ? (bean ? "이 원두" : "이 장비") + "를 사용하는 조합입니다. 유튜브 레시피와 별도로 정리한 가이드입니다."
+      : bean
+        ? "원두의 배전과 향미를 기준으로 골랐습니다."
+        : gearNotes[href];
+    const links = (items) => '<div class="recipe-grid">' + items.map((r) => {
+      const url = guides ? r.href : detailURL(r);
+      const meta = guides ? r.equipment : info(r);
+      return `<a href="${url}" class="recipe-link">
+        ${guides ? "" : ill(r)}
+        <span><small>${meta}</small><b>${guides ? r.title : r.name}</b>
+        ${guides ? "" : `<span>${r.pairing.heading}</span>`}</span>
+        <span aria-hidden="true">→</span></a>`;
+    }).join("") + "</div>";
+    const more = entries.length - 2;
+    return `<section class="sheet recipe-links">${heading}
+      ${note ? `<p class="small">${note}</p>` : ""}
+      ${links(entries.slice(0, 2))}
+      ${more > 0 ? `<details><summary>${guides ? "추출 가이드" : "레시피"} <span class="show-more">${more}개 더 보기</span><span class="show-less">접기</span></summary>${links(entries.slice(2))}</details>` : ""}
+    </section>`;
+  }
   const stats = (r, large = false) =>
     '<div class="numbers">' +
     [
@@ -2081,6 +2124,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
   }
   return {
     open,
+    related,
     searchEntries,
     globalSearch,
     count: recipes.length,
