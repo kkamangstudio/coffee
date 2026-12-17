@@ -34,7 +34,8 @@ const recipeLibrary = (() => {
       end: "2:10~3:00",
       desc: "처음 만난 원두에 쓰는 기준입니다. 뜸을 들인 뒤 30초마다 60g씩 세 번 붓습니다.",
       tool: "플라스틱 V60 02 · 원뿔 필터 02",
-      grind: "850~900μm · 홀츠클로츠 31클릭",
+      grind: "홀츠클로츠 31클릭",
+      microns: "850~900",
       prep: "필터를 헹구고 서버를 비웁니다. 간 원두를 평평하게 펴고 저울을 0g에 맞추세요.",
       steps: [
         {
@@ -96,7 +97,8 @@ const recipeLibrary = (() => {
       end: "약 3:30",
       desc: "앞의 200g은 90°C로 붓고, 마지막 100g은 물 온도를 낮춰 밸브를 닫고 우립니다.",
       tool: "유리 하리오 스위치 · 상단 크기에 맞는 V60 필터",
-      grind: "코만단테 28클릭 · EK43S 15.5 · 1,150±100μm",
+      grind: "코만단테 28클릭 · EK43S 15.5",
+      microns: "1,150±100",
       prep: "필터를 뜨거운 물로 헹구며 예열하고, 밸브를 열어 헹군 물을 빼세요. 서버를 비우고 원두를 평평하게 담아 저울을 0g에 맞춥니다.",
       steps: [
         {
@@ -164,7 +166,8 @@ const recipeLibrary = (() => {
       end: "2:40",
       desc: "40g, 80g, 40g 순서로 붓습니다. 2분 40초에 추출을 끊고 원액에 따로 물을 더합니다.",
       tool: "드리퍼 · 맞는 종이필터 (모델 미확인)",
-      grind: "850~1,000μm · 코만단테 C40 28~33클릭",
+      grind: "코만단테 C40 28~33클릭",
+      microns: "850~1,000",
       prep: "원두를 평평하게 담고 저울을 0g으로 맞춥니다. 추출용 물과 가수용 물을 따로 준비하세요.",
       steps: [
         {
@@ -291,6 +294,8 @@ const recipeLibrary = (() => {
       desc: "중·강배전 원두로 진한 원액을 받습니다. 저울보다 서버 눈금을 보며 물줄기를 늘립니다.",
       tool: "소형 V60 · 원뿔 필터 · 눈금 서버",
       grind: "코만단테 19~20클릭 · EK43S 11~12",
+      microns: "950±100",
+      grindComment: "UgxuSTwqbN-9AYvdcC54AaABAg",
       prep: "마른 필터를 끼우고 원두를 평평하게 담으세요. 눈금 서버 위에 올리고 저울을 0g으로 맞춥니다.",
       steps: [
         {
@@ -355,7 +360,8 @@ const recipeLibrary = (() => {
       end: "2:30~3:30",
       desc: "중앙에서 시작해 작은 원을 넓혀 갑니다. 한 가지 원액으로 핫, 아이스, 카페오레를 만들 수 있습니다.",
       tool: "칼리타 웨이브 · 전용 주름 필터 · 눈금 서버",
-      grind: "1,100~1,300μm · 코만단테 중약 26~27, 중강 27~29, 강 28~30클릭",
+      grind: "코만단테 중약 26~27, 중강 27~29, 강 28~30클릭",
+      microns: "1,100~1,300",
       prep: "마른 필터에 굵게 간 원두를 담고 저울을 0g으로 맞추세요.",
       steps: [
         {
@@ -476,6 +482,7 @@ const recipeLibrary = (() => {
       desc: "처음 두 번에 120g을 붓고 나머지 180g을 세 번에 나눕니다. 단맛 쪽으로 맞춘 시연입니다.",
       tool: "V60형 드리퍼 · 원뿔 필터",
       grind: "코만단테 C40 28~32클릭 안내 · 시연 33클릭",
+      grindNote: "영상에서 입자 크기(μm)는 확인되지 않았습니다.",
       prep: "필터를 헹구고 서버를 비웁니다. 간 원두를 평평하게 펴고 저울을 0g에 맞추세요.",
       steps: [
         {
@@ -611,6 +618,8 @@ const recipeLibrary = (() => {
       desc: "약배전 원두에 50초간 뜸을 들입니다. 핫은 원액 75mL에 물 75g을 더합니다.",
       tool: "소형 V60 · 원뿔 필터 · 눈금 서버",
       grind: "코만단테 19~20클릭 · EK43S 11~12",
+      microns: "950±100",
+      grindComment: "UgxuSTwqbN-9AYvdcC54AaABAg",
       prep: "마른 필터를 끼우고 원두를 평평하게 담으세요. 눈금 서버 위에 올리고 저울을 0g으로 맞춥니다.",
       steps: [
         {
@@ -675,7 +684,7 @@ const recipeLibrary = (() => {
       end: "3:00",
       desc: "중강배전 원두로 뜸 30초, 원두량의 3배만큼 원액 받기, 총 3분을 기억하세요.",
       tool: "칼리타 웨이브 1~2인용 · 전용 필터 · 눈금 서버 · 작은 스푼",
-      grind: "800~900μm",
+      microns: "800~900",
       prep: "원두를 평평하게 펴고 작은 스푼으로 가운데를 살짝 누릅니다. 잔을 미리 데우고 저울을 0g으로 맞추세요.",
       steps: [
         {
@@ -734,6 +743,7 @@ const recipeLibrary = (() => {
       tool: "유리 손잡이 케멕스 · 접지 필터 · 1,100μm 체",
       grind:
         "코만단테 약 100클릭으로 파쇄 후 레드클릭스 19클릭 또는 일반 축 9~10클릭",
+      grindNote: "최종 입도 미확인 · 1,100 μm는 첫 파쇄에 쓴 체의 규격입니다.",
       prep: "굵게 깬 뒤 체프와 체를 통과한 작은 입자를 덜어냅니다. 큰 조각을 다시 갈아 20g을 준비하세요. 필터를 헹구고 서버를 비웁니다. 간 원두를 평평하게 펴고 저울을 0g에 맞추세요.",
       steps: [
         {
@@ -772,7 +782,7 @@ const recipeLibrary = (() => {
       t: 752,
       color: 7,
       label: "Chemex",
-      note: "1,100μm는 첫 파쇄에 사용한 체의 규격입니다. 물 온도와 필터 품번은 확인되지 않았습니다.",
+      note: "물 온도와 필터 품번은 확인되지 않았습니다.",
       channel: "남자커피 · 김승백",
     },
     {
@@ -796,7 +806,7 @@ const recipeLibrary = (() => {
       end: "약 3:30",
       desc: "뜸을 1분 30초 들인 뒤 60g과 20g을 더 붓습니다. 원액 약 70~80g에 물을 더해 농도를 맞춥니다.",
       tool: "스테드패스트 드리퍼 · 맞는 필터",
-      grind: "약 1,100μm",
+      microns: "약 1,100",
       prep: "필터를 헹구고 서버를 비웁니다. 간 원두를 평평하게 펴고 저울을 0g에 맞추세요.",
       steps: [
         {
@@ -854,7 +864,8 @@ const recipeLibrary = (() => {
       end: "2:10~2:20",
       desc: "처음 30초는 밸브를 닫아 적시고, 밸브를 연 뒤 중앙에 한 번 더 붓습니다.",
       tool: "유리 하리오 스위치 · 상단 크기에 맞는 V60 필터",
-      grind: "코만단테 25클릭 · EK43S 14.5 · 1,100±100μm",
+      grind: "코만단테 25클릭 · EK43S 14.5",
+      microns: "1,100±100",
       prep: "필터를 뜨거운 물로 헹구며 예열하고, 밸브를 열어 헹군 물을 빼세요. 서버를 비우고 원두를 평평하게 담아 저울을 0g에 맞춥니다.",
       steps: [
         {
@@ -902,7 +913,8 @@ const recipeLibrary = (() => {
       end: "약 4:20",
       desc: "처음 두 번은 밸브를 닫아 우립니다. 마지막에는 밸브를 열어 둔 채 중앙에서 시작합니다.",
       tool: "유리 하리오 스위치 · 상단 크기에 맞는 V60 필터",
-      grind: "코만단테 29클릭 · EK43S 15.5 · 1,150±100μm",
+      grind: "코만단테 29클릭 · EK43S 15.5",
+      microns: "1,150±100",
       prep: "필터를 뜨거운 물로 헹구며 예열하고, 밸브를 열어 헹군 물을 빼세요. 서버를 비우고 원두를 평평하게 담아 저울을 0g에 맞춥니다.",
       steps: [
         {
@@ -970,7 +982,8 @@ const recipeLibrary = (() => {
       end: "1:45~2:00",
       desc: "앞의 두 번은 물이 흐르도록 두고 마지막 90g만 밸브를 닫아 우립니다.",
       tool: "유리 하리오 스위치 · 상단 크기에 맞는 V60 필터",
-      grind: "1Zpresso K-Ultra 7 · 코만단테 27클릭 · EK43S 15",
+      grind: "코만단테 27클릭 · 1Zpresso K-Ultra 7 · EK43S 15",
+      microns: "1,100±100",
       prep: "필터를 뜨거운 물로 헹구며 예열하고, 밸브를 열어 헹군 물을 빼세요. 서버를 비우고 원두를 평평하게 담아 저울을 0g에 맞춥니다.",
       steps: [
         {
@@ -1008,7 +1021,7 @@ const recipeLibrary = (() => {
       t: 460,
       color: 5,
       label: "Switch",
-      note: "시연에서는 약 2:10에 마무리됐습니다. 영상의 참고 입도는 1,100±100μm입니다.",
+      note: "시연에서는 약 2:10에 마무리됐습니다.",
       channel: "양지원의 커피 브루잉 다이어리",
     },
     {
@@ -1032,7 +1045,8 @@ const recipeLibrary = (() => {
       end: "2:15~2:20",
       desc: "양지원이 김승백의 아이스 레시피를 스위치에 맞췄습니다. 배전에 따라 주입 위치를 바꿉니다.",
       tool: "유리 하리오 스위치 · 상단 크기에 맞는 V60 필터",
-      grind: "코만단테 20클릭 · EK43S 11.5 · 950±100μm",
+      grind: "코만단테 20클릭 · EK43S 11.5",
+      microns: "950±100",
       prep: "필터를 뜨거운 물로 헹구며 예열하고, 밸브를 열어 헹군 물을 빼세요. 서버를 비우고 원두를 평평하게 담아 저울을 0g에 맞춥니다.",
       steps: [
         {
@@ -1566,6 +1580,15 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     );
   }
 
+  // 입도는 해당 시연이나 제작자 댓글에서만 가져온다. 클릭당 고정 환산값은 없다.
+  function grindInfo(r) {
+    if (r.grindNote) return r.grind + '<small class="particle">' + r.grindNote + "</small>";
+    if (!r.microns) return r.grind;
+    const source = r.grindComment
+      ? `<a href="https://www.youtube.com/watch?v=${r.v}&amp;lc=${r.grindComment}" target="_blank" rel="noopener">제작자 댓글 ↗</a>`
+      : "영상 참고 입도";
+    return `${r.grind || ""}<span class="particle"><strong>${r.microns}&nbsp;μm</strong> <small>${source}</small></span>`;
+  }
   const searchable = (r) =>
     [
       r.name,
@@ -1576,6 +1599,10 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       r.grams,
       r.tool,
       r.grind,
+      r.microns
+        ? "입도 마이크로미터 " + r.microns + "μm " +
+          r.microns.split("±")[0].replaceAll(",", "").replaceAll("~", "μm ") + "μm"
+        : "",
       r.desc,
       r.temp,
       r.amount,
@@ -1833,7 +1860,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       title("EQUIPMENT", "필요한 장비") +
       [
         ["드리퍼와 필터", r.tool],
-        ["분쇄 기준", r.grind],
+        ["분쇄 기준", grindInfo(r)],
         ["준비물", tools(r)],
       ]
         .map(
@@ -1874,7 +1901,9 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
   const prep = (r) => ({
     title: "추출 준비",
     time: "준비",
-    action: r.prep + (r.note ? " " + r.note : ""),
+    action:
+      (r.microns || r.grindNote ? grindInfo(r) : "") +
+      r.prep + (r.note ? " " + r.note : ""),
   });
   function article(r) {
     main.innerHTML =
@@ -2000,7 +2029,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
             return r.tool + browse(href, label);
           },
         ],
-        ["분쇄 기준", (r) => r.grind],
+        ["분쇄 기준", grindInfo],
         [
           "붓는 순서",
           (r) =>

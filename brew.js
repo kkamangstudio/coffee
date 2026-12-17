@@ -214,7 +214,7 @@ const brewPage = (() => {
       coffeeGrams,
       extractMl,
       temperature: method.temperature,
-      grind: "약 950µm ±100µm",
+      grind: "950±100 μm",
       referenceGrinders: withV60 ? ["c40", "ek43s"] : undefined,
       settings,
       prep:
@@ -677,7 +677,9 @@ const brewPage = (() => {
     if (profile) profileLink.href = profile;
     else profileLink.removeAttribute("href");
     result.querySelector("[data-brew-grind]").textContent =
-      setting || brew.grind;
+      setting && recipe.referenceGrinders?.includes(grinder)
+        ? setting + " · " + brew.grind
+        : setting || brew.grind;
     result.querySelector("[data-brew-grind-note]").textContent = setting
       ? choices.grinder[grinder]
       : grinder ? "이 모델의 눈금 자료 없음" : referenceSettings;

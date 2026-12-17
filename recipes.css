@@ -100,6 +100,22 @@
   .phase {
     border-top: 1px solid var(--line);
   }
+  .particle {
+    display: block;
+    margin-top: 3px;
+  }
+  .particle strong {
+    color: var(--terr);
+    font-variant-numeric: tabular-nums;
+  }
+  .particle small {
+    display: inline-block;
+  }
+  .particle small a {
+    display: inline;
+    color: var(--accent);
+    text-decoration: underline;
+  }
   .gear .sectiontop {
     margin-bottom: 10px;
   }
