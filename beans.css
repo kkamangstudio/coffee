@@ -689,6 +689,19 @@
   .grind span {
     font-weight: 600;
   }
+  .grind strong,
+  .grind small {
+    display: block;
+    font-variant-numeric: tabular-nums;
+  }
+  .grind strong {
+    margin-top: 4px;
+    color: var(--terr);
+    font-size: 18px;
+  }
+  .grind span + small {
+    margin-top: 8px;
+  }
   .brew {
     background: var(--inset);
     padding: 26px 30px;

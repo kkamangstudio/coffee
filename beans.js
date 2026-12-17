@@ -306,6 +306,20 @@ const beanLibrary = (() => {
       .toLowerCase()
       .replace(/미듐/g, "미디엄")
       .replace(/\s/g, "");
+  // 기구별 입자 크기 참고표의 예시와 범위(μm). 판매처별 분쇄 규격과 구분한다.
+  const grindSizes = [
+    { label: "홀빈" },
+    { label: "프렌치 프레스", size: 1075, min: 950, max: 1200 },
+    { label: "핸드드립", size: 900, min: 740, max: 1020 },
+    { label: "가정용 더치", size: 640, min: 585, max: 740 },
+    { label: "모카포트", size: 510, min: 440, max: 585 },
+    { label: "에스프레소", size: 370, min: 300, max: 440 },
+  ];
+  const grindOptions = {
+    essentia: [0, 2, 3, 4, 5],
+    connects: [0, 1, 2, 3, 4, 5],
+  };
+  const microns = (value) => value.toLocaleString("ko-KR");
   function searchable(b) {
     return [
       b.title,
@@ -319,8 +333,13 @@ const beanLibrary = (() => {
       roasts[b.level],
       kor[b.level],
       ...b.shops.map((x) => x[0]),
-      b.grind ? "분쇄 가이드 홀빈 핸드드립 더치 모카포트 에스프레소" : "",
-      b.grind === "connects" ? "프렌치 프레스" : "",
+      b.grind ? "분쇄도 가이드 입자 크기 마이크로미터 V60" : "",
+      ...(grindOptions[b.grind] || []).map((id) => {
+        const { label, size } = grindSizes[id];
+        if (!size) return label;
+        const formatted = microns(size);
+        return label + " " + formatted + "μm" + (size >= 1000 ? " " + size + "μm" : "");
+      }),
       b.scores ? "산미 고소함 바디감" : "",
     ].join(" ");
   }
@@ -470,22 +489,22 @@ const beanLibrary = (() => {
       "</p></details>"
     );
   }
+  function grindCard(id) {
+    const { label, size, min, max } = grindSizes[id];
+    const value = size
+      ? `<strong>${microns(size)} μm</strong><small>${microns(min)}–${microns(max)} μm</small>`
+      : "<small>분쇄 안 함</small>";
+    return `<div class="grind">${grounds(id)}<span>${label}</span>${value}</div>`;
+  }
   function grind(b) {
-    if (!b.grind) return "";
-    const connects = b.grind === "connects",
-      labels = [
-        "홀빈",
-        "프렌치 프레스",
-        "핸드드립",
-        "더치",
-        "모카포트",
-        "에스프레소",
-      ],
-      ids = connects ? [0, 1, 2, 3, 4, 5] : [0, 2, 3, 4, 5];
+    const ids = grindOptions[b.grind];
+    if (!ids) return "";
+    const connects = b.grind === "connects";
     return `<section class="sheet">${section("GRIND GUIDE", connects ? "분쇄 가이드" : "주문할 때 고르는 분쇄 옵션", b.roaster + " · " + (connects ? "공통 분쇄 안내" : "공식몰 200g 기준"))}
-<p>${connects ? "직접 갈 때는 홀빈을, 갈아서 주문할 때는 사용할 기구에 맞는 옵션을 고릅니다. 커넥츠커피는 중간 분쇄를 800–1,000 μm, 고운 분쇄를 300–500 μm로 안내합니다." : "집에 그라인더가 있으면 홀빈을 고릅니다. 핸드드립용으로 미리 갈아 받으려면 ‘핸드드립 분쇄’를 선택합니다."}</p>
-<div class="grinds" style="--count:${ids.length}">${ids.map((n) => '<div class="grind">' + grounds(n) + "<span>" + labels[n] + "</span>" + (connects && [0, 2, 5].includes(n) ? '<div class="small">' + { 0: "분쇄 안 함", 2: "브루잉", 5: "가정용" }[n] + "</div>" : "") + "</div>").join("")}</div>
-<div class="row" style="flex-wrap:wrap"><small>입자 차이를 설명하는 개념도입니다. ${connects ? "1,000 μm는 1 mm입니다." : "판매처에서 기구별 입자 크기는 확인되지 않았습니다."}</small>${link(connects ? "https://cdn-optimized.imweb.me/upload/S201903135c88f4c37d5b3/a44121d2606ad.jpeg?w=1920" : b.shops[0][1], "판매처 안내")}</div></section>`;
+<p>직접 갈 때는 홀빈을, 갈아서 주문할 때는 추출 기구에 맞는 옵션을 고르세요. 아래 숫자는 기구별 참고값으로, 판매처의 실제 분쇄도와 다를 수 있습니다.</p>
+<div class="grinds" style="--count:${ids.length}">${ids.map(grindCard).join("")}</div>
+${connects ? "<p>커넥츠커피는 중간 분쇄를 800–1,000 μm, 고운 분쇄를 300–500 μm로 안내합니다.</p>" : ""}
+<div class="row" style="flex-wrap:wrap"><small>핸드드립은 하리오 V60 기준입니다. 1,000 μm(마이크로미터)는 1&nbsp;mm이며 숫자가 작을수록 입자가 곱습니다.</small>${link(connects ? "https://cdn-optimized.imweb.me/upload/S201903135c88f4c37d5b3/a44121d2606ad.jpeg?w=1920" : b.shops[0][1], "판매처 안내")}</div></section>`;
   }
   function detail(b) {
     const title =
