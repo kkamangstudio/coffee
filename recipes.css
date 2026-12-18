@@ -127,6 +127,41 @@
     color: var(--ink);
     font-size: 15px;
   }
+  .four-six {
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  .four-six p {
+    margin-top: 8px;
+  }
+  .four-six details {
+    margin-top: 14px;
+    color: var(--accent);
+  }
+  .four-six summary {
+    font-weight: 600;
+  }
+  .splits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .splits > div {
+    padding: 14px 18px;
+    background: var(--inset);
+    border-radius: 10px;
+  }
+  .splits strong {
+    color: var(--terr);
+  }
+  .splits dl > div {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 7px;
+    font-variant-numeric: tabular-nums;
+  }
   .guide {
     margin: 22px 0 16px;
   }

@@ -462,76 +462,155 @@ const recipeLibrary = (() => {
     },
     {
       id: "kasuya-46",
+      compareWith: "kasuya-46-ice",
       pairing: {
         tone: "sweet",
-        heading: "단맛을 더 살리고 싶을 때",
-        note: "단맛을 살리려면 영상처럼 첫 물은 50g, 두 번째 물은 70g을 붓습니다. 두 번에 120g을 채운 뒤 나머지 180g으로 농도를 맞춥니다.",
-        time: 140,
-        source: "영상 설명",
+        adjust: ["bright"],
+        heading: "산미가 강한 원두에서 단맛을 살리려면",
+        note: "카스야는 약배전 케냐에 첫 물을 50g만 붓고 두 번째에 70g을 부었습니다. 앞의 두 번으로 맛의 균형을, 뒤의 주입 횟수로 농도를 조절합니다.",
+        time: 256,
+        source: "케냐 원두 시연",
         beans: ["yirgacheffe-g2", "colombia-decaf"],
-        gear: "cone",
+        gear: "v60",
       },
-      name: "4:6 메소드",
+      name: "4:6 메소드 핫",
       author: "카스야 테츠",
+      aliases: "46 타츠야 테츠야 Tetsu Kasuya 코만단테 C40 28~32클릭 33클릭 그냥커피좋아해요",
       kind: "V60",
       mode: ["핫"],
       grams: "20g",
       temp: "93°C",
       amount: "300g",
       end: "약 3:30",
-      desc: "처음 두 번에 120g을 붓고 나머지 180g을 세 번에 나눕니다. 단맛 쪽으로 맞춘 시연입니다.",
-      tool: "V60형 드리퍼 · 원뿔 필터",
-      grind: "코만단테 C40 28~32클릭 안내 · 시연 33클릭",
-      grindNote: "영상에서 입자 크기(μm)는 확인되지 않았습니다.",
-      prep: "필터를 헹구고 서버를 비웁니다. 간 원두를 평평하게 펴고 저울을 0g에 맞추세요.",
+      desc: "약배전 케냐를 1:15로 내립니다. 앞 120g은 단맛을 살리도록 50g과 70g으로, 뒤 180g은 진하게 60g씩 세 번 붓습니다.",
+      tool: "하리오 V60 · 드리퍼 크기에 맞는 원뿔 종이필터",
+      grind: "굵게 · 앞서 부은 물이 약 45초에 걸쳐 거의 빠지는 굵기",
+      grindNote: "직접 시연의 클릭 수와 입도(μm)는 미확인입니다. 물이 계속 늦게 빠지면 다음 잔은 조금 더 굵게 가세요.",
+      prep: "종이필터의 접합부를 접고 드리퍼에 큰 틈이 없도록 끼우세요. 뜨거운 물로 헹군 뒤 서버를 비웁니다. 굵게 간 원두 20g을 평평하게 담고 저울을 0g에 맞추세요.",
+      note: "시계보다 물 빠짐을 먼저 보세요. 마지막 물은 2:45 전후에 붓습니다. 4차 화면의 대기 표시는 3:00까지지만, 여기서는 카스야의 설명과 5차 화면을 따릅니다.",
       steps: [
         {
           time: "0:00",
-          title: "뜸들이기",
+          title: "첫 물로 고르게 적시기",
           water: "50g",
           total: "50g",
-          action:
-            "가루 전체를 고르게 적시세요. 저울이 50g을 가리키면 물줄기를 멈추세요. 고인 물이 빠져 표면이 드러나면 다음 물을 부으세요.",
+          action: "첫 물과 함께 타이머를 켜세요. 마른 가루가 남지 않도록 고르게 적시고 물이 거의 빠질 때까지 기다립니다.",
         },
         {
           time: "0:45",
-          title: "두 번째 붓기",
+          title: "앞 40% 채우기",
           water: "70g",
           total: "120g",
-          action:
-            "원두층에 고르게 부어 전반부 물량을 채우세요. 첫 물이 예상보다 조금 많이 들어갔다면 이번에는 저울의 120g을 기준으로 맞추세요. 고인 물이 빠져 표면이 드러나면 다음 물을 부으세요.",
+          action: "저울을 다시 0으로 맞추지 마세요. 첫 물이 조금 더 들어갔다면 이번 물을 줄여 누적 120g에 맞춥니다.",
         },
         {
           time: "1:30",
-          title: "세 번째 붓기",
+          title: "후반부 첫 물 붓기",
           water: "60g",
           total: "180g",
-          action:
-            "저울이 180g을 가리킬 때까지 부으세요. 고인 물이 빠져 표면이 드러나면 다음 물을 부으세요.",
+          action: "원두층 위의 물이 거의 빠지면 저울이 180g을 가리킬 때까지 부으세요.",
         },
         {
           time: "2:15",
-          title: "네 번째 붓기",
+          title: "후반부 두 번째 물 붓기",
           water: "60g",
           total: "240g",
-          action:
-            "저울이 240g을 가리킬 때까지 부으세요. 고인 물이 빠져 표면이 드러나면 다음 물을 부으세요.",
+          action: "앞서 부은 물이 거의 빠지면 240g까지 붓고 물 빠짐을 살피세요.",
         },
         {
-          time: "3:00",
-          title: "다섯 번째 붓기",
+          time: "2:45 전후",
+          title: "마지막 60g 붓기",
           water: "60g",
           total: "300g",
-          action: "저울이 300g을 가리키면 주전자를 내려놓으세요.",
+          action: "물이 고여 있으면 조금 더 기다리세요. 거의 빠지면 300g까지 붓고 주전자를 내려놓습니다.",
         },
       ],
-      finish: "물이 다 빠지면 드리퍼를 들어냅니다. 3분 30초는 참고 시간입니다.",
-      v: "TsA6nurUDCw",
-      t: 120,
+      finish: "마지막 물이 빠지면 드리퍼를 걷고 타이머를 멈추세요. 목표는 약 3분 30초입니다. 실제로 걸린 시간을 기록하세요.",
+      v: "ewqza63GXh0",
+      t: 247,
       color: 4,
       label: "4:6",
-      note: "45초 간격은 참고값입니다. 다음 물을 붓기 전 원두층 위의 물이 빠져 표면이 드러났는지 확인하세요. 약배전 93°C, 중배전 88°C, 강배전 83°C입니다.",
-      channel: "그냥커피좋아해요 · 카스야 테츠 레시피 시연",
+      channel: "안스타 · 카스야 테츠 핫 시연",
+      sources: [
+        { v: "ewqza63GXh0", t: 76, channel: "맛과 농도 조절" },
+        { v: "ewqza63GXh0", t: 387, channel: "마지막 주입" },
+        { v: "TsA6nurUDCw", t: 74, channel: "그냥커피좋아해요 · 재현 설정" },
+      ],
+    },
+    {
+      id: "kasuya-46-ice",
+      compareWith: "kasuya-46",
+      pairing: {
+        tone: "sweet",
+        heading: "얼음 위에 바로 내려 단맛을 살리는 아이스",
+        note: "첫 물 25g과 두 번째 물 35g으로 핫의 단맛 중심 배분을 유지합니다. 물이 적어 가루가 마른 채 남기 쉬우니 두 번째 물을 부은 뒤 드리퍼를 가볍게 흔드세요.",
+        time: 610,
+        source: "드리퍼 흔들기",
+        beans: ["yirgacheffe-g2", "colombia-decaf"],
+        gear: "v60",
+      },
+      name: "4:6 메소드 아이스",
+      author: "카스야 테츠",
+      aliases: "46 타츠야 테츠야 Tetsu Kasuya",
+      kind: "V60",
+      mode: ["아이스"],
+      grams: "20g",
+      temp: "미확인",
+      amount: "150g",
+      end: "약 3:30",
+      desc: "원두는 핫과 같은 20g을 쓰고, 다섯 번에 붓는 물은 각각 절반으로 줄입니다. 저울의 150g은 얼음을 제외한 뜨거운 물의 양입니다.",
+      tool: "하리오 V60 · 크기에 맞는 원뿔 종이필터 · 얼음을 담을 서버",
+      grind: "핫 4:6보다 곱게",
+      grindNote: "아이스 시연의 클릭 수와 입도(μm)는 확인되지 않았습니다.",
+      prep: "필터를 뜨거운 물로 헹구고 헹굼물을 버리세요. 서버에 얼음을 먼저 담고, 핫보다 곱게 간 원두 20g을 담은 드리퍼를 올린 뒤 저울을 0g에 맞춥니다.",
+      note: "영상에서 얼음 무게와 아이스용 물 온도는 확인되지 않았습니다. 마지막 30g은 자막에 ‘4차’로 나오지만 2:15에 이어 붓는 다섯 번째 물입니다.",
+      steps: [
+        {
+          time: "0:00",
+          title: "가는 물줄기로 적시기",
+          water: "25g",
+          total: "25g",
+          action: "첫 물과 함께 타이머를 켜고 가는 물줄기로 가루 전체를 고르게 적시세요.",
+        },
+        {
+          time: "0:45",
+          title: "앞 40% 채우고 가볍게 흔들기",
+          water: "35g",
+          total: "60g",
+          action: "저울이 60g을 가리킬 때까지 붓고, 가루가 골고루 젖도록 드리퍼를 가볍게 흔드세요.",
+        },
+        {
+          time: "1:30",
+          title: "후반부 첫 물 붓기",
+          water: "30g",
+          total: "90g",
+          action: "원두층에 고인 물이 거의 빠지면 저울이 90g을 가리킬 때까지 부으세요.",
+        },
+        {
+          time: "2:15",
+          title: "후반부 두 번째 물 붓기",
+          water: "30g",
+          total: "120g",
+          action: "앞서 부은 물이 거의 빠지면 120g까지 붓고 물 빠짐을 살피세요.",
+        },
+        {
+          time: "2:45 전후",
+          title: "마지막 30g 붓기",
+          water: "30g",
+          total: "150g",
+          action: "고인 물이 거의 빠지면 저울이 150g을 가리킬 때까지 붓고 배수가 끝나기를 기다리세요.",
+        },
+      ],
+      finish: "물이 다 빠지면 드리퍼를 걷으세요. 목표는 약 3분 30초입니다. 서버를 가볍게 돌려 커피와 얼음을 섞은 뒤 잔에 따릅니다.",
+      v: "ewqza63GXh0",
+      t: 548,
+      color: 3,
+      label: "4:6",
+      channel: "안스타 · 카스야 테츠 아이스 시연",
+      sources: [
+        { v: "ewqza63GXh0", t: 563, channel: "아이스 분쇄" },
+        { v: "ewqza63GXh0", t: 658, channel: "마지막 주입" },
+      ],
     },
     {
       id: "park-hot",
@@ -1324,7 +1403,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     x
       .toLowerCase()
       .normalize("NFKC")
-      .replace(/[ ·:°]/g, "")
+      .replace(/[ ·°]/g, "")
       .replaceAll("핫", "hot")
       .replaceAll("아이스", "iced")
       .replaceAll("switch", "스위치")
@@ -1374,6 +1453,10 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
         "드리퍼 표기와 155·185 규격 대조하기",
         "wave",
       ],
+    ],
+    v60: [
+      ["equipment/v60-neo-01", "V60 예시 · 네오 01", "01 종이필터와 맞는 도감 속 예시입니다. 영상의 세부 모델은 미확인입니다.", "neo"],
+      ["guide/filter", "V60 필터 규격", "드리퍼와 종이필터 크기 맞추기", "cone"],
     ],
     cone: [
       [
@@ -1594,6 +1677,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       r.name,
       r.author,
       r.channel,
+      r.aliases,
       r.kind,
       r.mode.join(" "),
       r.grams,
@@ -1644,7 +1728,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
   const info = (r) => r.author + " · " + r.mode.join(" / ");
   const gearNotes = {
     "#equipment/nostro": "물 온도와 물줄기를 조절하는 드립포트의 예로 노스트로를 소개한 레시피입니다. 영상 속 제품은 다를 수 있습니다.",
-    "#equipment/v60-neo-01": "소형 V60이나 네오 계열을 쓰는 레시피입니다. 영상 속 모델과 크기는 다를 수 있습니다.",
+    "#equipment/v60-neo-01": "V60과 네오 계열에 맞는 레시피입니다. 영상 속 모델과 크기는 다를 수 있습니다.",
     "#equipment/kalita-102": "영상에서 대안으로 소개한 칼리타 계열의 예로 102를 연결했습니다.",
     "#equipment/hario-switch": "스위치의 밸브를 여닫는 시점과 물 온도를 비교해 보세요.",
   };
@@ -1905,11 +1989,36 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       (r.microns || r.grindNote ? grindInfo(r) : "") +
       r.prep + (r.note ? " " + r.note : ""),
   });
+  function fourSixGuide() {
+    return `<div class="four-six">
+      <h3>맛과 농도를 따로 조절하는 법</h3>
+      <p>물 300g 중 앞 120g으로 맛을, 뒤 180g으로 농도를 바꿉니다. 비교할 때는 한쪽만 바꿔 보세요.</p>
+      <div class="splits">
+        <div><strong>앞 40% · 두 번에 120g</strong>
+          <dl><div><dt>단맛</dt><dd>50g + 70g</dd></div>
+          <div><dt>균형</dt><dd>60g + 60g</dd></div>
+          <div><dt>산미</dt><dd>70g + 50g</dd></div></dl>
+        </div>
+        <div><strong>뒤 60% · 총 180g</strong>
+          <dl><div><dt>가볍게</dt><dd>180g × 1회</dd></div>
+          <div><dt>중간</dt><dd>90g × 2회</dd></div>
+          <div><dt>진하게</dt><dd>60g × 3회</dd></div></dl>
+        </div>
+      </div>
+      <p>180g을 한 번에 부으려면 드리퍼에 여유가 있는지 확인하세요. 원두를 15g으로 줄이면 물은 225g으로 맞추고 앞 90g과 뒤 135g으로 나눕니다.</p>
+      <details><summary>다른 시연의 코만단테 설정과 시간</summary>
+        <p>‘그냥커피좋아해요’의 <a href="https://www.youtube.com/watch?v=TsA6nurUDCw&amp;t=74s" target="_blank" rel="noopener">재현 영상 ↗</a>은 코만단테 C40 28~32클릭을 안내하고 실제로는 33클릭을 사용했습니다. 입도(μm)는 미확인입니다. 물 온도는 약배전 93°C, 중배전 88°C, 강배전 83°C입니다.</p>
+        <p>이 재현 영상의 45초 간격을 따르면 마지막 물은 3:00입니다. 아래 추출 순서는 안스타 영상에서 카스야가 직접 시연한 2:45 전후를 따릅니다.</p>
+      </details>
+    </div>`;
+  }
   function article(r) {
     main.innerHTML =
       '<div class="row route"><a class="back" href="#recipes">← 레시피 목록</a><a href="#recipes/compare/' +
       r.id +
-      '">다른 레시피와 비교 →</a></div><article><div class="hero">' +
+      '">' +
+      (r.compareWith ? "핫과 아이스 비교" : "다른 레시피와 비교") +
+      ' →</a></div><article><div class="hero">' +
       ill(r) +
       '<div><div class="tagline"><span class="roaster">' +
       info(r) +
@@ -1930,6 +2039,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       r.prep +
       "</p>" +
       (r.note ? '<p class="notice">' + r.note + "</p>" : "") +
+      (r.id === "kasuya-46" ? fourSixGuide() : "") +
       '</section><section class="panel guide"><div class="row cap">' +
       title("BREWING STEPS", "추출 순서") +
       '<a class="action" href="' +
@@ -1941,7 +2051,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
       "</p>" +
       [...r.steps, ending(r)].map(line).join("") +
       '</section><div class="credit"><b>유튜브 출처</b>' +
-      link(r) +
+      [r, ...(r.sources || [])].map(link).join("") +
       "</div></article>";
   }
   function follow(r) {
@@ -1997,8 +2107,10 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
   }
   const optionLabel = (r) => r.author + " · " + r.name;
   function compare(preset) {
-    if (get(preset) && st.a !== preset) {
+    const selected = get(preset);
+    if (selected) {
       st.a = preset;
+      if (selected.compareWith) st.b = selected.compareWith;
       if (st.a === st.b) st.b = recipes.find((r) => r.id !== st.a).id;
     }
     main.innerHTML = mast("recipes/compare") + '<div id="recipe-vs"></div>';

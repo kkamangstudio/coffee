@@ -62,7 +62,7 @@
 
 ### 레시피 도감
 
-[레시피 도감](https://kkamangstudio.github.io/coffee/#recipes)에는 유튜브를 보고 정리한 레시피 17개와 비교 시연 1개를 싣습니다. `recipes.js`의 공개 목록으로 도감과 전체 검색을 구성합니다. [두 레시피 비교](https://kkamangstudio.github.io/coffee/#recipes/compare)와 [한 단계씩 보기](https://kkamangstudio.github.io/coffee/#recipe/an-hot/steps)를 지원합니다. 주입량, 저울 누적량, 서버에 받은 원액과 나중에 더하는 물을 구분합니다.
+[레시피 도감](https://kkamangstudio.github.io/coffee/#recipes)에는 유튜브를 보고 정리한 레시피 18개와 비교 시연 1개를 싣습니다. `recipes.js`의 공개 목록으로 도감과 전체 검색을 구성합니다. [두 레시피 비교](https://kkamangstudio.github.io/coffee/#recipes/compare)와 [한 단계씩 보기](https://kkamangstudio.github.io/coffee/#recipe/an-hot/steps)를 지원합니다. 주입량, 저울 누적량, 서버에 받은 원액과 나중에 더하는 물을 구분합니다.
 
 분쇄 기준에는 영상이나 제작자가 해당 레시피에 제시한 참고 입도(μm)를 클릭 수와 함께 표시합니다. 도하커피 V60 두 레시피는 [제작자의 입도 안내 댓글](https://www.youtube.com/watch?v=OuyH0SSzqsg&lc=UgxuSTwqbN-9AYvdcC54AaABAg)을 따릅니다. 클릭 수만으로 입도를 추정하거나 체의 규격을 최종 입도로 쓰지 않습니다.
 
@@ -77,7 +77,8 @@
 - [도하커피 · 전통 드립 1·3·9](https://kkamangstudio.github.io/coffee/#recipe/doha-139)
 - [양지원 · 칼리타 웨이브 정드립](https://kkamangstudio.github.io/coffee/#recipe/yang-wave)
 - [안스타 · V60 기본 아이스](https://kkamangstudio.github.io/coffee/#recipe/an-ice)
-- [카스야 테츠 · 4:6 메소드](https://kkamangstudio.github.io/coffee/#recipe/kasuya-46)
+- [카스야 테츠 · 4:6 메소드 핫](https://kkamangstudio.github.io/coffee/#recipe/kasuya-46)
+- [카스야 테츠 · 4:6 메소드 아이스](https://kkamangstudio.github.io/coffee/#recipe/kasuya-46-ice)
 - [박상호 · V60 센터푸어 핫](https://kkamangstudio.github.io/coffee/#recipe/park-hot)
 - [도하커피 · 전통 드립 1·5·5](https://kkamangstudio.github.io/coffee/#recipe/doha-155)
 - [도하커피 · 웨이브 3·3·3](https://kkamangstudio.github.io/coffee/#recipe/doha-333)
