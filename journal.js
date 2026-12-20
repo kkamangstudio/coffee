@@ -182,6 +182,7 @@ const journal = (() => {
     title: shortDate(e) + " · " + e.title + " · " + e.kind,
     summary: e.summary,
     keywords: [
+      "컵노트",
       "내가 먹는 레시피",
       "추출 일지",
       e.date.replaceAll("-", "."),
@@ -269,9 +270,16 @@ const journal = (() => {
   const mobile = matchMedia("(max-width:800px)");
   const log = $("main");
   const label = (e) => `<span class="jt t${e.color}">${e.kind}</span>`;
-  log.innerHTML = `<div class="jtitle"><div><span class="kicker">BREW JOURNAL</span><h1>내가 먹는 레시피</h1></div>
+  log.innerHTML = `<div class="jtitle"><div><span class="kicker">CUP NOTES</span><h1>컵노트</h1></div>
 <div class="filters"><label>${icon("find")}<input id="jfind" aria-label="기록 검색" type="search" placeholder="원두, 장비, 레시피, 맛 검색"></label>
 <select id="jkind" aria-label="기록 종류"><option value="">기록 전체</option>${[...new Set(entries.map((e) => e.kind))].map((v) => "<option>" + v + "</option>").join("")}</select></div></div>
+<div class="ntNew ntRow">
+  <span>까망의 컵노트</span>
+  <div class="ntRow">
+    <a class="ntButton" href="#my-recipes/notes">내 컵노트</a>
+    <a class="ntAction" href="#my-recipes/notes/new">＋ 컵노트 쓰기</a>
+  </div>
+</div>
 <div class="work"><aside><div class="month"><h2></h2><span id="count" role="status"></span></div><div class="jtrack"></div></aside>
 <div class="reader"></div></div>
 <div class="nodata" hidden><h2>일치하는 기록이 없어요.</h2><p>다른 원두나 장비 이름으로 찾아보세요.</p><button>검색 조건 지우기</button></div>`;
@@ -361,7 +369,7 @@ const journal = (() => {
       current && (!mobile.matches || selected) ? page(current) : "";
     if (open) reader.querySelector("h2").setAttribute("aria-level", "1");
     document.title =
-      (selected ? selected.title + " · " : "") + "내가 먹는 레시피 · 까망커피";
+      (selected ? selected.title + " · " : "") + "컵노트 · 까망커피";
     if (focus) {
       const target = selected ? reader.querySelector("h2") : $("h1");
       target.tabIndex = -1;
@@ -384,12 +392,13 @@ const journal = (() => {
     query.focus();
   };
   mobile.onchange = () => {
-    if (!root.hidden) render();
+    if (!root.hidden && !log.hidden) render();
   };
   function open(route, focus) {
     root.hidden = route.split("/")[0] !== "my-recipes";
+    log.hidden = cupNotes.open(route, focus);
     if (root.hidden) return false;
-    render(focus);
+    if (!log.hidden) render(focus);
     return true;
   }
   function attach(route) {
@@ -403,7 +412,7 @@ const journal = (() => {
     if (!article || article.querySelector(".logs")) return;
     const section = document.createElement("section");
     section.className = "logs sheet";
-    section.innerHTML = `<span class="kicker">BREW JOURNAL</span><h2>내가 먹는 레시피</h2><div>${matched.map((e) => `<a href="${href(e)}"><small>${shortDate(e)} · ${e.kind}</small><strong>${e.title}</strong><span>${e.summary} →</span></a>`).join("")}</div>`;
+    section.innerHTML = `<span class="kicker">CUP NOTES</span><h2>컵노트</h2><div>${matched.map((e) => `<a href="${href(e)}"><small>${shortDate(e)} · ${e.kind}</small><strong>${e.title}</strong><span>${e.summary} →</span></a>`).join("")}</div>`;
     const spot =
       article.querySelector(".credit") ||
       article.querySelector(".recipe-links")?.nextElementSibling;

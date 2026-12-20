@@ -795,7 +795,7 @@ const brewPage = (() => {
     publishedBrews: recipes.flatMap((recipe) =>
       Object.entries(recipe.verifiedBrews ?? {}).map(([grinder, record]) => ({
         href: "#brew?" + new URLSearchParams({ recipe: recipe.id, grinder }),
-        title: (recipe.title ?? choices.bean[recipe.bean]) + " · 내가 먹는 레시피",
+        title: (recipe.title ?? choices.bean[recipe.bean]) + " · 컵노트",
         summary: [record.date, choices.dripper[recipe.dripper], choices.grinder[grinder], record.note].join(" · "),
       })),
     ),
@@ -803,7 +803,7 @@ const brewPage = (() => {
       const recipe = recipes.find((entry) => entry.id === id);
       const records = recipe?.verifiedBrews;
       const verified = records && Object.hasOwn(records, grinder) ? records[grinder] : undefined;
-      setMode(true, verified ? "my-recipes" : "recipes", verified ? "내가 먹는 레시피" : "레시피");
+      setMode(true, verified ? "my-recipes" : "recipes", verified ? "컵노트" : "레시피");
       if (!recipe) {
         heading.textContent = "레시피를 찾을 수 없어요";
         details.hidden = true;

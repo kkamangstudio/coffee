@@ -1,6 +1,6 @@
 # 까망커피
 
-원두·장비·레시피·내가 먹는 레시피·티로 찾아보는 까망커피 가이드입니다. [까망커피 열기](https://kkamangstudio.github.io/coffee/)
+원두·장비·레시피·컵노트·티로 찾아보는 까망커피 가이드입니다. [까망커피 열기](https://kkamangstudio.github.io/coffee/)
 
 ## 발행 목록
 
@@ -17,15 +17,19 @@
 | 원두 | 산지·품종·가공·배전·향미, 공식 구매처, 중량, 판매처 분쇄 안내 |
 | [장비 도감](https://kkamangstudio.github.io/coffee/#equipment) | 장비별 특징과 사용법, 호환 필터, 관련 장비와 제품 정보 출처 |
 | [레시피](https://kkamangstudio.github.io/coffee/#recipes) | 유튜브 시연 기준의 특징, 준비물, 추출 순서, 영상 구간과 레시피 비교 |
-| [내가 먹는 레시피](https://kkamangstudio.github.io/coffee/#my-recipes) | 날짜별로 정리한 추출 기록, 드리퍼 비교와 시음 메모 |
+| [컵노트](https://kkamangstudio.github.io/coffee/#my-recipes) | 날짜별로 정리한 추출 기록, 드리퍼 비교와 시음 메모 |
 | 티 | 차 종류·산지·원료, 구매처와 중량별 가격, 찻잎량·물 온도·우림 시간. 현재 공개 상품 없음. |
 
 - 장비 상세 발행 목록은 아래에서 확인할 수 있습니다. 각 상세에 제품 규격과 호환 정보의 출처를 연결합니다.
 - 원두는 중량과 공식 구매처를 표시한다. 원두와 장비는 가격을 싣지 않는다. 티의 가격에는 확인일을 함께 표시한다. 개인 실구매액과 구매 횟수는 비공개 원본에서 관리한다.
 
-### 내가 먹는 레시피
+### 컵노트
 
-추출 일지와 전체 검색에는 `journal.js`의 공개 목록을 사용합니다. 기록에서 확인되는 원두·장비·기준 레시피만 각 도감과 양방향으로 연결합니다. 비슷한 레시피와 다음 잔 계획은 실제 추출 조건과 구분합니다.
+[컵노트 쓰기](https://kkamangstudio.github.io/coffee/#my-recipes/notes/new)와 [내 컵노트](https://kkamangstudio.github.io/coffee/#my-recipes/notes)는 작성한 브라우저의 로컬 저장소를 사용합니다. 서버 전송이나 기기 간 동기화는 없습니다. 같은 브라우저 프로필에서는 다른 사용자도 열어 볼 수 있습니다. 사이트 데이터를 지우기 전에 보관할 노트를 Markdown 파일로 내려받으세요.
+
+원두·장비·레시피 상세에서 시작하면 해당 항목만 미리 선택합니다. 실제 추출 조건은 직접 입력한 값으로 기록합니다. 예시는 따로 표시하며 지난 잔 계획에서 제외합니다.
+
+까망의 컵노트와 전체 검색에는 `journal.js`의 공개 목록을 사용합니다. 기록에서 확인되는 원두·장비·기준 레시피만 각 도감과 양방향으로 연결합니다. 비슷한 레시피와 다음 잔 계획은 실제 추출 조건과 구분합니다.
 
 - [2026.12.12 디카페인 브라질 · 칼리타 102와 네오 01 비교](https://kkamangstudio.github.io/coffee/#my-recipes/brazil-pair)
 - [2026.12.12 에티오피아 G2 · 칼리타 102 물 빠짐](https://kkamangstudio.github.io/coffee/#my-recipes/g2-kalita)

@@ -16,13 +16,15 @@
     <link rel="stylesheet" href="./recipes.css?v=four-six-1" />
     <link rel="stylesheet" href="./home.css?v=home-1" />
     <link rel="stylesheet" href="./journal.css?v=journal-1" />
+    <link rel="stylesheet" href="./cup-notes.css?v=1" />
     <script defer src="./beans.js?v=related-1"></script>
-    <script defer src="./brew.js?v=grind-1"></script>
+    <script defer src="./brew.js?v=cup-notes-1"></script>
     <script defer src="./equipment.js?v=home-1"></script>
     <script defer src="./recipes.js?v=four-six-1"></script>
     <script defer src="./home.js?v=home-1"></script>
-    <script defer src="./journal.js?v=journal-1"></script>
-    <script defer src="./app.js?v=journal-1"></script>
+    <script defer src="./journal.js?v=cup-notes-1"></script>
+    <script defer src="./cup-notes.js?v=1"></script>
+    <script defer src="./app.js?v=cup-notes-1"></script>
   </head>
   <body>
     <div id="landing" hidden>
@@ -39,7 +41,7 @@
           <nav aria-label="주 메뉴">
             <a href="#home" aria-current="page">홈</a><a href="#guide/beans">원두</a
             ><a href="#equipment">장비</a><a href="#recipes">레시피</a
-            ><a href="#my-recipes">내가 먹는 레시피</a><a href="#tea">티</a>
+            ><a href="#my-recipes">컵노트</a><a href="#tea">티</a>
           </nav>
           <div class="extra">
             <a href="#know"
@@ -128,7 +130,7 @@
           <a class="plain" href="#guide/beans">원두</a>
           <a class="plain" href="#equipment">장비</a>
           <a class="plain" href="#recipes">레시피</a>
-          <a class="plain" href="#my-recipes">내가 먹는 레시피</a>
+          <a class="plain" href="#my-recipes">컵노트</a>
           <a class="plain" href="#tea">티</a>
         </nav>
         <form role="search">
@@ -1126,7 +1128,8 @@
     </div>
     <div id="journal" hidden>
       <main class="wrap"></main>
-      <footer><div class="wrap row"><span>까망커피 · 내가 먹는 레시피</span><a href="#home">홈으로</a></div></footer>
+      <main class="wrap notebook" hidden></main>
+      <footer><div class="wrap row"><span>까망커피 · 컵노트</span><a href="#home">홈으로</a></div></footer>
     </div>
     <div id="bean-library" hidden>
       <header>

@@ -83,7 +83,10 @@ function renderPage(moveFocus = false) {
   const recipesOpen = recipeLibrary.open(recipeAliases.get(location.hash) || route, moveFocus);
   const journalOpen = journal.open(route, moveFocus);
   const libraryOpen = beansOpen || equipmentOpen || recipesOpen || journalOpen;
-  if (libraryOpen && !journalOpen) journal.attach(route);
+  if (libraryOpen && !journalOpen) {
+    journal.attach(route);
+    cupNotes.attach(route);
+  }
   const current = pages.find((page) => page.dataset.page === route) || home;
   home.hidden = libraryOpen || current !== home;
   site.hidden = libraryOpen || current === home;
@@ -131,5 +134,8 @@ beanLibrary.globalSearch.addEventListener("submit", submitSearch);
 equipmentLibrary.globalSearch.addEventListener("submit", submitSearch);
 recipeLibrary.globalSearch.addEventListener("submit", submitSearch);
 journal.globalSearch.addEventListener("submit", submitSearch);
-window.addEventListener("hashchange", () => renderPage(true));
+window.addEventListener("hashchange", (event) => {
+  if (cupNotes.canLeave()) renderPage(true);
+  else history.replaceState(null, "", event.oldURL);
+});
 renderPage();

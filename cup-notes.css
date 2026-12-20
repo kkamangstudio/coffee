@@ -1,0 +1,523 @@
+#journal {
+  .ntAction,
+  .ntButton,
+  .ntRow,
+  .ntChoice,
+  .ntTabs,
+  .ntHead,
+  .ntScale,
+  .ntBadges,
+  .ntSave,
+  .ntNav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ntRow,
+  .ntHead,
+  .ntSave,
+  .ntNav {
+    justify-content: space-between;
+  }
+  .ntAction,
+  .ntButton {
+    padding: 10px 18px;
+    min-height: 44px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 680;
+    font-size: 15px;
+    justify-content: center;
+  }
+  .ntButton {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--accent);
+  }
+  .ntAction:hover,
+  .ntButton:hover {
+    box-shadow: inset 0 0 0 2px var(--terr);
+  }
+  .ntNew {
+    margin: 4px 0 20px;
+  }
+  .notebook {
+    padding-bottom: 44px;
+    --green: light-dark(#265c4b, #abd6b1);
+    --greenbg: light-dark(#dce6d2, #273e30);
+    --muted: light-dark(#765f4b, #c9b79f);
+    .ntHead {
+      padding: 21px 0 17px;
+    }
+    .ntHead h1 {
+      font-size: clamp(29px, 3.1vw, 39px);
+      margin-top: 3px;
+    }
+    .ntNav {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+      gap: 6px;
+    }
+    .ntNav a,
+    .ntNav button,
+    .ntLink {
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 6px 0;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .ntNav a:first-child {
+      text-decoration: none;
+    }
+    .ntTabs {
+      gap: 6px;
+      border-radius: 14px;
+      padding: 4px;
+      background: var(--inset);
+    }
+    .ntTabs a {
+      padding: 8px 17px;
+      font-size: 15px;
+      font-weight: 650;
+      border-radius: 11px;
+      color: var(--sub);
+    }
+    .ntTabs a[aria-current] {
+      background: var(--card);
+      box-shadow: 0 2px 6px #271c1020;
+      color: var(--ink);
+    }
+    .ntGrid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .ntPaper {
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 12px #36190606;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .ntFields {
+      padding: 22px 26px;
+      display: grid;
+      gap: 15px;
+      min-width: 0;
+    }
+    .ntPair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+    .ntPair > * {
+      min-width: 0;
+    }
+    .ntHero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--inset);
+      padding: 18px 22px;
+      min-height: 110px;
+      isolation: isolate;
+    }
+    .ntHero h2 {
+      font-size: 24px;
+      margin: 3px 0;
+    }
+    .ntHero .ntPic {
+      width: 135px;
+      position: absolute;
+      right: 6px;
+      bottom: 4px;
+      height: 105px;
+      z-index: -1;
+    }
+    .ntK {
+      font:
+        bold 12px Georgia,
+        serif;
+      color: var(--terr);
+      letter-spacing: 0.13em;
+    }
+    .ntFields label {
+      font-weight: 650;
+      display: block;
+      font-size: 15px;
+    }
+    input,
+    textarea,
+    select {
+      background-color: var(--card);
+      color: var(--ink);
+      border-radius: 10px;
+      border: 1px solid var(--control-line);
+      padding: 9px 11px;
+      min-height: 44px;
+      width: 100%;
+      min-width: 0;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 450;
+      display: block;
+      margin-top: 6px;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.95;
+    }
+    textarea {
+      min-height: 66px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    select {
+      padding-right: 33px;
+    }
+    input[type="date"] {
+      appearance: none;
+    }
+    .ntChoice {
+      gap: 7px;
+    }
+    .ntChoice button,
+    .ntBadges span {
+      color: var(--sub);
+      border: 1px solid var(--line);
+      padding: 6px 13px;
+      border-radius: 30px;
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 36px;
+      font-weight: 550;
+    }
+    .ntChoice button[aria-pressed="true"],
+    .ntBadges span {
+      background: var(--greenbg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 650;
+    }
+    .ntChoice button[aria-pressed="true"]:before {
+      content: "✓ ";
+      font-size: 13px;
+    }
+    .ntChoice button:hover {
+      border-color: var(--green);
+    }
+    .ntScale {
+      display: grid;
+      grid-template-columns: 56px repeat(5, 1fr);
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .ntScale button {
+      background: var(--tint);
+      border-radius: 8px;
+      color: var(--sub);
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 34px;
+    }
+    .ntScale button.on {
+      background: var(--inset);
+      color: var(--accent);
+    }
+    .ntScale button[aria-pressed="true"] {
+      color: var(--on-accent);
+      background: var(--accent);
+    }
+    .ntScale button:hover {
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .ntScale b {
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .ntFields h2 {
+      font-size: 23px;
+    }
+    .ntStage {
+      display: grid;
+      gap: 12px;
+    }
+    .ntBorder {
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+    .ntFields details {
+      padding: 12px 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .ntFields summary {
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 650;
+    }
+    .ntFields details[open] summary {
+      margin-bottom: 15px;
+    }
+    .ntFields summary small {
+      font-weight: 400;
+      display: block;
+      margin-left: 18px;
+    }
+    .ntSave {
+      border-top: 1px solid var(--line);
+      padding: 15px 26px;
+      background: var(--tint);
+    }
+    .ntHint {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.65;
+    }
+    .ntAlert {
+      background: var(--greenbg);
+      color: var(--green);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+    .ntAlert.err {
+      background: var(--inset);
+      color: var(--terr);
+    }
+    .ntPrivate {
+      font-size: 14px;
+      color: var(--sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.5;
+    }
+    .ntPrivate svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+    .ntScale button:focus-visible,
+    .ntChoice button:focus-visible {
+      outline-offset: 1px;
+    }
+    .ntPick {
+      text-align: left;
+      display: block;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      margin-top: 12px;
+    }
+    .ntPick[aria-current] {
+      border: 2px solid var(--accent);
+      background: var(--tint);
+    }
+    .ntPick strong {
+      display: block;
+      font-size: 19px;
+      margin-bottom: 3px;
+    }
+    .ntPick .ntHint {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ntText {
+      white-space: pre-wrap;
+      color: var(--sub);
+      overflow-wrap: anywhere;
+    }
+    .ntText b {
+      display: block;
+      color: var(--ink);
+    }
+    .ntBadges {
+      gap: 6px;
+    }
+    .ntBadges span {
+      min-height: 0;
+      padding: 4px 12px;
+    }
+    .ntFacts {
+      display: flex;
+      gap: 10px 24px;
+      flex-wrap: wrap;
+    }
+    .ntFacts dt {
+      font-size: 13px;
+      color: var(--sub);
+      min-width: auto;
+    }
+    .ntFacts dd {
+      font-weight: 650;
+    }
+    .ntPrev {
+      padding: 12px 16px;
+      border-left: 3px solid var(--green);
+      background: var(--tint);
+      border-radius: 0 10px 10px 0;
+    }
+    .ntPrev b {
+      color: var(--green);
+      font-size: 14px;
+    }
+    .ntPrev p {
+      font-size: 15px;
+    }
+    .ntEmpty {
+      padding: 42px;
+      text-align: center;
+    }
+    .ntEmpty .ntRow {
+      justify-content: center;
+      margin-top: 15px;
+    }
+    .ntEmpty p {
+      margin: 9px 0;
+    }
+    .ntExtra {
+      display: grid;
+      gap: 13px;
+    }
+    .ntExample {
+      color: var(--terr);
+      font-weight: 700;
+    }
+  }
+  @media (max-width: 850px) {
+    .notebook {
+      .ntGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+      .ntHead h1 {
+        font-size: 29px;
+      }
+      .ntFields {
+        padding: 18px;
+        gap: 14px;
+      }
+      .ntHero {
+        min-height: 88px;
+        padding: 13px 18px;
+      }
+      .ntHero .ntPic {
+        width: 103px;
+        height: 85px;
+      }
+      .ntHero h2 {
+        font-size: 21px;
+      }
+      .ntSave {
+        padding: 14px 18px;
+      }
+      .ntScale {
+        gap: 5px;
+        grid-template-columns: 48px repeat(5, 1fr);
+      }
+      .ntChoice {
+        gap: 6px;
+      }
+      .ntChoice button {
+        padding: 7px 11px;
+      }
+      .ntHint,
+      .ntPrivate {
+        font-size: 13px;
+      }
+    }
+  }
+  @media (max-width: 540px) {
+    .notebook {
+      .ntHead {
+        align-items: end;
+      }
+      .ntHead .ntK {
+        display: none;
+      }
+      .ntHead h1 {
+        font-size: 25px;
+      }
+      .ntTabs {
+        gap: 1px;
+      }
+      .ntTabs a {
+        padding: 6px 9px;
+        font-size: 14px;
+      }
+      .ntPair {
+        gap: 9px;
+      }
+      .ntFields {
+        padding: 16px;
+      }
+      .ntSave .ntAction {
+        width: 100%;
+      }
+      .ntEmpty {
+        padding: 30px 16px;
+      }
+    }
+  }
+}
+#journal .notebook {
+  .ntStage .ntChoice {
+    gap: 6px;
+  }
+  .ntStage .ntChoice button {
+    padding: 6px 10px;
+  }
+  #ntRead,
+  #ntList {
+    min-width: 0;
+  }
+  #ntRead {
+    scroll-margin-top: 14px;
+  }
+  .ntFacts > div {
+    max-width: 100%;
+  }
+  .ntHero h2 {
+    overflow-wrap: anywhere;
+  }
+  .ntFields textarea {
+    field-sizing: content;
+  }
+  @media (max-width: 560px) {
+    .ntStage .ntPair {
+      grid-template-columns: 1fr;
+    }
+    .ntStage .ntChoice button {
+      padding: 7px 11px;
+    }
+    .ntFields textarea {
+      min-height: 75px;
+    }
+    .ntPair input[type="date"] {
+      font-size: 14px;
+      padding-inline: 6px;
+    }
+  }
+}
+#journal.reading .ntNew {
+  display: none;
+}
+#journal .ntNew > span {
+  font-weight: 650;
+}
+:is(#recipe-library, #bean-library, #equipment-library) .ntStart {
+  margin-block: 20px;
+}
