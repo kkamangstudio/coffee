@@ -52,7 +52,7 @@
 
 ### 원두 상세와 구매처
 
-[원두 상식](https://kkamangstudio.github.io/coffee/#guide/beans/basics)과 아래 5종을 공개합니다. 목록, 원두 전용 검색, 전체 검색은 `beans.js`의 공개 목록을 사용합니다. 구매처에는 공식몰 상품과 브랜드가 공식 채널에서 연결한 스토어만 표시합니다. 스토어 홈 링크와 개별 상품의 판매 상태는 구분합니다.
+[원두 상식](https://kkamangstudio.github.io/coffee/#guide/beans/basics)과 아래 6종을 공개합니다. 목록, 원두 전용 검색, 전체 검색은 `beans.js`의 공개 목록을 사용합니다. 구매처에는 공식몰 상품과 브랜드가 공식 채널에서 연결한 스토어만 표시합니다. 스토어 홈 링크와 개별 상품의 판매 상태는 구분합니다.
 
 판매처가 6칸으로 표시한 산미·고소함·바디감은 원래 값과 100 눈금 환산값을 함께 표시합니다. 배전은 판매처의 구간 표기를 따르며, 원두와 분쇄 그림은 안내용입니다.
 
@@ -62,7 +62,10 @@
 - [에센티아팩토리 디카페인 콜롬비아](https://kkamangstudio.github.io/coffee/#bean/colombia-decaf) · 공식몰 200g
 - [커넥츠커피 콜롬비아 로꼬 시리즈 015 피나 콜라다](https://kkamangstudio.github.io/coffee/#bean/pina-colada) · 공식몰 200g, 공식 네이버스토어
 - [에센티아팩토리 에티오피아 예가체프 G2](https://kkamangstudio.github.io/coffee/#bean/yirgacheffe-g2) · 공식몰 200g
-- [오픈커피로스터스 겨울숨](https://kkamangstudio.github.io/coffee/#bean/winter-breath) · 100g 봉투 표기와 공식 스마트스토어. 판매 여부 미확인.
+- [오픈커피로스터스 겨울숨](https://kkamangstudio.github.io/coffee/#bean/winter-breath) · 100g 봉투 및 안내 카드 기준. 콜롬비아와 에티오피아의 배합 비율은 미표기.
+- [오픈커피로스터스 선물 크리스마스 블렌드](https://kkamangstudio.github.io/coffee/#bean/christmas-gift) · 100g 봉투 및 배합 카드 기준. 브라질 30%, 코스타리카 30%, 콜롬비아 40%.
+
+두 시즌 블렌드 모두 미디엄 배전과 필터 추출을 안내합니다. 향미는 로스터 카드에서 확인했으며, 구매처는 개별 상품 판매 여부가 확인되지 않은 공식 스마트스토어 홈입니다.
 
 ### 레시피 도감
 

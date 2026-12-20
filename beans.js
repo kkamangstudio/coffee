@@ -31,6 +31,16 @@ const beanLibrary = (() => {
     kor = ["약배전", "중약배전", "중배전", "중강배전", "강배전"],
     tones = ["#c5823e", "#9b5528", "#773916", "#532a1c", "#301b17"];
   // Only these entries are published. Scores use the seller’s six boxes for acidity, nuttiness and body.
+  const openCoffee = {
+    country: "블렌드",
+    roaster: "오픈커피로스터스",
+    shops: [
+      ["오픈커피로스터스 공식 스마트스토어", "https://naver.me/Fy2IhHiT"],
+    ],
+    sources: [
+      ["로스터 공식 채널", "https://linktr.ee/opencoffee_roasters"],
+    ],
+  };
   const beans = [
     {
       id: "yirgacheffe-g2",
@@ -197,32 +207,54 @@ const beanLibrary = (() => {
       grind: "essentia",
     },
     {
+      ...openCoffee,
       id: "winter-breath",
-      country: "산지 미확인",
+      origins: ["콜롬비아", "에티오피아"],
       en: "Winter Blend",
-      roaster: "오픈커피로스터스",
       title: "겨울숨",
-      level: -1,
-      notes: [],
+      level: 2,
+      notes: ["레드체리", "딸기", "사탕", "바닐라", "초콜릿", "카카오"],
       weight: "100g",
-      availability: "로스터의 스토어입니다. 겨울숨의 판매 여부는 확인되지 않았습니다.",
       intro:
-        "판교 오픈커피로스터스의 겨울 시즌 블렌드입니다. 봉투에는 겨울숨이라는 이름과 영문 표기 Winter Season Blend, 중량 100g이 적혀 있습니다.",
+        "콜롬비아 엘 베르헬 카투라와 에티오피아 예가체프 아바야를 섞은 겨울 블렌드입니다. 로스터는 체리와 사탕을 떠올리는 부드러운 단맛을 강조합니다.",
       extra:
-        "블렌드에 들어간 원두의 구성과 배전, 향미 정보는 확인되지 않았습니다.",
+        "로스터는 레드체리와 딸기, 사탕과 바닐라, 초콜릿과 카카오를 꼽습니다. 과일의 달콤함과 초콜릿의 달콤함이 어떻게 다른지 비교해 보세요.",
       facts: [
         ["봉투 표기", "겨울숨 (Winter Season Blend)"],
-        ["로스터", "오픈커피로스터스 · 판교"],
-        ["종류 · 중량", "겨울 시즌 블렌드 · 100g"],
-        ["산지 · 블렌드 구성", "미확인"],
+        ["콜롬비아", "엘 베르헬 카투라"],
+        ["에티오피아", "예가체프 아바야"],
+        ["배합 비율", "로스터 카드에 표기되지 않았습니다."],
+        ["배전", "미디엄 · 중배전"],
+        ["추천 추출", "필터"],
+        ["포장 중량", "100g 봉투 기준"],
       ],
-      shops: [
-        ["오픈커피로스터스 공식 스마트스토어", "https://naver.me/Fy2IhHiT"],
-      ],
-      sources: [
-        ["오픈커피로스터스 공식 채널", "https://linktr.ee/opencoffee_roasters"],
-      ],
+      labelSource: "겨울숨 100g 봉투와 로스터의 겨울숨 안내 카드",
       color: "#1f394d",
+    },
+    {
+      ...openCoffee,
+      id: "christmas-gift",
+      origins: ["브라질", "코스타리카", "콜롬비아"],
+      en: "Christmas",
+      title: "선물 크리스마스 블렌드",
+      level: 2,
+      notes: ["시나몬", "코코넛", "초콜릿", "땅콩카라멜", "건포도", "감귤"],
+      weight: "100g",
+      intro:
+        "시나몬과 코코넛 향을 앞세운 크리스마스 블렌드입니다. 콜롬비아 워시드 40%에 브라질 펄프드 내추럴과 코스타리카 무산소 허니를 30%씩 섞었습니다.",
+      extra:
+        "시나몬과 코코넛 외에도 초콜릿, 땅콩카라멜, 건포도, 감귤을 꼽습니다. 건포도처럼 진한 단맛과 감귤처럼 산뜻한 향을 나눠 찾아보세요.",
+      facts: [
+        ["카드 표기", "선물 (Christmas Blend)"],
+        ["브라질 30%", "MGX Florestal Topazio · 펄프드 내추럴"],
+        ["코스타리카 30%", "Don Mayo El Milagro · 무산소 허니"],
+        ["콜롬비아 40%", "Finca Anaya Tabi · 워시드"],
+        ["배전", "미디엄 · 중배전"],
+        ["추천 추출", "필터"],
+        ["포장 중량", "100g"],
+      ],
+      labelSource: "선물 100g 봉투와 로스터의 Christmas Blend 배합 카드",
+      color: "#72251e",
     },
   ];
   function scene(b) {
@@ -253,6 +285,16 @@ const beanLibrary = (() => {
     );
   }
   const dotColors = {
+    레드체리: "#b32f39",
+    딸기: "#e96965",
+    사탕: "#edaa42",
+    바닐라: "#d8ba81",
+    초콜릿: "#77432b",
+    카카오: "#593930",
+    시나몬: "#b3512d",
+    땅콩카라멜: "#bd7224",
+    건포도: "#734764",
+    감귤: "#ea8b27",
     군고구마: "#d49133",
     흑설탕: "#894b26",
     캐슈넛: "#d7aa59",
@@ -311,6 +353,7 @@ const beanLibrary = (() => {
       b.title,
       b.roaster,
       b.country,
+      ...(b.origins || []),
       b.en,
       ...b.notes,
       b.intro,
@@ -340,8 +383,8 @@ const beanLibrary = (() => {
     main.innerHTML =
       mast(false) +
       `<div class="tools"><label class="field">${icon("find")}<input id="q" placeholder="이름, 산지, 로스터, 향미로 검색" type="search" aria-label="원두 검색"></label>
-<select id="country" aria-label="산지"><option value="">산지 전체</option>${[...new Set(beans.map((b) => b.country))].map((c) => "<option>" + c + "</option>").join("")}</select>
-<select id="roast" aria-label="배전"><option value="">배전 전체</option>${roasts.map((r, j) => '<option value="' + j + '">' + r + "</option>").join("")}<option value="-1">미확인</option></select><button class="chip" id="decaf">디카페인</button></div>
+<select id="country" aria-label="산지"><option value="">산지 전체</option>${[...new Set(beans.flatMap((b) => [b.country, ...(b.origins || [])]))].map((c) => "<option>" + c + "</option>").join("")}</select>
+<select id="roast" aria-label="배전"><option value="">배전 전체</option>${roasts.map((r, j) => '<option value="' + j + '">' + r + "</option>").join("")}</select><button class="chip" id="decaf">디카페인</button></div>
 <div class="bar row"><div><span id="total" aria-live="polite"></span><button id="reset">초기화</button></div><div class="pair"><select id="sort" aria-label="정렬"><option value="index">기본순</option><option value="name">이름순</option><option value="low">낮은 산미순</option><option value="body">높은 바디순</option></select>
 <button id="grid" aria-label="카드 보기">${icon("grid")}</button><button id="list" aria-label="목록 보기">${icon("list")}</button></div></div><div id="results"></div><div id="more"></div>`;
     const $ = (s) => main.querySelector("#" + s);
@@ -360,7 +403,8 @@ const beanLibrary = (() => {
       const found = beans.filter((b) => {
         const words = searchable(b);
         return (
-          (store.country === "" || b.country === store.country) &&
+          (store.country === "" || b.country === store.country ||
+            b.origins?.includes(store.country)) &&
           (store.roast === "" || b.level === +store.roast) &&
           (!store.decaf || b.decaf) &&
           store.q
@@ -489,8 +533,8 @@ const beanLibrary = (() => {
   }
   function detail(b) {
     const title =
-      b.id === "winter-breath"
-        ? "봉투에서 확인한 내용"
+      b.labelSource
+        ? "로스터 컵노트"
         : b.grind === "connects"
           ? "향미와 질감"
           : "맛과 바디감";
@@ -500,7 +544,7 @@ const beanLibrary = (() => {
           '<div class="shop">' +
           link(url, k) +
           "<span>" +
-          (j === 0 ? b.weight : "스토어 홈 · 상품 재고 미확인") +
+          (j === 0 && !b.labelSource ? b.weight : "스토어 홈 · 상품 재고 미확인") +
           "</span></div>",
       )
       .join("");
@@ -513,9 +557,9 @@ ${recipeLibrary.related("#bean/" + b.id)}
 <div class="split sheet"><section>${section("ORIGIN & PROCESS", "원두 정보")}${facts(b.facts.filter((x) => !["배전", "판매처 향미", "배전 · 판매처 향미"].includes(x[0])))}</section>
 <section>${section("WHERE TO BUY", "구매처")}${choices}${b.availability ? `<small>${b.availability}</small>` : ""}
 <details><summary>정보 출처</summary><div class="links">${
-      (b.id === "winter-breath" ? "겨울숨 100g 봉투" : "") +
+      (b.labelSource || "") +
       b.sources
-        .concat(b.id === "winter-breath" ? [] : [b.shops[0]])
+        .concat(b.labelSource ? [] : [b.shops[0]])
         .map(([k, url]) => link(url, k))
         .join("")
     }</div></details></section></div>
@@ -656,7 +700,7 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
   basics.innerHTML = school();
   const searchEntries = beans.map((b) => ({
     href: "#bean/" + b.id,
-    title: b.roaster + " " + b.facts[0][1],
+    title: b.roaster + " " + (b.labelSource ? b.title : b.facts[0][1]),
     summary: b.intro,
     keywords: searchable(b),
   }));

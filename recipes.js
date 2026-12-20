@@ -872,7 +872,7 @@ const recipeLibrary = (() => {
         note: "원액 약 70~80g에 물을 따로 섞습니다. 같은 원액을 진하게 또는 부드럽게 마시며 단맛의 인상을 비교해 보세요.",
         time: 635,
         source: "가수 방법",
-        beans: ["colombia-decaf", "brazil-decaf"],
+        beans: ["colombia-decaf", "brazil-decaf", "christmas-gift"],
         gear: "steady",
       },
       name: "462 슈가드립",
@@ -1492,6 +1492,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     ],
   };
   const flavors = {
+    "christmas-gift": "시나몬 · 코코넛 · 땅콩카라멜",
     "yirgacheffe-g2": "부드러운 산미 · 흑설탕 · 홍차",
     "colombia-decaf": "캐러멜 단맛 · 코코넛",
     "brazil-decaf": "땅콩 · 마카다미아 · 다크초콜릿",
