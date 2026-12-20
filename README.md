@@ -41,6 +41,8 @@
 
 장비 목록과 전용 검색, 전체 검색은 `equipment.js`의 공개 목록을 사용합니다. [필터 짝 맞추기](https://kkamangstudio.github.io/coffee/#equipment/match)에서 드리퍼와 필터를 양방향으로 찾을 수 있습니다. [장비 상식](https://kkamangstudio.github.io/coffee/#equipment/basics)에는 필터 모양별 사용법, 자주 묻는 질문과 종류별 가이드를 모았습니다. 장비와 필터 그림은 설명용 삽화입니다.
 
+[필터에 따라 물이 빠지는 속도 비교](https://kkamangstudio.github.io/coffee/#guide/filter-flow)에서는 같은 드리퍼로 두 종류의 종이필터를 비교하는 방법과 컵노트에 남길 항목을 안내합니다. 표의 시간은 계산을 보여 주는 가상 예시입니다. 추출 가이드, 필터 가이드, 장비 도감의 필터 짝 맞추기와 장비 상식, 컵노트의 추출 조건에서 열 수 있습니다.
+
 - [빈플러스 DV02](https://kkamangstudio.github.io/coffee/#equipment/dv02)
 - [빈플러스 오토 핸드드립 어시스트](https://kkamangstudio.github.io/coffee/#equipment/assist)
 - [와블리스 HG10a](https://kkamangstudio.github.io/coffee/#equipment/hg10a)

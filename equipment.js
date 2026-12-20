@@ -1216,6 +1216,7 @@ ${hasSize ? picker(byTool) : ""}
 ${byTool ? '<p class="info">' + f.how + "</p>" : shortcuts(matches.map((d) => d.id))}
 ${byTool ? '<a class="textlink" href="' + detailsHref(b.id) + '">장비 사용법 보기 →</a>' : ""}</div></section>
 <aside><b>헷갈리기 쉬운 점</b><p>${f.avoid}</p></aside>
+<a class="textlink" href="#guide/filter-flow">필터에 따라 물이 빠지는 속도 비교하기 →</a>
 ${!byTool ? '<section class="sheet">' + heading("FITTING", "필터 끼우는 법") + "<p>" + f.how + "</p></section>" : ""}
 ${sources(f.refs)}`;
       main.querySelectorAll("[data-pick]").forEach(
@@ -1300,7 +1301,7 @@ ${[
   )
   .join("")}</section>
 <section class="sheet">${heading("EQUIPMENT GUIDES", "종류별 사용 가이드")}<div class="links">
-<a href="#guide/grinder">그라인더</a><a href="#guide/dripper">드리퍼</a><a href="#guide/filter">필터</a><a href="#guide/assist">어시스트</a>
+<a href="#guide/grinder">그라인더</a><a href="#guide/dripper">드리퍼</a><a href="#guide/filter">필터</a><a href="#guide/filter-flow">필터별 물 빠짐 비교</a><a href="#guide/assist">어시스트</a>
 </div></section></article>`
     );
   }

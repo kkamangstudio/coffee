@@ -19,11 +19,11 @@
     <link rel="stylesheet" href="./cup-notes.css?v=1" />
     <script defer src="./beans.js?v=season-2"></script>
     <script defer src="./brew.js?v=cup-notes-1"></script>
-    <script defer src="./equipment.js?v=home-1"></script>
+    <script defer src="./equipment.js?v=filter-flow-1"></script>
     <script defer src="./recipes.js?v=season-2"></script>
     <script defer src="./home.js?v=home-1"></script>
     <script defer src="./journal.js?v=cup-notes-1"></script>
-    <script defer src="./cup-notes.js?v=1"></script>
+    <script defer src="./cup-notes.js?v=filter-flow-1"></script>
     <script defer src="./app.js?v=cup-notes-1"></script>
   </head>
   <body>
@@ -179,6 +179,9 @@
             ><a class="tile" href="#guide/filter"
               ><b>필터 ↗</b
               ><small>종이필터는 어떻게 골라 접고 헹굴까?</small></a
+            ><a class="tile" href="#guide/filter-flow"
+              ><b>필터별 물 빠짐 비교 ↗</b
+              ><small>필터를 바꾸면 추출 시간과 맛도 달라질까?</small></a
             ><a class="tile" href="#guide/assist"
               ><b>어시스트 ↗</b>
               ><small>하리오용과 웨이브용은 어떻게 구분할까?</small></a
@@ -769,6 +772,10 @@
               </p>
             </li>
           </ol>
+          <p>
+            필터를 바꾼 뒤 물이 평소보다 빨리 빠지거나 오래 고이나요?
+            <a href="#guide/filter-flow"><u>같은 드리퍼로 두 필터 비교하기 →</u></a>
+          </p>
           <details class="guide-sources">
             <summary>필터 규격·접는 사진·헹구기 자료 보기</summary>
             <ul>
@@ -804,6 +811,104 @@
                   >칼디스 커피 · 종이 냄새 줄이기, 예열과 헹군 물 비우기</a
                 >
               </li>
+            </ul>
+          </details>
+        </article>
+        <article data-page="guide/filter-flow" data-category="equipment" hidden>
+          <a class="plain" href="#guide/filter">← 필터 가이드</a>
+          <h1>필터별 물 빠짐 비교</h1>
+          <p>
+            필터에 따라 물이 빠지는 속도가 얼마나 달라질까요?
+            <strong>필터만 바꿔 한 잔씩</strong> 내리고, 마지막 물을 부은 뒤
+            얼마나 걸리는지와 두 잔의 맛을 함께 비교해 보세요.
+          </p>
+          <h2>같은 드리퍼로 두 잔 내리기</h2>
+          <div class="taste-choices">
+            <p>
+              <strong>같은 드리퍼, 다른 종이</strong>
+              예를 들어 V60 01 하나에 01 규격의 서로 다른 종이필터를
+              한 장씩 써요. 두 필터 모두 헹구거나 둘 다 마른 채로 시작하세요.
+              <a href="#equipment/match"><u>호환 필터 찾기</u></a>
+            </p>
+            <p>
+              <strong>같은 원두, 같은 붓기</strong>
+              같은 봉투의 원두를 같은 양과 굵기로 준비해요. 물 온도와 총량,
+              붓는 횟수와 회차별 주입량을 맞춰요. 물을 붓는 위치와 속도,
+              중간에 쉬는 시간도 최대한 같게 해요.
+            </p>
+          </div>
+          <h2>타이머 하나로 물 빠짐 재기</h2>
+          <p>
+            첫 물이 가루에 닿을 때 타이머를 켜세요. 마지막 물을 다 부은
+            시각을 적고, 드리퍼 아래로 이어지던 물줄기가 끊겨 방울로
+            바뀌면 타이머를 멈춰요. 처음부터 방울로만 떨어진다면 두 잔 모두 가루 위에 고인 물이 사라지는 순간을 기준으로 삼아요.
+          </p>
+          <table class="pour-steps">
+            <caption>배수 시간 계산 예시 · 가상 기록</caption>
+            <thead>
+              <tr><th scope="col">타이머</th><th scope="col">필터 A</th><th scope="col">필터 B</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">마지막 주입 완료</th><td>2분 00초</td><td>2분 00초</td></tr>
+              <tr><th scope="row">물줄기가 끊긴 때</th><td>2분 35초</td><td>2분 50초</td></tr>
+              <tr><th scope="row">주입 후 배수 시간</th><td><strong>35초</strong></td><td><strong>50초</strong></td></tr>
+            </tbody>
+          </table>
+          <p>
+            물줄기가 끊긴 시각에서 마지막 주입을 마친 시각을 빼요.
+            예시에서는 B가 A보다 <strong>15초 더</strong> 걸렸어요.
+            같은 조건에서 한 번 더 내릴 때는 순서를 바꿔 B부터 내려 보세요.
+          </p>
+          <h2>물은 어디로 빠질까요?</h2>
+          <p>
+            물은 커피 가루 사이를 지나며 맛과 향을 녹여 내요. 분쇄할 때
+            생긴 아주 고운 가루인 미분이 종이를 막으면 물 빠짐이 느려질 수
+            있어요. 반대로 빨리 빠졌더라도 물이 어디를 지났는지는 시간만으로
+            알기 어려워요.
+          </p>
+          <figure class="pour-position">
+            <figcaption>바이패스와 채널링 · 화살표를 따라 물이 지나는 길을 살펴보세요.</figcaption>
+            <div>
+              <svg width="110" viewBox="0 0 140 94" aria-hidden="true">
+                <path d="M9 9 50 78H90L131 9" fill="#f3dfba" stroke="#aa8766" stroke-width="3"/>
+                <path d="M28 39H112L89 76H51Z" fill="#74432a"/>
+                <path d="M39 6Q23 18 15 30L46 79" fill="none" stroke="#157e99" stroke-width="6"/>
+                <path d="M34 79 53 90 51 69Z" fill="#157e99"/>
+              </svg>
+              <b>바이패스</b>가루층을 피해 필터 옆면으로 빠져요.
+            </div>
+            <div>
+              <svg width="110" viewBox="0 0 140 94" aria-hidden="true">
+                <path d="M9 9 50 78H90L131 9" fill="#f3dfba" stroke="#aa8766" stroke-width="3"/>
+                <path d="M28 39H112L89 76H51Z" fill="#74432a"/>
+                <path d="M45 8Q50 29 78 44Q99 23 100 8M78 44 72 57 78 69V84" fill="none" stroke="#62cbe1" stroke-width="6"/>
+                <path d="M68 79 78 93 88 79Z" fill="#62cbe1"/>
+              </svg>
+              <b>채널링</b>가루층 안의 특정 통로로 물이 몰려요.
+            </div>
+          </figure>
+          <p>
+            V60과 칼리타 웨이브를 각각 전용 필터로 내리면 드리퍼까지
+            달라져요. 이때의 시간과 맛은 <strong>드리퍼와 필터 조합</strong>의
+            차이로 기록하세요.
+          </p>
+          <h2>두 잔의 맛을 컵노트에 남기기</h2>
+          <p>
+            두 잔을 비슷한 온도에서 번갈아 마셔 보세요. 어느 쪽이 더 달게
+            느껴지나요? 산미와 입안에서 느낀 무게감, 삼킨 뒤 남는 떫은
+            느낌도 비교해요.
+          </p>
+          <p>
+            한 잔씩 <strong>추출 조건 더 적기</strong>를 열어 필터 이름과
+            린싱 여부를 적어요. ‘추출 시간’에는 첫 물부터 잰 전체 시간을,
+            ‘그 밖의 조건’에는 마지막 주입 후 배수 시간을 남기세요.
+          </p>
+          <p><a href="#my-recipes/notes/new"><u>컵노트 쓰기 →</u></a></p>
+          <details class="guide-sources">
+            <summary>물의 흐름과 채널링 참고 자료</summary>
+            <ul>
+              <li><a href="https://coffeeadastra.com/2021/03/04/the-four-rules-of-optimal-coffee-percolation/">조너선 가녜 · 바이패스와 필터 막힘</a></li>
+              <li><a href="https://coffeeadastra.com/2019/10/04/extraction-uniformity-and-channeling/">조너선 가녜 · 추출 균일도와 채널링</a></li>
             </ul>
           </details>
         </article>

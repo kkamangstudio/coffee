@@ -254,6 +254,7 @@ const cupNotes = (() => {
                 <div class="ntPair">${inp("grams", "예) 20")}${inp("water", "예) 300")}${inp("temperature", "예) 93")}${inp("duration", "분:초")}</div>
                 ${inp("pours", "예) 0:00 50g / 0:45 70g")}
                 ${area("extra", "어시스트, 가수량, 얼음량, 물 빠짐 등")}
+                <a class="ntLink" href="#guide/filter-flow" target="_blank" rel="noopener">필터별 물 빠짐 비교 방법 보기 (새 탭)</a>
               </div>
             </details>
             <p class="ntHint">기억나는 것만 남기세요. 기준 레시피를 골라도 실제 추출 조건은 직접 적은 값만 저장해요.</p>
