@@ -46,6 +46,10 @@ const equipmentLibrary = (() => {
       "와블리스 · HG10a",
       "https://wabliss.co.kr/product/detail.html?cate_no=1&display_group=4&product_no=59",
     ],
+    assembly: ["와블리스 · HG10a 조립 순서와 부품 사진", "https://m.blog.naver.com/wabliss/224379567904"],
+    mills: ["와블리스 · 그라인더 제품 목록", "https://www.wabliss.co.kr/product/list.html?cate_no=24"],
+    burrs: ["Perfect Daily Grind · 분쇄날 구조", "https://perfectdailygrind.com/2020/05/conical-vs-flat-burr-coffee-grinders-difference/"],
+    heat: ["Perfect Daily Grind · 드리퍼 재질과 열", "https://perfectdailygrind.com/2020/11/how-does-your-dripper-material-affect-your-pour-over-coffee/"],
     click: [
       "와블리스 · 다이얼 눈금",
       graph + "20260619/d9a8835b9e7e9ae00e3533073a6bf8a4.jpg",
@@ -1154,6 +1158,7 @@ ${field("paper", "호환 필터 전체", [
 <div class="split"><section class="panel" id="gear-pairing">${pairing(b)}</section>
 <section class="panel">${heading("HOW TO USE", "사용 순서")}<ol class="steps">${b.steps.map(([title, desc], j) => "<li><b>" + title + "</b><p>" + desc + "</p></li>").join("")}</ol></section></div>
 <aside><b>기억해 두세요</b><p>${b.tip}</p></aside>
+${b.id === "mill" ? '<div class="links"><a href="#equipment/basics/hg10a">분해 후 재조립과 와셔 방향 →</a><a href="#equipment/basics/grinders">그라인더 종류 비교 →</a></div>' : b.paper ? '<div class="links"><a href="#equipment/basics/preheat">드리퍼 예열과 필터 린싱 →</a></div>' : ""}
 ${recipeLibrary.related(detailsHref(b.id))}
 ${b.related.length ? '<section class="sheet">' + heading("RELATED EQUIPMENT", "함께 쓰는 장비") + shortcuts(b.related) + "</section>" : ""}
 <section class="sheet">${heading("REFERENCES", b.id === "pot" ? "제품 정보 출처" : "공식 제품 정보와 참고 자료")}${sources(b.refs)}</section></article>`;
@@ -1233,6 +1238,70 @@ ${sources(f.refs)}`;
     }
     update();
   }
+  const guideTopics = [
+    {
+      id: "grinders",
+      title: "전동 그라인더도 코니컬 버를 쓰나요?",
+      summary: "그라인더 종류 · 수동과 전동, 코니컬 버와 플랫 버",
+      body: `<p>네. ‘전동’은 모터가 분쇄날을 돌린다는 뜻이고, ‘코니컬’은 분쇄날의 모양을 가리킵니다. 제품 설명에서 두 가지를 따로 읽어 보세요.</p>
+<div class="split">
+<section class="panel"><span class="kicker">구동 방식</span><h3>무엇으로 돌리나요?</h3>
+<p><b>수동</b> · 손잡이를 직접 돌립니다. 핸드밀이라고도 합니다.</p>
+<p><b>전동</b> · 모터가 분쇄날을 돌립니다.</p></section>
+<section class="panel"><span class="kicker">분쇄날의 형태</span><h3>버는 어떻게 생겼나요?</h3>
+<p><b>코니컬 버</b> · 원뿔 모양의 안쪽 날과 이를 감싸는 바깥 날 사이에서 원두를 갑니다.</p>
+<p><b>플랫 버</b> · 서로 마주 보는 납작한 고리 모양의 날 두 개 사이에서 원두를 갑니다.</p></section></div>
+<dl class="facts"><div><dt>HG10a</dt><dd>수동 · 코니컬 버</dd></div><div><dt>CG018</dt><dd>전동 · 코니컬 버</dd></div><div><dt>SF64s</dt><dd>전동 · 플랫 버</dd></div></dl>
+<p>와블리스의 세 모델을 보면 HG10a와 CG018은 돌리는 방식이 다르고, CG018과 SF64s는 분쇄날의 형태가 다릅니다.</p>`,
+      links: [["equipment/hg10a", "HG10a 사용법"], ["guide/grinder", "분쇄도 고르기"]],
+      refs: ["mills", "burrs", "assembly"],
+    },
+    {
+      id: "hg10a",
+      title: "HG10a 와셔는 어느 쪽을 향하나요?",
+      summary: "분해 후 재조립 순서와 영점 확인",
+      body: `<p>손잡이가 위, 분쇄도 조절 다이얼이 아래로 오게 놓으세요. <strong>두 와셔 모두 튀어나온 면이 바로 옆 베어링을 향합니다.</strong> 위쪽 와셔는 아래로, 아래쪽 와셔는 위로 향합니다.</p>
+<div class="split">
+<figure class="washer-map"><svg viewBox="0 0 304 282" role="img" aria-label="손잡이에서 아래로 위쪽 와셔, 위쪽 베어링, 본체, 아래쪽 베어링, 아래쪽 와셔 순서. 위아래 와셔의 돌출면은 모두 본체 쪽 베어링을 향합니다.">
+<rect x="76" y="14" width="10" height="250" rx="4" fill="var(--line)"/>
+<g fill="var(--terr)"><path d="M44 38h74v8H96v6H66v-6H44zM44 244h74v-8H96v-6H66v6H44z"/></g>
+<g fill="var(--sub)"><rect x="38" y="72" width="86" height="16" rx="5"/><rect x="38" y="194" width="86" height="16" rx="5"/></g>
+<rect x="24" y="104" width="114" height="74" rx="12" fill="var(--card)" stroke="var(--sub)"/>
+<g stroke="var(--terr)" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M53 53v12m-5-5 5 5 5-5M53 229v-12m-5 5 5-5 5 5"/></g>
+<path d="M129 42h27M129 80h27M129 202h27M129 240h27" stroke="var(--sub)" stroke-dasharray="3 3"/>
+<g font-size="15" fill="var(--ink)"><text x="81" y="146" text-anchor="middle" font-weight="bold">본체</text><text x="166" y="85">위쪽 베어링</text><text x="166" y="207">아래쪽 베어링</text>
+<g fill="var(--terr)" font-weight="bold"><text x="166" y="47">위쪽 와셔 ↓</text><text x="166" y="245">아래쪽 와셔 ↑</text></g>
+<g font-size="13" fill="var(--sub)"><text x="166" y="17">손잡이 쪽</text><text x="166" y="274">스프링·분쇄날 쪽</text></g></g></svg>
+<figcaption class="small">와셔의 방향을 보여 주는 개념도입니다.</figcaption></figure>
+<ol class="steps">
+<li><b>위쪽 와셔와 베어링 끼우기</b><p>중심축에 위쪽 와셔를 먼저 끼우고 위쪽 베어링을 끼웁니다. 돌출면이 베어링에 닿는지 보고 축을 본체에 넣습니다.</p></li>
+<li><b>분쇄날까지 순서대로 끼우기</b><p>본체 아래로 나온 축에 아래쪽 베어링 → 아래쪽 와셔 → 스프링 → 원뿔형 분쇄날 순으로 끼웁니다.</p></li>
+<li><b>핀 세 곳 확인하기</b><p>보조링에 분쇄도 조절 손잡이를 끼웁니다. 조절 손잡이의 세 곳에 작은 볼 모양 핀이 각각 있는지 확인하세요.</p></li>
+<li><b>영점을 찾고 다시 열기</b><p>손잡이 쪽 축을 잡고 다이얼을 가볍게 닫습니다. 멈추면 더 조이지 마세요. 이 영점에서 굵어지는 방향으로 열며 원하는 클릭 수를 셉니다.</p></li></ol></div>
+<p>와블리스는 조립 후 다이얼을 약 한 바퀴 반 풀어 보라고 안내합니다. HG10a는 한 바퀴가 48클릭이므로 한 바퀴 반은 72클릭입니다. 원두를 넣기 전에 사용할 레시피에 맞게 조절하세요.</p>`,
+      links: [["equipment/hg10a", "HG10a 다이얼과 눈금 보기"], ["guide/grinder", "분쇄도 조절법"]],
+      refs: ["assembly", "click", "zero"],
+    },
+    {
+      id: "preheat",
+      title: "필터를 헹구면 드리퍼 예열도 될까요?",
+      summary: "드리퍼의 재질과 무게, 린싱 전후 비교",
+      body: `<p>뜨거운 물로 빈 종이필터를 헹구는 <strong>린싱</strong>은 종이 냄새를 줄이고 드리퍼와 서버를 데우는 데 도움이 됩니다. 예열의 목적은 추출을 시작할 때 차가운 기구에 빼앗기는 열을 줄이는 것입니다.</p>
+<div class="split">
+<section class="panel"><h3>재질이 같아도 다릅니다</h3><p>같은 재질에 시작 온도가 같다면 무거운 드리퍼를 데우는 데 더 많은 열이 필요합니다. 같은 드리퍼도 처음에 차가울수록 목표 온도까지 데우는 데 필요한 열이 늘어납니다.</p><p>무게가 같아도 재질에 따라 필요한 열량이 달라집니다. 추출 중 열이 빠져나가는 정도는 두께, 단열과 주변 온도에도 영향을 받습니다.</p></section>
+<section class="panel"><h3>레시피의 준비 순서를 따라가세요</h3><p><b>헹굴 때</b> · 종이 전체에 가늘게 물을 붓습니다. 웨이브 필터는 한 주름에 물줄기를 오래 대지 마세요. 물이 빠지면 서버를 비우고 원두를 담은 뒤 저울을 0g으로 맞춥니다.</p><p><b>마른 필터를 쓸 때</b> · 레시피가 마른 종이로 시작한다면 린싱을 생략합니다. 따로 예열한다면 기구를 먼저 데우고 물을 비운 뒤 물기를 닦고 필터를 끼웁니다.</p></section></div>
+<aside><b>두 잔 비교하기</b><p>원두, 분쇄도, 드리퍼와 필터를 같게 두고 물 온도와 양, 붓는 속도를 맞춥니다. 한 잔만 린싱하면 드리퍼의 시작 온도도 달라질 수 있습니다. 두 잔의 배수 시간과 맛을 비교할 때는 예열 여부까지 기록하세요. 린싱이나 종이 색만으로 배수 속도를 예측하기는 어렵습니다.</p></aside>`,
+      links: [["guide/filter", "필터 끼우고 헹구기"], ["recipe/yang-wave", "마른 필터를 쓰는 레시피"], ["guide/filter-flow", "필터별 물 빠짐 비교"]],
+      refs: ["heat", "rinse"],
+    },
+  ];
+  const topicRoute = (id) => "equipment/basics/" + id;
+  function guideTopic({ id, title, summary, body, links, refs }) {
+    return `<details data-topic="${id}"><summary>${title}<small>${summary}</small></summary>
+<div class="topic-content">${body}
+<div class="links">${links.map(([route, text]) => `<a href="#${route}">${text} →</a>`).join("")}</div>
+${sources(refs)}</div></details>`;
+  }
   function guide() {
     return (
       mast("equipment/basics") +
@@ -1259,6 +1328,8 @@ ${sources(f.refs)}`;
           );
         })
         .join("")}</div>
+<section class="sheet equipment-topics">${heading("EQUIPMENT BASICS", "그라인더와 드리퍼 사용법")}
+${guideTopics.map(guideTopic).join("")}</section>
 <section class="sheet">${heading("QUICK GUIDE", "처음 쓰기 전에 자주 묻는 질문")}
 ${[
   [
@@ -1338,14 +1409,26 @@ ${[
       href: "#equipment/basics",
       title: "장비 상식",
       summary: "필터의 모양과 사용법, 장비별 자주 묻는 질문",
-      keywords: basics.content.querySelector("article").textContent,
+      keywords: Array.from(
+        basics.content.querySelectorAll("article > :not(.equipment-topics)"),
+        (el) => el.textContent,
+      ).join(" "),
     },
   );
+  for (const { id, title, summary } of guideTopics) {
+    searchEntries.push({
+      href: "#" + topicRoute(id),
+      title,
+      summary: "장비 상식 · " + summary,
+      keywords: basics.content.querySelector(`[data-topic="${id}"]`).textContent,
+    });
+  }
   function open(route, moveFocus) {
     const [section, page, id, preset] = route.split("/");
     const b = items.find((o) => route === "equipment/" + routes[o.id]);
     const listing = route === "equipment";
-    const school = route === "equipment/basics";
+    const topic = guideTopics.find((item) => route === topicRoute(item.id));
+    const school = route === "equipment/basics" || Boolean(topic);
     const matching = section === "equipment" && page === "match";
     root.hidden = !(listing || school || matching || b);
     if (root.hidden) {
@@ -1356,6 +1439,16 @@ ${[
     else if (school) main.replaceChildren(basics.content.cloneNode(true));
     else if (matching) match(id, preset);
     else catalog();
+    if (topic) {
+      const row = main.querySelector(`[data-topic="${topic.id}"]`);
+      row.open = true;
+      document.title = topic.title + " · 까망커피";
+      if (moveFocus) row.querySelector("summary").focus({ preventScroll: true });
+      requestAnimationFrame(() => {
+        if (row.isConnected) window.scrollTo(0, window.scrollY + row.getBoundingClientRect().top - 18);
+      });
+      return true;
+    }
     const heading = main.querySelector("h1");
     document.title =
       (b

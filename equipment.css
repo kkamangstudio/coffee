@@ -338,6 +338,48 @@
   .sheet details p {
     margin-top: 0;
   }
+  .equipment-topics summary small {
+    display: block;
+    margin: 3px 0 0 19px;
+    font-weight: 400;
+  }
+  .topic-content {
+    max-width: 940px;
+    margin: 8px auto 22px;
+  }
+  .topic-content .split {
+    margin: 20px 0;
+    align-items: center;
+  }
+  .topic-content .panel {
+    align-self: stretch;
+    padding: 20px;
+  }
+  .sheet .topic-content .panel p {
+    margin-top: 10px;
+  }
+  .sheet .topic-content > p {
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .topic-content .facts {
+    margin: 16px 0;
+  }
+  .topic-content .links:last-child {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .washer-map {
+    background: var(--inset);
+    border-radius: 14px;
+    padding: 14px 6px;
+    text-align: center;
+  }
+  .washer-map svg {
+    display: block;
+    width: min(100%, 330px);
+    margin: 0 auto 8px;
+  }
   .links {
     margin-top: 18px;
   }
