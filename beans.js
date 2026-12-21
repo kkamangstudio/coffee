@@ -601,6 +601,86 @@ ${[194, 235, 263, 291].map((y, j) => '<circle cx="83" cy="' + y + '" r="11" fill
       "로스터가 맛보고 떠올린 향과 맛입니다. 이 봉투에서는 레몬의 산뜻함과 재스민의 꽃향을 가리킵니다. 실제 첨가 여부는 원재료와 가향 표시에서 확인합니다.",
     ],
   ];
+  const topics = [
+    {
+      id: "grades",
+      title: "G2와 AA, 어느 쪽이 더 좋을까요?",
+      summary: "커피 종류와 나라별 생두 등급",
+      intro: "나라마다 등급 기준이 달라 두 표기만으로는 맛의 우열을 가리기 어렵습니다. 예가체프 G2에서 G2는 에티오피아의 등급이고, 케냐 AA는 주로 알의 크기를 알려 줍니다.",
+      rows: [
+        ["에티오피아", "<strong>G1 · G2</strong> 생두의 결점 등 외관 평가와 커피를 내려 맛보는 평가를 함께 반영합니다."],
+        ["케냐", "<strong>AA · AB</strong> 체로 크기를 나눕니다. 대체로 AA가 AB보다 큽니다."],
+        ["콜롬비아", "<strong>Excelso · Supremo</strong> 수출 규격인 엑셀소 안에서 수프리모는 큰 알을 선별한 표기입니다."],
+        ["과테말라", "<strong>SHB · HB</strong> 재배 고도를 기준으로 구분하며 SHB가 더 높은 곳에서 자랍니다."],
+      ],
+      note: "아라비카와 로부스타는 커피나무의 종류입니다. 아라비카에서는 다양한 과일 향과 꽃향을, 로부스타가 섞인 블렌드에서는 묵직함과 쌉쌀함을 살펴보세요. 좋아하는 맛을 고를 때는 등급 옆의 배전과 향미도 함께 읽어 보세요.",
+      examples: [["bean/yirgacheffe-g2", "예가체프 G2의 향미 보기"]],
+      sources: [
+        ["https://www.aboutcoffee.org/beans/varieties/", "미국커피협회 · 커피의 종류"],
+        ["https://balzacbrothers.com/pages/coffee-grades", "Balzac Brothers · 나라별 등급"],
+      ],
+    },
+    {
+      id: "processing",
+      title: "과일 향이 나면 과일을 넣었을까요?",
+      summary: "무산소 발효, 코퍼먼트와 가향, 실버스킨",
+      intro: "‘복숭아’가 향미 칸에 있다면 복숭아를 떠올리는 맛과 향을 뜻합니다. 실제로 무엇을 넣었는지 궁금하다면 원재료와 가공 설명에서 재료와 넣은 시점을 찾아보세요.",
+      rows: [
+        ["무산소 발효", "산소가 제한된 환경에서 발효합니다. ‘무산소 허니’처럼 발효 환경과 점액질을 남겨 말리는 방식을 함께 적기도 합니다."],
+        ["코퍼먼트", "발효할 때 과일이나 과즙 같은 재료를 커피와 함께 쓰는 경우입니다. 어떤 재료를 썼는지 생산자의 설명을 확인하세요."],
+        ["플레이버드", "향을 더한 가향 커피입니다. 볶은 뒤 향을 입히는 방식 등이 있고, 판매처마다 용어의 범위가 다를 수 있습니다."],
+        ["써멀 쇼크", "뜨거운 물과 찬물을 차례로 쓰는 등 온도를 급격히 바꾸는 처리입니다. 발효법과 함께 표기할 수 있습니다."],
+      ],
+      note: "원두 가운데 홈에 밝은 막이 보이나요? 씨앗을 감싸던 얇은 실버스킨이 남은 모습일 수 있습니다. 볶을 때 떨어져 나온 가벼운 조각은 체프라고 부릅니다.",
+      examples: [["bean/christmas-gift", "선물 블렌드의 무산소 허니 보기"], ["bean/pina-colada", "피나 콜라다의 가공법과 향미 보기"]],
+      sources: [
+        ["https://perfectdailygrind.com/2024/10/why-infused-co-fermented-coffees-are-different/", "Perfect Daily Grind · 발효와 가향"],
+        ["https://www.roeststaette.com/en/thermal-shock-process/", "Röststätte · 써멀 쇼크"],
+        ["https://perfectdailygrind.com/2019/02/what-is-a-coffee-bean-the-anatomy-of-the-coffee-cherry/", "Perfect Daily Grind · 실버스킨과 체프"],
+      ],
+    },
+    {
+      id: "decaf",
+      title: "디카페인에도 워시드가 적히는 이유는?",
+      summary: "EA·슈가케인, 마운틴 워터와 CO₂ 공정",
+      intro: "워시드와 디카페인은 서로 다른 단계를 설명합니다. ‘워시드’는 커피 열매에서 과육과 점액질을 제거해 말리는 방식입니다. 이후 생두를 볶기 전에 카페인을 줄이는 공정을 거칩니다.",
+      rows: [
+        ["EA", "에틸아세테이트로 카페인을 빼냅니다. 슈가케인은 사탕수수에서 얻은 EA를 쓴다는 표시입니다. EA라고만 적혀 있으면 원료까지 알기는 어렵습니다."],
+        ["마운틴 워터", "물에 녹아 나온 카페인을 탄소 필터로 걸러내는 방식입니다."],
+        ["CO₂", "높은 압력에서 이산화탄소에 카페인을 녹여 생두에서 분리합니다."],
+      ],
+      note: "디카페인 원두는 가공의 영향으로 같은 배전에서도 겉이 더 짙어 보일 수 있습니다. 추출 온도를 고를 때는 봉투에 적힌 배전을 먼저 확인하세요.",
+      examples: [["bean/brazil-decaf", "브라질의 EA 표기 보기"], ["bean/colombia-decaf", "콜롬비아의 슈가케인 표기 보기"]],
+      sources: [
+        ["https://perfectdailygrind.com/2022/11/how-is-decaf-coffee-made/", "Perfect Daily Grind · 디카페인 공정"],
+        ["https://www.swisswater.com/blogs/sw/optimizing-the-roast-of-decaffeinated-coffee", "Swiss Water · 디카페인과 원두 색"],
+      ],
+    },
+    {
+      id: "storage",
+      title: "언제부터 마시고 어떻게 보관할까요?",
+      summary: "디게싱과 원두 보관, 소분 냉동",
+      intro: "볶은 원두에서 이산화탄소가 빠져나가는 과정을 디게싱이라고 합니다. 봉투에 권장 음용 시기가 있다면 그때부터 맛보세요. 날짜를 달리해 보면 내 입맛에 맞는 시점을 찾기 쉽습니다.",
+      rows: [
+        ["날짜별 비교", "예를 들어 로스팅 후 5일째 첫 잔을 내리고 7일, 10일째 같은 양과 분쇄도, 물 온도로 내려 보세요. 향과 단맛, 식은 뒤의 여운을 비교합니다."],
+        ["뜸들이기", "첫 물을 부을 때 가스가 빠져나오며 가루가 부풉니다. 배전과 분쇄도에 따라서도 달라지므로 뜸이 작으면 로스팅 날짜와 한 잔의 향도 함께 살펴보세요."],
+        ["실온 보관", "햇빛과 열, 습기를 피해 서늘한 실온에 밀폐해 둡니다. 홀빈은 마실 만큼만 꺼내 추출 직전에 갈아 주세요."],
+        ["냉동 보관", "한 잔씩 나눠 공기가 들어가지 않게 밀봉하고 날짜를 써서 냉동하세요. 큰 봉투를 매번 열면 남은 원두에 습기가 맺힐 수 있어요."],
+      ],
+      note: "한 봉투에 100g이 있고 한 번에 20g씩 쓴다면, 이번 주에 마실 두 잔 분량 40g을 남기고 나머지 60g은 20g씩 세 봉으로 나눌 수 있습니다.",
+      examples: [["guide/technique", "뜸들이는 순서 보기"], ["my-recipes/notes/new", "날짜별 컵노트 쓰기"]],
+      sources: [
+        ["https://sca.coffee/sca-news/coffee-decoded-9-fresh-coffee", "스페셜티커피협회 · 디게싱과 신선도"],
+        ["https://www.aboutcoffee.org/beans/storage-and-shelf-life/", "미국커피협회 · 보관 방법"],
+      ],
+    },
+  ];
+  function topicRow({ id, title, summary, intro, rows, note, examples, sources }, i) {
+    return `<details data-topic="${id}"><summary><em>0${i + 1}</em><strong>${title}<small>${summary}</small></strong></summary>
+<div class="topic-body"><p>${intro}</p>${facts(rows)}<p>${note}</p>
+<div class="links">${examples.map(([route, label]) => `<a href="#${route}">${label} →</a>`).join("")}</div>
+<div class="links small">참고 자료 ${sources.map(([url, label]) => link(url, label)).join("")}</div></div></details>`;
+  }
   function school() {
     return (
       mast(true) +
@@ -641,6 +721,8 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
 <p>왼쪽은 밝게, 오른쪽은 짙게 볶은 원두입니다. 밝은 쪽은 산뜻한 산미가, 짙은 쪽은 볶은 향과 쌉쌀함이 두드러지는 경향이 있습니다.</p>
 <details><summary>왜 모든 원두에 숫자가 없나요?</summary><p>다섯 구간에 각각 20개 눈금을 배정한 비교용 표시입니다. 판매처가 ‘미디엄’만 공개하면 41–60 구간에 해당한다는 것까지만 표시합니다. 별도로 측정한 색도 수치는 측정 기준과 함께 원래 값으로 적습니다.</p></details>
 <details><summary>원두에 번들거리는 기름도 맛일까요?</summary><p>기름이 표면에 드러난 모습은 오일링이라고 부릅니다. 진하게 볶은 원두에서 흔히 볼 수 있습니다. 사진이나 판매사 설명으로 확인되면 외관에 적고, 커피를 마실 때 입안에 남는 기름진 촉감은 질감에 적습니다.</p></details></section>
+<section class="sheet bean-questions">${section("BEAN QUESTIONS", "원두를 고를 때부터 보관할 때까지")}
+<div class="panel lesson bean-topics">${topics.map(topicRow).join("")}</div></section>
 <section class="sheet">${section("FIND YOUR COFFEE", "좋아하는 맛으로 찾아보기")}
 <div class="guidegrid">${[
         [
@@ -713,8 +795,19 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
     href: "#guide/beans/basics",
     title: "원두 상식",
     summary: "원두 봉투 읽는 법과 산미, 향미, 바디감, 배전도 안내",
-    keywords: basics.content.querySelector("article").textContent,
+    keywords: Array.from(
+      basics.content.querySelectorAll("article > :not(.bean-questions)"),
+      (el) => el.textContent,
+    ).join(" "),
   });
+  for (const { id, title, summary } of topics) {
+    searchEntries.push({
+      href: "#guide/beans/basics/" + id,
+      title,
+      summary: "원두 상식 · " + summary,
+      keywords: basics.content.querySelector(`[data-topic="${id}"]`).textContent,
+    });
+  }
   let lastScroll = 0;
   main.addEventListener("click", (event) => {
     if (event.target.closest(".tile")) lastScroll = window.scrollY;
@@ -722,7 +815,8 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
   function open(route, moveFocus) {
     const bean = beans.find((b) => route === "bean/" + b.id);
     const listing = route === "guide/beans";
-    const guide = route === "guide/beans/basics";
+    const topic = topics.find(({ id }) => route === "guide/beans/basics/" + id);
+    const guide = route === "guide/beans/basics" || Boolean(topic);
     root.hidden = !(bean || listing || guide);
     if (root.hidden) {
       lastScroll = 0;
@@ -731,6 +825,16 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
     if (bean) detail(bean);
     else if (guide) main.replaceChildren(basics.content.cloneNode(true));
     else catalogue();
+    if (topic) {
+      const row = main.querySelector(`[data-topic="${topic.id}"]`);
+      row.open = true;
+      document.title = topic.title + " · 까망커피";
+      if (moveFocus) row.querySelector("summary").focus({ preventScroll: true });
+      requestAnimationFrame(() => {
+        if (row.isConnected) window.scrollTo(0, window.scrollY + row.getBoundingClientRect().top - 18);
+      });
+      return true;
+    }
     const heading = main.querySelector("h1");
     document.title =
       (guide ? "원두 상식" : heading.textContent) + " · 까망커피";

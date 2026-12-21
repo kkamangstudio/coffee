@@ -56,6 +56,13 @@
 
 [원두 상식](https://kkamangstudio.github.io/coffee/#guide/beans/basics)과 아래 6종을 공개합니다. 목록, 원두 전용 검색, 전체 검색은 `beans.js`의 공개 목록을 사용합니다. 구매처에는 공식몰 상품과 브랜드가 공식 채널에서 연결한 스토어만 표시합니다. 스토어 홈 링크와 개별 상품의 판매 상태는 구분합니다.
 
+원두 상식의 다음 네 항목은 전체 검색과 상세 링크에서 해당 설명을 펼쳐 보여 줍니다.
+
+- [커피 종류와 나라별 생두 등급](https://kkamangstudio.github.io/coffee/#guide/beans/basics/grades)
+- [가공법과 향미, 실버스킨](https://kkamangstudio.github.io/coffee/#guide/beans/basics/processing)
+- [디카페인 공정과 배전 색](https://kkamangstudio.github.io/coffee/#guide/beans/basics/decaf)
+- [디게싱과 원두 보관](https://kkamangstudio.github.io/coffee/#guide/beans/basics/storage)
+
 판매처가 6칸으로 표시한 산미·고소함·바디감은 원래 값과 100 눈금 환산값을 함께 표시합니다. 배전은 판매처의 구간 표기를 따르며, 원두와 분쇄 그림은 안내용입니다.
 
 [원두 도감](https://kkamangstudio.github.io/coffee/#guide/beans)과 검색에서 각 상품의 산지·품종·가공·배전·판매처 향미, 원두 정보 출처, 공식 구매처를 찾을 수 있습니다. 조합별 첫 추출 설정은 추출 가이드에서 안내합니다. 판매 상태를 표시할 때는 확인한 날짜를 함께 실습니다.

@@ -782,6 +782,45 @@
     color: var(--ink);
     font-size: 16px;
   }
+  .bean-topics {
+    padding: 10px clamp(16px, 4vw, 40px);
+  }
+  .bean-topics summary em {
+    flex-shrink: 0;
+  }
+  .bean-topics details:first-child {
+    border-top: 0;
+  }
+  .bean-topics summary small {
+    display: block;
+    margin-top: 3px;
+    font-weight: 400;
+  }
+  .topic-body {
+    max-width: 820px;
+    margin: 0 auto 18px;
+  }
+  .bean-topics .topic-body p {
+    margin: 12px 0;
+  }
+  .topic-body .facts {
+    background: var(--inset);
+    border-radius: 12px;
+    padding: 2px 16px;
+  }
+  .topic-body .facts div:last-child {
+    border: 0;
+  }
+  @media (max-width: 420px) {
+    .topic-body .facts div {
+      display: block;
+    }
+    .topic-body dt {
+      margin-bottom: 4px;
+      font-weight: 700;
+      color: var(--terr);
+    }
+  }
   .guidegrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
