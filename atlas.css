@@ -1,0 +1,591 @@
+#landing .atlas {
+  --sea: light-dark(#f9efd9, #213637);
+  --land: light-dark(#c3b898, #746d58);
+  --borders: light-dark(#f2e6c9, #393d35);
+  --rule: light-dark(#bdad8a, #70837e);
+  --green: light-dark(#276550, #8dbea0);
+  --equator: light-dark(#b57846, #d9a070);
+  --selected: light-dark(#a04220, #efa775);
+  --tint: light-dark(#eedec2, #40372d);
+  --edge: light-dark(#8f6d44, #dfcca7);
+  .intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 30px 0 22px;
+  }
+  .intro h1 {
+    text-align: left;
+    font:
+      900 clamp(30px, 3.6vw, 44px) / 1.22 AppleMyungjo,
+      Batang,
+      serif;
+    letter-spacing: -0.07em;
+    margin: 7px 0 0;
+  }
+  .atlasLabel {
+    font: bold 12px Georgia;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .atlasLabel:before {
+    content: "";
+    height: 1px;
+    width: 27px;
+    background: currentColor;
+  }
+  form {
+    max-width: 350px;
+    height: 50px;
+  }
+  form button {
+    width: 39px;
+    height: 37px;
+  }
+  .atlasFrame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 338px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 21px #693e1808;
+    overflow: hidden;
+    background: var(--card);
+  }
+  .sea {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 50% 52%, var(--sea) 46%, transparent 120%),
+      linear-gradient(25deg, #bc8e5836, #ae9b672b), var(--sea);
+    border-right: 1px solid var(--line);
+    min-height: 476px;
+    overflow: hidden;
+  }
+  .sea:after {
+    content: "";
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .viewport {
+    position: absolute;
+    inset: 63px 0 32px;
+  }
+  .planet,
+  .guides {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    overflow: visible;
+  }
+  .guides {
+    pointer-events: none;
+  }
+  .land {
+    fill: var(--land);
+    stroke: var(--borders);
+    stroke-width: 0.75;
+    fill-rule: evenodd;
+    stroke-linejoin: round;
+  }
+
+  .grid {
+    stroke: var(--rule);
+    fill: none;
+    stroke-width: 0.6;
+    opacity: 0.45;
+  }
+  .origin.in {
+    fill: var(--green);
+    cursor: pointer;
+  }
+  .origin.in.current,
+  .origin.in:hover {
+    fill: var(--selected);
+  }
+  .zones {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    z-index: 3;
+    gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    padding: 3px;
+  }
+  .zones button,
+  .region button {
+    padding: 7px 14px;
+    min-height: 34px;
+    border-radius: 32px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sub);
+  }
+  button[aria-pressed="true"] {
+    background: var(--rich);
+    color: var(--invert);
+  }
+  .zones button:hover:not([aria-pressed="true"]),
+  .region button:hover:not([aria-pressed="true"]) {
+    background: var(--tint);
+  }
+  .rose {
+    width: 56px;
+    height: auto;
+    fill: none;
+    position: absolute;
+    right: 22px;
+    top: 15px;
+    color: var(--edge);
+    pointer-events: none;
+  }
+  .legend,
+  .credit {
+    display: flex;
+    position: absolute;
+    bottom: 13px;
+    align-items: center;
+    color: var(--edge);
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .legend {
+    left: 20px;
+    gap: 7px;
+  }
+  .legend i {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: var(--green);
+  }
+  .legend s {
+    width: 20px;
+    border-top: 2px dashed var(--equator);
+    margin-left: 11px;
+  }
+  .product i {
+    font: 22px Georgia;
+  }
+  .credit {
+    right: 18px;
+    font: 12px Georgia;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    background: var(--card);
+    font-size: 14px;
+    font-weight: 700;
+    gap: 8px;
+    color: var(--ink);
+    padding: 6px 7px 6px 12px;
+    border: 1px solid var(--edge);
+    border-radius: 22px;
+    box-shadow: 0 3px 6px #3b25141a;
+    z-index: 1;
+  }
+  .pin:before {
+    position: absolute;
+    content: "";
+    inset: -6px -2px;
+  }
+  .pin:hover,
+  .pin[aria-pressed="true"] {
+    background: var(--rich);
+    border-color: var(--rich);
+    color: var(--invert);
+  }
+  .pin b {
+    background: var(--green);
+    color: var(--invert);
+    border-radius: 50%;
+    font: 700 13px/22px Georgia;
+    min-width: 22px;
+  }
+  .pin:hover b,
+  .pin[aria-pressed="true"] b {
+    background: var(--card);
+    color: var(--rich);
+  }
+  #atlas-results {
+    padding: 25px 24px 21px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  #atlas-results header {
+    border: 0;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  #atlas-results h2 {
+    font:
+      800 24px/1.32 -apple-system,
+      sans-serif;
+    letter-spacing: -0.055em;
+  }
+  #atlas-results header span {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hintLine {
+    color: var(--sub);
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .country,
+  .product {
+    width: 100%;
+    text-align: left;
+    gap: 13px;
+    justify-content: flex-start;
+    min-height: 76px;
+    padding: 11px 0;
+  }
+  .country + .country,
+  .product + .product {
+    border-top: 1px solid var(--line);
+  }
+  .country:hover,
+  .product:hover,
+  .back:hover,
+  .all:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .country svg {
+    width: 38px;
+    height: 38px;
+    margin: 0 4px;
+    fill: var(--green);
+    stroke: none;
+  }
+  .country span,
+  .product span {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .country strong,
+  .product strong {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  .country small,
+  .product small,
+  .region {
+    font-size: 13px;
+    color: var(--sub);
+  }
+  .country b,
+  .product i {
+    font-size: 14px;
+    margin-left: auto;
+    color: var(--rich);
+    white-space: nowrap;
+    font-weight: 700;
+    font-style: normal;
+  }
+  .country i {
+    font: 22px Georgia;
+    color: var(--sub);
+  }
+  .countryList {
+    margin: 4px 0 15px;
+  }
+  .all {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .back {
+    align-self: flex-start;
+    min-height: 30px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--sub);
+  }
+  .product img {
+    width: 66px;
+    height: 53px;
+    border-radius: 9px;
+    object-fit: cover;
+    flex: none;
+  }
+  .product strong {
+    font-size: 16px;
+  }
+  .region {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  .region button {
+    background: var(--paper);
+    padding: 5px 11px;
+    min-height: 31px;
+    font-size: 13px;
+  }
+  .region button[aria-pressed="true"] {
+    background: var(--rich);
+  }
+  .bigpic {
+    height: 114px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 12px;
+    margin: 3px 0 10px;
+  }
+  dl {
+    margin: 0 0 14px;
+    font-size: 14px;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 4px;
+    padding: 7px 0;
+  }
+  dt {
+    color: var(--sub);
+  }
+  dd {
+    margin: 0;
+  }
+  dd button {
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    display: inline-block;
+    color: var(--accent);
+    margin: 0 6px 0 0;
+  }
+  .cta {
+    background: var(--rich);
+    color: var(--invert);
+    text-align: center;
+    border-radius: 10px;
+    padding: 12px 10px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: auto;
+  }
+  .upMap {
+    display: none;
+  }
+  @media (max-width: 1100px) {
+    .atlasFrame {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+    #atlas-results {
+      padding: 19px 17px;
+    }
+    .zones {
+      left: 14px;
+    }
+    .zones button {
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .rose {
+      right: 10px;
+      width: 46px;
+    }
+    .pin {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 905px) {
+    button.upMap {
+      display: flex;
+      position: absolute;
+      top: 17px;
+      right: 17px;
+      min-height: 30px;
+      color: var(--sub);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    #atlas-results {
+      position: relative;
+    }
+    .atlasFrame {
+      grid-template-columns: 1fr;
+    }
+    .sea {
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      min-height: 0;
+      height: clamp(340px, 54vw, 450px);
+    }
+    .countryList {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 28px;
+    }
+    .country:nth-child(2) {
+      border: 0;
+    }
+    .bigpic {
+      height: 160px;
+    }
+    .product {
+      min-height: 66px;
+    }
+  }
+  @media (max-width: 675px) {
+    .intro {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 0 16px;
+    }
+    .intro h1 {
+      font-size: 32px;
+    }
+    .atlasLabel {
+      font-size: 10px;
+    }
+    .intro form {
+      max-width: none;
+      height: 44px;
+    }
+    .intro form button {
+      height: 32px;
+      width: 36px;
+    }
+    .atlasFrame {
+      border-radius: 16px;
+    }
+    .sea {
+      height: clamp(300px, 71vw, 370px);
+    }
+    .zones {
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      top: 12px;
+      gap: 0;
+    }
+    .zones button {
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+    .rose {
+      display: none;
+    }
+    .viewport {
+      inset: 55px 0 29px;
+    }
+    .pin {
+      font-size: 12px;
+      gap: 4px;
+      padding: 5px 5px 5px 8px;
+    }
+    .pin b {
+      font-size: 12px;
+      line-height: 18px;
+      min-width: 18px;
+    }
+    .credit,
+    .legend {
+      font-size: 11px;
+      bottom: 10px;
+    }
+    .credit {
+      right: 12px;
+    }
+    .legend {
+      left: 12px;
+    }
+    .countryList {
+      display: block;
+      margin: 0 0 6px;
+    }
+    .country:nth-child(2) {
+      border-top: 1px solid var(--line);
+    }
+    .country {
+      min-height: 57px;
+      padding: 8px 0;
+      gap: 9px;
+    }
+    .country strong {
+      font-size: 16px;
+    }
+    .country svg {
+      width: 31px;
+      height: 32px;
+    }
+    .country small {
+      font-size: 12px;
+    }
+    .country span {
+      gap: 0;
+    }
+    .all {
+      padding-top: 12px;
+    }
+    #atlas-results {
+      padding: 17px;
+    }
+    #atlas-results h2 {
+      font-size: 22px;
+    }
+    #atlas-results header {
+      margin-bottom: 6px;
+    }
+    .hintLine {
+      font-size: 12px;
+    }
+    .bigpic {
+      height: 125px;
+    }
+  }
+  @media (max-width: 365px) {
+    .zones button {
+      font-size: 12px;
+      padding: 6px 7px;
+    }
+    .pin {
+      font-size: 11px;
+    }
+    .product img {
+      width: 50px;
+      height: 46px;
+    }
+    .product strong {
+      font-size: 15px;
+    }
+  }
+}
+#landing .atlas .pin[hidden] {
+  display: none;
+}

@@ -44,6 +44,7 @@ const beanLibrary = (() => {
   const beans = [
     {
       id: "yirgacheffe-g2",
+      origin: { region: "예가체프", detail: "워시드 · G2" },
       country: "에티오피아",
       en: "Ethiopia",
       roaster: "에센티아팩토리",
@@ -84,6 +85,7 @@ const beanLibrary = (() => {
     },
     {
       id: "brazil-decaf",
+      origin: { label: "공정", detail: "EA 디카페인" },
       country: "브라질",
       en: "Brazil",
       roaster: "에센티아팩토리",
@@ -122,6 +124,11 @@ const beanLibrary = (() => {
     },
     {
       id: "pina-colada",
+      origin: {
+        region: "리사랄다",
+        label: "지역·로트",
+        detail: "산타 로사 델 카발 · 로꼬 시리즈 #015",
+      },
       country: "콜롬비아",
       en: "Colombia",
       roaster: "커넥츠커피",
@@ -166,6 +173,7 @@ const beanLibrary = (() => {
     },
     {
       id: "colombia-decaf",
+      origin: { label: "공정", detail: "슈가케인 디카페인" },
       country: "콜롬비아",
       en: "Colombia",
       roaster: "에센티아팩토리",
@@ -209,7 +217,10 @@ const beanLibrary = (() => {
     {
       ...openCoffee,
       id: "winter-breath",
-      origins: ["콜롬비아", "에티오피아"],
+      origins: {
+        콜롬비아: { detail: "엘 베르헬 카투라" },
+        에티오피아: { region: "예가체프", detail: "아바야" },
+      },
       en: "Winter Blend",
       title: "겨울숨",
       level: 2,
@@ -234,7 +245,11 @@ const beanLibrary = (() => {
     {
       ...openCoffee,
       id: "christmas-gift",
-      origins: ["브라질", "코스타리카", "콜롬비아"],
+      origins: {
+        브라질: { detail: "MGX Florestal Topazio · 30%" },
+        코스타리카: { detail: "Don Mayo El Milagro · 30%" },
+        콜롬비아: { detail: "Finca Anaya Tabi · 40%" },
+      },
       en: "Christmas",
       title: "선물 크리스마스 블렌드",
       level: 2,
@@ -353,7 +368,7 @@ const beanLibrary = (() => {
       b.title,
       b.roaster,
       b.country,
-      ...(b.origins || []),
+      ...Object.keys(b.origins || {}),
       b.en,
       ...b.notes,
       b.intro,
@@ -383,7 +398,7 @@ const beanLibrary = (() => {
     main.innerHTML =
       mast(false) +
       `<div class="tools"><label class="field">${icon("find")}<input id="q" placeholder="이름, 산지, 로스터, 향미로 검색" type="search" aria-label="원두 검색"></label>
-<select id="country" aria-label="산지"><option value="">산지 전체</option>${[...new Set(beans.flatMap((b) => [b.country, ...(b.origins || [])]))].map((c) => "<option>" + c + "</option>").join("")}</select>
+<select id="country" aria-label="산지"><option value="">산지 전체</option>${[...new Set(beans.flatMap((b) => [b.country, ...Object.keys(b.origins || {})]))].map((c) => "<option>" + c + "</option>").join("")}</select>
 <select id="roast" aria-label="배전"><option value="">배전 전체</option>${roasts.map((r, j) => '<option value="' + j + '">' + r + "</option>").join("")}</select><button class="chip" id="decaf">디카페인</button></div>
 <div class="bar row"><div><span id="total" aria-live="polite"></span><button id="reset">초기화</button></div><div class="pair"><select id="sort" aria-label="정렬"><option value="index">기본순</option><option value="name">이름순</option><option value="low">낮은 산미순</option><option value="body">높은 바디순</option></select>
 <button id="grid" aria-label="카드 보기">${icon("grid")}</button><button id="list" aria-label="목록 보기">${icon("list")}</button></div></div><div id="results"></div><div id="more"></div>`;
@@ -404,7 +419,7 @@ const beanLibrary = (() => {
         const words = searchable(b);
         return (
           (store.country === "" || b.country === store.country ||
-            b.origins?.includes(store.country)) &&
+            b.origins?.[store.country]) &&
           (store.roast === "" || b.level === +store.roast) &&
           (!store.decaf || b.decaf) &&
           store.q
@@ -846,7 +861,13 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
     return true;
   }
   const profiles = new Map(
-    beans.map(({ id, title, level }) => [id, { title, roast: kor[level] }]),
+    beans.map(({ id, title, level, roaster, notes, country, origin, origins }) => [
+      id,
+      {
+        id, title, roast: kor[level], roaster, notes,
+        origins: origins || { [country]: origin || {} },
+      },
+    ]),
   );
   return { open, searchEntries, globalSearch, profiles };
 })();

@@ -7,21 +7,6 @@
   --accent: light-dark(#8f4022, #f2ae77);
   --rich: light-dark(#5b3724, #efbf91);
   --invert: light-dark(#fff8e8, #281a11);
-  --sun: light-dark(#ef9850, #fff0b1);
-  --cloud: light-dark(#fff3d9, #e6e1c92b);
-  --bird: light-dark(#915b35, #ead2ac);
-  --sky: light-dark(#efc894, #1b303a);
-  --haze: light-dark(#ffe6b8, #725448);
-  --rock: light-dark(#dfaa72, #5c514d);
-  --hill: light-dark(#b4a36c, #364e50);
-  --far: light-dark(#879364, #2c4447);
-  --straw: light-dark(#d4ad62, #a77b43);
-  --grass: light-dark(#e3c478, #886643);
-  --tree: light-dark(#244e40, #122c2c);
-  --forest: light-dark(#416653, #1b3536);
-  --wood1: light-dark(#e8bd82, #97633d);
-  --wood2: light-dark(#c28b4c, #493225);
-  --fade: light-dark(#f6e7d0, #28211d);
   background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
@@ -51,8 +36,6 @@
     .extra,
     .extra a,
     button,
-    .suggest,
-    .sup,
     .portals a,
     .head,
     .tastes,
@@ -151,70 +134,8 @@
   h1:focus {
     outline: none;
   }
-  .welcome {
-    position: relative;
-    overflow: hidden;
-    background: var(--fade);
-    border-bottom: 1px solid var(--line);
-  }
-  .panorama {
-    position: absolute;
-    left: calc(50% - 226px);
-    top: 0;
-    bottom: 0;
-    width: 1300px;
-    pointer-events: none;
-  }
-  .panorama svg {
-    display: block;
-    overflow: visible;
-    width: 100%;
-    height: 100%;
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 24%,
-      #000 85%,
-      transparent 99%
-    );
-    mask-clip: no-clip;
-  }
-  .stars {
-    display: none;
-  }
-  html.night & .stars {
-    display: block;
-  }
-  html.night & :is(.objects, .pic) {
+  html.night & .pic {
     filter: brightness(0.82);
-  }
-  .copy {
-    position: relative;
-    height: 390px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: min(445px, 44%);
-  }
-  .sup {
-    color: var(--accent);
-    font-size: 15px;
-    font-weight: 700;
-    gap: 11px;
-    letter-spacing: 0.03em;
-  }
-  .sup span {
-    height: 1px;
-    background: currentColor;
-    width: 34px;
-  }
-  h1 {
-    font:
-      900 clamp(37px, 4.75vw, 51px) / 1.19 "AppleMyungjo",
-      "Batang",
-      serif;
-    letter-spacing: -0.07em;
-    margin: 14px 0 26px;
   }
   form {
     display: flex;
@@ -247,18 +168,6 @@
   form svg {
     width: 23px;
     height: 23px;
-  }
-  .suggest {
-    gap: 18px;
-    margin-top: 10px;
-    font-size: 14px;
-    color: var(--sub);
-  }
-  .suggest a {
-    padding: 5px 0;
-  }
-  .suggest b {
-    color: var(--rich);
   }
   .portals,
   .blend {
@@ -470,13 +379,6 @@
     display: none;
   }
   @media (max-width: 1199px) {
-    .panorama {
-      left: calc(50% - 188px);
-      width: 1200px;
-    }
-    .copy {
-      height: 360px;
-    }
     .portals a,
     .blend a {
       padding: 18px 13px;
@@ -504,13 +406,6 @@
     }
     nav {
       gap: 21px;
-    }
-    .copy {
-      height: 330px;
-    }
-    .panorama {
-      left: calc(51% - 178px);
-      width: 1100px;
     }
     .portals a {
       padding: 17px 12px;
@@ -558,17 +453,6 @@
     .sign img {
       width: 36px;
     }
-    .panorama {
-      left: calc(50% - 145px);
-      width: 1000px;
-    }
-    .copy {
-      height: 300px;
-      width: 45%;
-    }
-    h1 {
-      margin: 12px 0 20px;
-    }
     form {
       padding: 5px 5px 5px 12px;
     }
@@ -578,10 +462,6 @@
     form button {
       height: 40px;
       width: 44px;
-    }
-    .suggest {
-      gap: 13px;
-      font-size: 13px;
     }
     .portals a {
       gap: 8px;
@@ -663,19 +543,8 @@
     h2 {
       font-size: 26px;
     }
-    .panorama {
-      left: calc(51% - 126px);
-      width: 960px;
-    }
-    .copy {
-      height: 288px;
-      width: 47%;
-    }
     .hint {
       gap: 12px;
-    }
-    h1 {
-      font-size: clamp(31px, 4.95vw, 37px);
     }
   }
   @media (max-width: 675px) {
@@ -701,60 +570,6 @@
     #theme {
       width: 36px;
       height: 36px;
-    }
-    .copy {
-      height: auto;
-      width: 100%;
-      max-width: 420px;
-      margin: auto;
-      padding: 24px 0 0;
-      align-items: center;
-    }
-    h1:focus {
-      outline: none;
-    }
-    .welcome {
-      display: flex;
-      flex-direction: column;
-    }
-    .panorama {
-      order: 2;
-      position: relative;
-      left: 0;
-      width: 100%;
-      height: min(46vw, 240px);
-      margin-top: -4px;
-      overflow: hidden;
-    }
-    .panorama svg {
-      mask-image: linear-gradient(transparent, #000 29%);
-      position: absolute;
-      width: auto;
-      left: 50%;
-      transform: translateX(-39%);
-      height: 100%;
-    }
-    .sup {
-      font-size: 13px;
-      gap: 9px;
-    }
-    .sup span,
-    .sup::after {
-      content: "";
-      width: 21px;
-      height: 1px;
-      background: currentColor;
-    }
-    h1 {
-      font-size: clamp(30px, 8.6vw, 39px);
-      margin: 10px 0 17px;
-      line-height: 1.17;
-      text-align: center;
-    }
-    .suggest {
-      gap: 16px;
-      font-size: 13px;
-      margin-top: 5px;
     }
     form {
       padding: 4px 4px 4px 15px;
@@ -920,14 +735,5 @@
   }
   html.night & .piece {
     filter: brightness(1.1);
-  }
-  @media (min-width: 1600px) {
-    .panorama {
-      left: calc(50% - 246px);
-      width: 1466.67px;
-    }
-    .copy {
-      height: 440px;
-    }
   }
 }
