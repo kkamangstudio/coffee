@@ -3137,7 +3137,7 @@ function drawChart(result, other) {
   const choices = rates
     ? `<div class="choice-rates"><p>비슷한 중배전 커피를 마신 사람들이 각 표현을 고를 것으로 예상되는 비율이에요. 여러 개를 고를 수 있어요.</p>
     <div class="choice-grid">${rates.map((r) => `<div><b>${html(r.name)}</b><strong>${r.percent.toFixed(1)}%</strong><span>평균 오차 ${r.error.toFixed(1)}%p</span></div>`).join("")}</div>
-    <p class="hint">온두라스 자동 드립 ${Study.selection.batches}배치에서 검증했어요. 비율은 맛의 강도와 달라요. 다른 원두와 손드립에서는 오차가 더 클 수 있어요.</p></div>`
+    <p class="hint">온두라스 자동 드립 ${Study.selection.batches}배치에서 검증했어요. 비율은 맛의 강도와 달라요. 산미는 학습한 농도 범위에 따라 예측 오차가 달라졌어요. 다른 원두와 손드립에서는 오차가 더 클 수 있어요.</p></div>`
     : "";
   const scope =
     reference && !rates && result.cup.tds_pct <= 2
@@ -3236,8 +3236,8 @@ function renderPhysical(f, r) {
  ${end ? `<p>마지막 주입 종료 ${short(end.end_pour_s)}초 · 휴지 합 ${short(end.total_gap_s)}초 · 평균 유량 ${end.rates_g_s.map((v) => v.toFixed(1)).join(" / ")} g/s</p>` : ""}
  <p>뜨거운 종이 드립 ${Study.release.minDose}~${Study.release.maxDose} g, 물 ${Study.release.minRatio}~${Study.release.maxRatio}배에서 사용하세요. 실제 시음 결과와 차이가 있을 수 있어요.</p>
  <p>1∶17.5를 넘으면 끝까지 받은 잔에 한해 1∶17의 예상 음료량과 수율에 각각 (물 배수 ÷ 17)의 1.07754승과 0.08688승을 곱해요. 맹물 가수는 커피 고형분을 그대로 두고 음료량에 물만 더해요.</p>
- <p>44장 · 중배전 자동 드립 117배치로 식을 정하고, 농도 1.50% 초과 20배치에서 118명이 남긴 374건과 비교했어요. 농도와 수율은 실측치로 검증했어요. 입력한 레시피에는 예상치를 써요. 평균 오차는 각 배치의 선택률 차이를 절댓값으로 평균한 값이에요.</p>
- <p>농도를 1.50%로 둔 비교식보다 오차가 작았던 산미와 걸쭉함만 표시해요. 1.60%보다 진한 드립과 약·강배전은 검증이 부족해요. <a href="https://doi.org/10.25338/B8993H" target="_blank" rel="noopener noreferrer">자동 드립 자료</a> · <a href="https://doi.org/10.1038/s41598-024-69867-6" target="_blank" rel="noopener noreferrer">별도 침지 연구</a></p>
+ <p>44장 · 중배전 자동 드립 117배치로 식을 정하고, 농도 1.50% 초과 20배치에서 118명이 남긴 374건과 비교했어요. 농도와 수율은 실측치로 검증했어요. 입력한 레시피에는 예상치를 써요. 평균 오차는 각 배치의 선택률 차이를 절댓값으로 평균한 값이에요. 개별 잔의 오차 범위는 아니에요.</p>
+ <p>두 항목은 1.50%로 고정한 식에 비해 평균 오차가 산미 0.65%p, 걸쭉함 0.31%p 줄었어요. 목표 농도 1.50%였던 배치까지 학습에서 빼고 다시 맞추면 산미 오차는 오히려 1.51%p 늘었어요. 1.60%보다 진한 드립과 약·강배전은 검증이 부족해요. <a href="https://doi.org/10.25338/B8993H" target="_blank" rel="noopener noreferrer">자동 드립 자료</a> · <a href="https://doi.org/10.1038/s41598-024-69867-6" target="_blank" rel="noopener noreferrer">별도 침지 연구</a></p>
  <p>43장 · 농도와 수율이 비슷한 같은 원두 5쌍에서 온도·분쇄·주입 조건에 따른 비터, 떫은맛, 걸쭉함의 차이는 일관되지 않았어요. 별도 가감점은 적용하지 않아요. <a href="https://doi.org/10.1111/1750-3841.15561" target="_blank" rel="noopener noreferrer">소비자 연구</a></p>
  <p>이번 잔의 농도가 1.50%를 넘고 수율이 16~24%이면 참고 잔을 따로 계산해요. 농도를 1.50%까지 낮추는 데 필요한 물을 0.1 g 단위로 올림해요. 중배전의 시음 기록은 원래 입력한 잔과 농도 차이 0.05%p, 수율 차이 1%p 이내인 고농도 실험에서 각 차이를 해당 기준으로 나눠 제곱한 합이 가장 작은 한 잔이에요. 이 범위는 검색 기준이에요.</p>
  <p>42장 · 같은 농도 비교에서 필요한 가수량은 원액 무게 × (원액 농도 ÷ 목표 농도 − 1)이에요. 원액을 전부 쓰고 고형분 손실이 없다고 가정해요. 계산은 반올림 전에 하고 가수량은 0.1 g 단위로 표시해요. 실제 농도는 측정해서 확인하세요. 손드립 4조건에서 레시피로 예측한 가수량과 보고된 농도·수율로 역산한 가수량은 평균 3.3 g 차이 났어요. 가수량을 직접 측정한 실험은 아니에요.</p>
