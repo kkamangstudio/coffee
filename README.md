@@ -21,6 +21,7 @@
 | 원두 | 산지·품종·가공·배전·향미, 공식 구매처, 중량, 판매처 분쇄 안내 |
 | [장비 도감](https://kkamangstudio.github.io/coffee/#equipment) | 장비별 특징과 사용법, 호환 필터, 관련 장비와 제품 정보 출처 |
 | [레시피](https://kkamangstudio.github.io/coffee/#recipes) | 유튜브 시연 기준의 특징, 준비물, 추출 순서, 영상 구간과 레시피 비교 |
+| [레시피 예상 맛](https://kkamangstudio.github.io/coffee/predict/) | 추출 전 농도·추출수율·음료량 예측과 조건별 맛 강도 비교 |
 | [컵노트](https://kkamangstudio.github.io/coffee/#my-recipes) | 날짜별로 정리한 추출 기록, 드리퍼 비교와 시음 메모 |
 | 티 | 차 종류·산지·원료, 구매처와 중량별 가격, 찻잎량·물 온도·우림 시간. 현재 공개 상품 없음. |
 
@@ -85,6 +86,10 @@
 - [오픈커피로스터스 선물 크리스마스 블렌드](https://kkamangstudio.github.io/coffee/#bean/christmas-gift) · 100g 봉투 및 배합 카드 기준. 브라질 30%, 코스타리카 30%, 콜롬비아 40%.
 
 두 시즌 블렌드 모두 미디엄 배전과 필터 추출을 안내합니다. 향미는 로스터 카드에서 확인했으며, 구매처는 개별 상품 판매 여부가 확인되지 않은 공식 스마트스토어 홈입니다.
+
+### 레시피 예상 맛
+
+[레시피 예상 맛](https://kkamangstudio.github.io/coffee/predict/)은 홈 상단, 레시피 도감과 통합 검색에서 엽니다. 원두량과 물량을 입력하고 배전도와 추출 조건을 보완하면 계산 가능한 맛을 비교합니다. 예상치와 실제 시음 기록은 구분합니다. 계산식을 갱신해도 `predict/index.html` 경로를 유지합니다.
 
 ### 레시피 도감
 

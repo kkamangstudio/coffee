@@ -1378,6 +1378,13 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     icons[k] +
     "</svg>";
   icons.compare = '<path d="M3 4h7v16H3zM14 4h7v16h-7z"/>';
+  icons.predict = '<path d="M4 4v16h16M8 15v-4m5 4V6m5 9V9"/>';
+  const prediction = {
+    href: "./predict/",
+    title: "레시피 예상 맛",
+    summary: "원두량과 물의 양을 입력하고 농도, 추출수율과 맛의 변화를 비교하세요.",
+    keywords: "맛 예측 계산기 시뮬레이션 TDS EY 추출 비율 가수 희석 산미 단맛 비터 떫은맛 묵직함 여운",
+  };
   icons.cup =
     '<path d="M3 7h14v5a7 7 0 0 1-14 0ZM17 8h2a3 3 0 1 1 0 6h-2M2 21h17M7 2v2M12 2v2"/>';
   const mast = (tab) =>
@@ -1398,6 +1405,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
           "</a>",
       )
       .join("") +
+    '<a href="' + prediction.href + '">' + icon("predict") + prediction.title + "</a>" +
     "</div></div>";
   const norm = (x) =>
     x
@@ -2227,6 +2235,7 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     ].join(" "),
   }));
   searchEntries.push(
+    prediction,
     {
       href: "#recipes",
       title: "레시피 도감",

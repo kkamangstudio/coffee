@@ -526,9 +526,18 @@
       font-size: 12px;
     }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 460px) {
     .switch {
       gap: 12px;
+      justify-content: space-between;
+    }
+    .switch .icon {
+      display: none;
+    }
+  }
+  @media (max-width: 360px) {
+    .switch {
+      font-size: 14px;
     }
     .panel {
       padding: 13px;
