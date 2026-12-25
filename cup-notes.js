@@ -547,12 +547,31 @@ const cupNotes = (() => {
     );
   }
 
-  function recipePicker(form, previous) {
+  function recipePicker(form, previous, item) {
     const picker = $("#ntRecipes");
     const select = $("#ntSavedRecipe"),
       button = $("#ntLoadRecipe"),
       status = $("#ntRecipeStatus");
     const f = form.elements;
+    let recipeId = item?.recipeId;
+    const linked = $("#ntLinked");
+    const only = $("#ntLinkOnly");
+    function linkTo(recipe) {
+      recipeId = recipe?.id;
+      linked.hidden = !recipe;
+      linked.firstElementChild.textContent = recipe ? "연결된 레시피 · " + recipe.title : "";
+    }
+    linked.querySelector("button").onclick = () => {
+      linkTo(null);
+      dirty = true;
+      status.textContent = "저장하면 연결만 해제돼요. 기록한 내용은 그대로 남아요.";
+    };
+    only.onclick = () => {
+      if (!saved[select.value] || busy || !admin) return;
+      linkTo(saved[select.value]);
+      dirty = true;
+      status.textContent = "추출 조건은 그대로 두고 저장할 때 이 레시피와 연결해요.";
+    };
     let saved = [],
       imported = {},
       importedExtra = "";
@@ -583,6 +602,18 @@ const cupNotes = (() => {
           "원두와 추출 조건을 가져와서 실제로 내린 값으로 고칠 수 있어요.";
         button.textContent = "불러오기";
         button.onclick = apply;
+        const current = saved.find(r => r.id === recipeId);
+        if (current) linkTo(current);
+        const from = !item && new URLSearchParams(location.hash.split("?")[1]).get("recipe");
+        if (from) {
+          const index = saved.findIndex(r => r.id === from);
+          if (index < 0) status.textContent = "레시피를 찾을 수 없어요. 목록에서 다시 선택해 주세요.";
+          else if (!dirty) {
+            select.value = String(index);
+            button.disabled = false;
+            apply();
+          }
+        }
       } catch (e) {
         if (!form.isConnected) return;
         status.textContent =
@@ -596,6 +627,7 @@ const cupNotes = (() => {
     }
     select.onchange = () => {
       button.disabled = select.value === "";
+      only.hidden = !item || button.disabled;
       status.textContent =
         saved[select.value]?.title || "저장한 레시피를 선택해 주세요.";
     };
@@ -644,6 +676,7 @@ const cupNotes = (() => {
       )
         return;
       for (const [k, v] of Object.entries(values)) f[k].value = v;
+      linkTo(recipe);
       imported = values;
       importedExtra = recipeExtra;
       dirty = true;
@@ -653,6 +686,7 @@ const cupNotes = (() => {
         "추출 조건을 불러왔어요. 실제와 다른 값은 고쳐 주세요. 원본 레시피는 그대로 유지돼요.";
     }
     load();
+    return () => recipeId;
   }
 
   function edit(v) {
@@ -678,6 +712,8 @@ const cupNotes = (() => {
                 <select id="ntSavedRecipe" disabled><option value="">저장한 레시피 선택</option></select>
                 <button id="ntLoadRecipe" type="button" class="ntButton" disabled>불러오기</button>
               </div>
+              <button type="button" class="ntLink" hidden id="ntLinkOnly">추출 조건 유지하고 연결만 하기</button>
+              <div class="ntHint" style="overflow-wrap:anywhere" id="ntLinked" hidden><b></b> <button class="ntLink" type="button">연결 해제</button></div>
               <p class="ntHint" id="ntRecipeStatus" role="status"></p>
             </div>`
                 : ""
@@ -744,7 +780,7 @@ const cupNotes = (() => {
     previous();
     f.bean.oninput = previous;
     f.date.oninput = previous;
-    if ($("#ntRecipes")) recipePicker(form, previous);
+    const linkedRecipe = $("#ntRecipes") && recipePicker(form, previous, item);
     form.oninput = (event) => {
       if (event.target.id !== "ntSavedRecipe") dirty = true;
     };
@@ -787,6 +823,7 @@ const cupNotes = (() => {
         aromas: [...aromas],
         scores,
       };
+      if (linkedRecipe?.()) n.recipeId = linkedRecipe();
       for (const k of Object.keys(fields)) n[k] = f[k].value.trim();
       return n;
     }
@@ -916,7 +953,7 @@ const cupNotes = (() => {
         schema: 1,
         title,
         version: "컵노트 · " + note.date,
-        input: { ...input, method: methodInput.value },
+        input: { ...input, cupNoteId: note.id, method: methodInput.value },
         result: null,
       };
       const find = $("#ntSearch");
