@@ -450,9 +450,11 @@ function personalBrew({
       test = $("pbListen"),
       hint = $("pbSoundHint"),
       voiceSlider = $("pbVoiceVolume"),
+      rateSlider = $("pbVoiceRate"),
       cueSlider = $("pbCueVolume");
     const voiceKey = "kkamang.coffee.pour-voice";
     const voiceVolumeKey = voiceKey + "-volume";
+    const voiceRateKey = voiceKey + "-rate";
     const cueVolumeKey = "kkamang.coffee.pour-cue-volume";
     function preference(key) {
       try {
@@ -474,6 +476,14 @@ function personalBrew({
     }
     let voiceEnabled = preference(voiceKey) !== "off";
     let voiceVolume = level(voiceVolumeKey) || 100;
+    const savedRate = Number(preference(voiceRateKey));
+    if (
+      savedRate >= Number(rateSlider.min) &&
+      savedRate <= Number(rateSlider.max)
+    )
+      rateSlider.value = savedRate;
+    // Give slower speech extra time without moving the countdown or brew clock.
+    const speechStretch = () => Math.max(1, 1.1 / rateSlider.valueAsNumber);
     let cueVolume = level(cueVolumeKey);
     const signals =
       (Number.isFinite(run.goal)
@@ -552,7 +562,7 @@ function personalBrew({
         const line = new SpeechSynthesisUtterance(text);
         line.lang = "ko-KR";
         line.voice = voice;
-        line.rate = 1.1;
+        line.rate = rateSlider.valueAsNumber;
         line.volume = voiceVolume / 100;
         function finish(failed = false) {
           if (speech?.line !== line) return;
@@ -597,13 +607,14 @@ function personalBrew({
       if (speech && (speech.index <= i || !next || next.start - t <= 3.25))
         stopSpeech();
       if (removalDue) {
-        speak(null, run.finishCue, 7000);
+        speak(null, run.finishCue, 7000 * speechStretch());
         return;
       }
-      if (!next || lastSpoken >= i + 1 || next.start - t > 9) return;
+      if (!next || lastSpoken >= i + 1) return;
       const room = next.start - t - 3.25;
       // Leave the three countdown clicks unobstructed, even after a late pour.
-      if (room < 3.6) return;
+      const stretch = speechStretch();
+      if (room > 5.75 * stretch || room < 3.6 * stretch) return;
       if (t < afterPour(i)) return;
       lastSpoken = i + 1;
       announce(i + 1, room * 1000);
@@ -619,6 +630,10 @@ function personalBrew({
         enabled && voiceEnabled ? "음성 켜짐" : "음성 꺼짐";
       voiceToggle.setAttribute("aria-pressed", String(enabled && voiceEnabled));
       voiceSlider.disabled = cueSlider.disabled = !enabled;
+      rateSlider.disabled = !enabled || !voiceEnabled;
+      const rate = rateSlider.valueAsNumber.toFixed(1);
+      rateSlider.setAttribute("aria-valuetext", rate + "배");
+      $("pbRateValue").value = rate + "×";
       voiceSlider.value = voiceEnabled ? voiceVolume : 0;
       cueSlider.value = cueVolume;
       $("pbVoicePercent").value = voiceSlider.value + "%";
@@ -779,7 +794,7 @@ function personalBrew({
             await waitForVoices();
             if (closed || !enabled || request !== pending) return;
           }
-          if (voiceEnabled) await announce(0, 7000);
+          if (voiceEnabled) await announce(0, 7000 * speechStretch());
           if (closed || !enabled || request !== pending) return;
           if (first) startClock();
         }
@@ -815,6 +830,10 @@ function personalBrew({
         savePreference(voiceVolumeKey, value);
       }
       setVoice(value > 0);
+    };
+    rateSlider.oninput = () => {
+      savePreference(voiceRateKey, rateSlider.value);
+      render();
     };
     cueSlider.oninput = () => {
       cueVolume = cueSlider.valueAsNumber;
@@ -962,6 +981,9 @@ function personalBrew({
           <label for="pbVoiceVolume">음성 안내</label>
           <input id="pbVoiceVolume" type="range" min="0" max="100" step="1" value="100">
           <output for="pbVoiceVolume" id="pbVoicePercent">100%</output>
+          <label for="pbVoiceRate">음성 속도</label>
+          <input id="pbVoiceRate" type="range" min="0.8" max="1.5" step="0.1" value="1.1">
+          <output for="pbVoiceRate" id="pbRateValue">1.1×</output>
           <label for="pbCueVolume">카운트다운</label>
           <input id="pbCueVolume" type="range" min="0" max="100" step="1" value="100">
           <output for="pbCueVolume" id="pbCuePercent">100%</output>
@@ -971,7 +993,7 @@ function personalBrew({
       <section class="panel stack"><h2>주입 순서</h2><p class="sub">${info(r)}</p>
       <table class="pbPlan"><thead><tr><th>단계</th><th>시작</th><th>이번 물</th><th>누적</th><th>붓기</th></tr></thead><tbody>${plan}</tbody></table>
       ${Number(x.dilution) > 0 ? "<p>추출 후 가수 " + esc(x.dilution) + "g</p>" : ""}
-      <div id="pbLog" class="stack"></div><div class="help">화면을 켜 두세요. 첫 물 안내와 준비 3초는 추출 시간에서 제외돼요. 다음 주입은 약 9초 전에 안내해요. 시간이 부족하면 신호음만 울려요. 첫 물 이후의 실제 주입 시각은 버튼을 누를 때 기록돼요. 놓친 값은 컵노트에서 수정하세요.</div>
+      <div id="pbLog" class="stack"></div><div class="help">화면을 켜 두세요. 첫 물 안내와 준비 3초는 추출 시간에서 제외돼요. 속도를 바꾸면 다음 음성부터 적용돼요. 느리게 설정하면 다음 주입량을 조금 일찍 읽어요. 시간이 부족하면 신호음만 울려요. 첫 물 이후의 실제 주입 시각은 버튼을 누를 때 기록돼요. 놓친 값은 컵노트에서 수정하세요.</div>
       ${goBtn("저장한 레시피 보기", edit(id), "edit", "txt")}</section></div>`;
     const finishCue =
       x.end === "stop"
