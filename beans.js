@@ -869,5 +869,5 @@ ${section("TASTING NOTES", "산미와 향미는 어떻게 다를까요?")}
       },
     ]),
   );
-  return { open, searchEntries, globalSearch, profiles };
+  return { open, searchEntries, globalSearch, profiles, originals: beans };
 })();

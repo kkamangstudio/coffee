@@ -2293,6 +2293,6 @@ ${many(3, (i) => grp("translate(" + (432 + i * 24) + " " + (244 + (i % 2) * 18) 
     preview,
     searchEntries,
     globalSearch,
-    count: recipes.length,
+    count: recipes.length, originals:recipes, profiles, ill,
   };
 })();

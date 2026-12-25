@@ -417,7 +417,7 @@ const journal = (() => {
     else article.append(section);
   }
   return {
-    searchEntries,
+    searchEntries, entries,
     open,
     attach,
     globalSearch: header.querySelector("form"),

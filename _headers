@@ -1,8 +1,11 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
+  X-Frame-Options: SAMEORIGIN
   Permissions-Policy: publickey-credentials-get=(self), publickey-credentials-create=(self)
 
 /
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'
+
+/predict/*
+  Content-Security-Policy: frame-ancestors 'self'

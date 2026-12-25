@@ -19,19 +19,26 @@
     <link rel="stylesheet" href="./atlas.css?v=1" />
     <link rel="stylesheet" href="./journal.css?v=journal-1" />
     <link rel="stylesheet" href="./cup-notes.css?v=otp-1" />
-    <script defer src="./beans.js?v=private-1"></script>
+    <script defer src="./beans.js?v=studio-1"></script>
     <script defer src="./brew.js?v=cup-notes-1"></script>
-    <script defer src="./equipment.js?v=basics-1"></script>
-    <script defer src="./recipes.js?v=predict-1"></script>
+    <script defer src="./equipment.js?v=studio-1"></script>
+    <script defer src="./recipes.js?v=studio-1"></script>
     <script defer src="./atlas.js?v=1"></script>
     <script defer src="./home.js?v=atlas-1"></script>
-    <script defer src="./journal.js?v=private-1"></script>
+    <script defer src="./journal.js?v=studio-1"></script>
     <script defer src="./assets/cup-qr.js"></script>
     <script defer src="./assets/passkey-14.2.0.js"></script>
-    <script defer src="./cup-notes.js?v=otp-2"></script>
-    <script defer src="./app.js?v=cup-notes-1"></script>
+    <script defer src="./cup-notes.js?v=studio-1"></script>
+    <link rel="stylesheet" href="./assets/studio.css?v=1">
+    <script defer src="./app.js?v=studio-1"></script>
+    <script defer src="./assets/studio.js?v=1"></script>
   </head>
   <body>
+    <div id="studio"><header><div class="wrap"><a class="logo" href="#home"><img id="brand" alt="">까망커피</a><nav aria-label="주 메뉴"></nav><div id="actions"></div></div></header>
+<main class="wrap" id="app"><div class="loading" role="status" aria-label="도감 불러오는 중"></div></main>
+<div id="overlay" class="overlay" hidden><div id="menu"></div></div>
+<dialog id="modal" aria-label="상세 작업"></dialog><div id="toast" role="status" hidden></div>
+<template id="mapArt"><svg class="world" aria-hidden="true" viewBox="0 0 1000 430"><use class="graticule" href="./assets/world.svg#grid"/><use class="base" href="./assets/world.svg#land"/><use class="origin" id="map-BRA" href="./assets/world.svg#land-BRA"/><use class="origin" id="map-CRI" href="./assets/world.svg#land-CRI"/><use class="origin" id="map-COL" href="./assets/world.svg#land-COL"/><use class="origin" id="map-ETH" href="./assets/world.svg#land-ETH"/></svg></template></div>
     <div id="landing" hidden>
       <header>
         <div class="bound">

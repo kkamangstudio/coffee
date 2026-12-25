@@ -105,6 +105,7 @@ const cupNotes = (() => {
     return res.json();
   }
   function controls(active) {
+    if (admin && !active) window.dispatchEvent(new Event("coffee-ended"));
     admin = active;
     document.querySelectorAll(".ntStart").forEach((a) => a.remove());
     if (legacy) {
@@ -143,6 +144,7 @@ const cupNotes = (() => {
       dirty = false;
       controls(false);
       channel?.postMessage("logout");
+      window.dispatchEvent(new Event("coffee-logout"));
       location.replace("#my-recipes");
     } catch {
       alert("로그아웃하지 못했어요. 연결을 확인하고 다시 시도해 주세요.");
@@ -259,7 +261,8 @@ const cupNotes = (() => {
         if (!result.ok || !form.isConnected) return;
         clearTimeout(timer);
         controls(true);
-        renderPage(true);
+        channel?.postMessage("login");
+        window.dispatchEvent(new Event("coffee-login"));
       } catch (e) {
         if (!form.isConnected) return;
         if (e.status === 401) {
@@ -892,5 +895,18 @@ const cupNotes = (() => {
     }
   });
   controls(false);
-  return { open, attach, canLeave };
+  function setCatalog(data) {
+    beans.length = recipes.length = gear.length = 0;
+    gearFields.clear();
+    for (const { k, href, title, type, brand, author } of data) {
+      if (k === "B") beans.push([href, title]);
+      if (k === "R") recipes.push([href, [author,title].filter(Boolean).join(" ")]);
+      if (k === "G") {
+        gearFields.set(href, new Map([["드리퍼","dripper"],["그라인더","grinder"],["종이필터","filter"]]).get(type) || "extra");
+        gear.push([href, [brand,title].filter(Boolean).join(" ")]);
+      }
+    }
+    catalog.splice(0,catalog.length,...beans,...recipes,...gear);
+  }
+  return { open, attach, canLeave, logout, setCatalog };
 })();

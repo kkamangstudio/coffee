@@ -28,41 +28,31 @@ const recipeAliases = new Map([
 ]);
 const brewSearchEntries = brewPage.searchEntries.filter(({ href }) => !recipeAliases.has(href));
 
-function renderSearch(query) {
+function guideEntries() {
+  const pages = referencePages.map((page) => ({
+    href: "#" + page.dataset.page,
+    title: page.querySelector("h1")?.textContent || "추출 가이드",
+    summary: page.querySelector("p")?.textContent || "",
+    keywords: page.textContent
+  }));
+  const basics = [...beanLibrary.searchEntries, ...equipmentLibrary.searchEntries]
+    .filter(x => /^#(guide\/beans\/basics|equipment\/(basics|match))/.test(x.href));
+  return [...pages, ...basics, ...brewSearchEntries,
+    {href:"#predict",title:"레시피 예상 맛",summary:"예상 농도와 추출수율 계산"},
+    {href:"#recipes/compare",title:"레시피 비교",summary:"두 레시피의 추출 순서 비교"}];
+}
+
+function renderSearch(query, entries) {
   const results = site.querySelector("[data-hits]");
   results.replaceChildren();
   const words = query.trim().split(/\s+/).map(normalize).filter(Boolean);
   const matches = [];
   const exactTitle = normalize(query);
-  for (const { href, title, summary, keywords = "" } of [
-    ...beanLibrary.searchEntries,
-    ...equipmentLibrary.searchEntries,
-    ...recipeLibrary.searchEntries,
-    ...brewSearchEntries,
-    ...journal.searchEntries,
-  ]) {
+  for (const { href, title, summary, keywords = "" } of [...entries, ...guideEntries()]) {
     const text = normalize([title, summary, keywords].join(" "));
     if (words.length && words.every((word) => text.includes(word))) {
       matches.push({ href, title, summary, rank: normalize(title) === exactTitle ? 1 : 2 });
     }
-  }
-  for (const page of referencePages) {
-    const parts = [
-      ...page.querySelectorAll("h1,h2,p,figcaption,caption,tr,.bean-facts dd,.bean-shops li"),
-    ].map((node) => node.textContent);
-    const text = normalize(parts.join(" "));
-    if (!words.length || !words.every((word) => text.includes(word))) continue;
-    const summary =
-      parts
-        .slice(1)
-        .find((part) => words.some((word) => normalize(part).includes(word))) ||
-      parts[1];
-    matches.push({
-      href: "#" + page.dataset.page,
-      title: parts[0],
-      summary: summary || "",
-      rank: normalize(parts[0]) === exactTitle ? 0 : 2,
-    });
   }
   matches.sort((a, b) => a.rank - b.rank);
   for (const { href, title, summary } of matches) {
@@ -76,8 +66,8 @@ function renderSearch(query) {
       : "‘" + query + "’에 맞는 자료가 없어요. 다른 용어로 검색해 보세요.";
 }
 
-function renderPage(moveFocus = false) {
-  const [route, params] = location.hash.slice(1).split("?");
+function renderReference(moveFocus = false, entries = []) {
+  const [route, params] = location.hash.slice(1).replace(/^reference\//,"").split("?");
   const beansOpen = beanLibrary.open(route, moveFocus);
   const equipmentOpen = equipmentLibrary.open(route, moveFocus);
   const recipesOpen = recipeLibrary.open(recipeAliases.get(location.hash) || route, moveFocus);
@@ -96,7 +86,7 @@ function renderPage(moveFocus = false) {
   for (const page of pages) page.hidden = page !== current;
   if (current.dataset.page === "search") {
     searchField.value = query.get("q") || "";
-    renderSearch(searchField.value);
+    renderSearch(searchField.value, entries);
   }
   if (current.dataset.page === "brew") {
     if (query.has("recipe")) brewPage.openRecipe(query.get("recipe"), query.get("grinder"));
@@ -134,8 +124,7 @@ beanLibrary.globalSearch.addEventListener("submit", submitSearch);
 equipmentLibrary.globalSearch.addEventListener("submit", submitSearch);
 recipeLibrary.globalSearch.addEventListener("submit", submitSearch);
 journal.globalSearch.addEventListener("submit", submitSearch);
-window.addEventListener("hashchange", (event) => {
-  if (cupNotes.canLeave()) renderPage(true);
-  else history.replaceState(null, "", event.oldURL);
-});
-renderPage();
+
+function renderPage() {
+  window.dispatchEvent(new Event("coffee-route"));
+}

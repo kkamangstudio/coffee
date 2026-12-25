@@ -1471,5 +1471,5 @@ ${[
     if (!item) return;
     return { title: item.brand + " " + item.name, image: ill(item) };
   }
-  return { open, searchEntries, globalSearch, art, preview, count: items.length };
+  return { open, searchEntries, globalSearch, art, preview, count: items.length, originals:items, routes, ill };
 })();

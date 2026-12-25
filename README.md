@@ -6,11 +6,15 @@
 
 공개 자료에는 까망커피 로고와 원두 세계지도, 장비와 원두 상세, 추출 가이드, 추출법별 레시피와 첫 추출용 시작값이 있습니다. 레시피를 열면 준비물과 추출 순서를 바로 볼 수 있습니다. 원두와 장비를 선택하는 도구는 [추출 가이드](https://coffee.kkamangstudio.workers.dev/#know)에서 엽니다.
 
-[홈의 원두 세계지도](https://coffee.kkamangstudio.workers.dev/#home)에서 대륙이나 생산국을 고르고, 확인된 지역으로 원두를 좁혀 볼 수 있습니다. 블렌드는 각 생산국에 표시하며 전체와 대륙별 합계는 원두 한 종당 한 번만 셉니다. 지도 표시는 나라의 대표 위치입니다. 제품을 선택하면 로스터와 향미를 확인하고 공식 구매처가 있는 도감 상세로 이동합니다.
+[홈의 원두 세계지도](https://coffee.kkamangstudio.workers.dev/#home)에서 대륙이나 생산국을 고르면 해당 산지 원두가 보입니다. 블렌드는 각 생산국에 표시합니다. 표시는 나라의 대표 위치이며 [Natural Earth](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/) 기반 지도를 사용합니다. 지도에 위치가 없는 국가는 그 밖의 산지에서 검색할 수 있습니다.
 
-원두와 산지 정보는 `beans.js`의 공개 목록에서 관리합니다. 단일 산지는 `country`와 `origin`, 블렌드는 `origins`에 나라별 표기를 기록합니다. 새 생산국을 추가할 때는 `atlas.js`의 위치와 표시 범위, [Natural Earth](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/) 기반 `assets/world.svg`의 나라 윤곽도 함께 확인합니다.
+상단 메뉴에서 도감과 컵노트를 열고, 추출 도구에서 가이드와 예상 맛 계산기, 레시피 비교를 이용할 수 있습니다. 기본 테마는 기기 설정을 따르며 상단에서 전환하면 메뉴를 옮겨도 유지됩니다.
 
-홈에서 통합 검색과 세 도감을 열 수 있습니다. 취향별 추천 조합은 `home.js`에서 선택한 원두·레시피와 해당 레시피에 연결된 장비로 구성합니다. 도감의 추천이나 장비 링크가 사라진 조합은 표시하지 않습니다. 기본 테마는 기기 설정을 따릅니다. 홈에서 바꾸면 도감을 오갈 때도 유지되며 새로고침하거나 기기 테마를 변경하면 기기 설정을 따릅니다.
+## 도감 관리
+
+관리자는 오른쪽 위 계정 메뉴에서 로그인한 뒤 [도감 관리](https://coffee.kkamangstudio.workers.dev/#manage/B)에서 원두, 장비, 레시피를 편집합니다. 새 글은 기본 정보와 상세 정보, 연결된 글을 입력한 뒤 미리보기에서 확인합니다. 레시피를 공개할 때는 유튜브 시연 링크가 필요합니다.
+
+초안과 비공개 글은 관리자만 볼 수 있습니다. 공개하면 도감과 검색, 관련 글에 반영됩니다. 삭제한 글은 휴지통에서 복원할 수 있습니다. 최초 발행본의 소스와 그림은 공개 저장소에 남아 있습니다. 관리자 화면에서 새로 저장하는 글과 사진은 Cloudflare D1에서 관리합니다.
 
 - 어시스트 안내에는 빈플러스 오토 핸드드립 어시스트 V(D)형·W형의 호환 드리퍼, 구분법, 사양과 사용법을 발행합니다. 추출 화면에서는 타입을 고르면 제조사의 1인분 기본 추출 순서와 단계별 물량, 두 번째 주입의 타입별 참고 시간을 표시합니다.
 
@@ -21,7 +25,7 @@
 | 원두 | 산지·품종·가공·배전·향미, 공식 구매처, 중량, 판매처 분쇄 안내 |
 | [장비 도감](https://coffee.kkamangstudio.workers.dev/#equipment) | 장비별 특징과 사용법, 호환 필터, 관련 장비와 제품 정보 출처 |
 | [레시피](https://coffee.kkamangstudio.workers.dev/#recipes) | 유튜브 시연 기준의 특징, 준비물, 추출 순서, 영상 구간과 레시피 비교 |
-| [레시피 예상 맛](https://coffee.kkamangstudio.workers.dev/predict/) | 추출 전 농도·추출수율·음료량 예측과 조건별 맛 강도 비교 |
+| [레시피 예상 맛](https://coffee.kkamangstudio.workers.dev/#predict) | 추출 전 농도·추출수율·음료량 예측과 조건별 맛 강도 비교 |
 | [컵노트](https://coffee.kkamangstudio.workers.dev/#my-recipes) | 날짜별로 정리한 추출 기록, 드리퍼 비교와 시음 메모 |
 | 티 | 차 종류·산지·원료, 구매처와 중량별 가격, 찻잎량·물 온도·우림 시간. 현재 공개 상품 없음. |
 
@@ -44,7 +48,7 @@
 
 ### 장비 상세
 
-장비 목록과 전용 검색, 전체 검색은 `equipment.js`의 공개 목록을 사용합니다. [필터 짝 맞추기](https://coffee.kkamangstudio.workers.dev/#equipment/match)에서 드리퍼와 필터를 양방향으로 찾을 수 있습니다. [장비 상식](https://coffee.kkamangstudio.workers.dev/#equipment/basics)에는 필터 모양별 사용법, 자주 묻는 질문과 종류별 가이드를 모았습니다. 장비와 필터 그림은 설명용 삽화입니다.
+장비 목록과 검색은 도감의 공개 항목을 사용합니다. [필터 짝 맞추기](https://coffee.kkamangstudio.workers.dev/#equipment/match)에서 드리퍼와 필터를 양방향으로 찾을 수 있습니다. [장비 상식](https://coffee.kkamangstudio.workers.dev/#equipment/basics)에는 필터 모양별 사용법, 자주 묻는 질문과 종류별 가이드를 모았습니다. 장비와 필터 그림은 설명용 삽화입니다.
 
 장비 상식의 세 항목은 전체 검색과 관련 장비 상세에서 바로 열 수 있습니다.
 
@@ -65,7 +69,7 @@
 
 ### 원두 상세와 구매처
 
-[원두 상식](https://coffee.kkamangstudio.workers.dev/#guide/beans/basics)과 아래 6종을 공개합니다. 목록, 원두 전용 검색, 전체 검색은 `beans.js`의 공개 목록을 사용합니다. 구매처에는 공식몰 상품과 브랜드가 공식 채널에서 연결한 스토어만 표시합니다. 스토어 홈 링크와 개별 상품의 판매 상태는 구분합니다.
+[원두 상식](https://coffee.kkamangstudio.workers.dev/#guide/beans/basics)과 아래 6종을 공개합니다. 목록과 검색은 도감의 공개 항목을 사용합니다. 구매처에는 공식몰 상품과 브랜드가 공식 채널에서 연결한 스토어만 표시합니다. 스토어 홈 링크와 개별 상품의 판매 상태는 구분합니다.
 
 원두 상식의 다음 네 항목은 전체 검색과 상세 링크에서 해당 설명을 펼쳐 보여 줍니다.
 
@@ -89,13 +93,13 @@
 
 ### 레시피 예상 맛
 
-[레시피 예상 맛](https://coffee.kkamangstudio.workers.dev/predict/)은 홈 상단, 레시피 도감과 통합 검색에서 엽니다. 원두량과 물량을 입력하고 배전도와 추출 조건을 보완하면 계산 가능한 맛을 비교합니다. 예상치와 실제 시음 기록은 구분합니다. 계산식을 갱신해도 `predict/index.html` 경로를 유지합니다.
+[레시피 예상 맛](https://coffee.kkamangstudio.workers.dev/#predict)은 홈 상단, 레시피 도감과 통합 검색에서 엽니다. 원두량과 물량을 입력하고 배전도와 추출 조건을 보완하면 계산 가능한 맛을 비교합니다. 예상치와 실제 시음 기록은 구분합니다. 계산식을 갱신해도 `predict/index.html` 경로를 유지합니다.
 
 방문자는 레시피를 입력하고 계산 결과를 비교할 수 있습니다. 저장·삭제와 파일 불러오기는 [관리자 로그인](https://coffee.kkamangstudio.workers.dev/#my-recipes/notes) 후 이용할 수 있습니다. 저장할 때마다 D1에 관리자 전용 사본이 추가됩니다. 다른 기기에서 로그인하고 예상 맛 화면을 열면 같은 기록을 볼 수 있습니다. 기존 브라우저 기록은 그대로 유지하며 자동으로 전송하지 않습니다.
 
 ### 레시피 도감
 
-[레시피 도감](https://coffee.kkamangstudio.workers.dev/#recipes)에는 유튜브를 보고 정리한 레시피 18개와 비교 시연 1개를 싣습니다. `recipes.js`의 공개 목록으로 도감과 전체 검색을 구성합니다. [두 레시피 비교](https://coffee.kkamangstudio.workers.dev/#recipes/compare)와 [한 단계씩 보기](https://coffee.kkamangstudio.workers.dev/#recipe/an-hot/steps)를 지원합니다. 주입량, 저울 누적량, 서버에 받은 원액과 나중에 더하는 물을 구분합니다.
+[레시피 도감](https://coffee.kkamangstudio.workers.dev/#recipes)에는 유튜브를 보고 정리한 레시피 18개와 비교 시연 1개를 싣습니다. 레시피 목록과 전체 검색은 도감의 공개 항목을 사용합니다. [두 레시피 비교](https://coffee.kkamangstudio.workers.dev/#recipes/compare)와 [한 단계씩 보기](https://coffee.kkamangstudio.workers.dev/#recipe/an-hot/steps)를 지원합니다. 주입량, 저울 누적량, 서버에 받은 원액과 나중에 더하는 물을 구분합니다.
 
 분쇄 기준에는 영상이나 제작자가 해당 레시피에 제시한 참고 입도(μm)를 클릭 수와 함께 표시합니다. 도하커피 V60 두 레시피는 [제작자의 입도 안내 댓글](https://www.youtube.com/watch?v=OuyH0SSzqsg&lc=UgxuSTwqbN-9AYvdcC54AaABAg)을 따릅니다. 클릭 수만으로 입도를 추정하거나 체의 규격을 최종 입도로 쓰지 않습니다.
 

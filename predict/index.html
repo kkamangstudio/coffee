@@ -3388,6 +3388,8 @@ const RecipeModel = (() => {
   };
 })();
 
+if (window.top === window && location.origin === "https://coffee.kkamangstudio.workers.dev")
+  location.replace("/#predict");
 const legacyLibrary = location.origin === "https://kkamangstudio.github.io";
 const storagePanel = document.querySelector(".storage");
 let admin = false,
@@ -3433,6 +3435,7 @@ async function api(path, method = "GET", body) {
   return res.json();
 }
 async function refreshLibrary() {
+  if (new URLSearchParams(location.search).has("public")) return lockLibrary();
   if (legacyLibrary || saving || !/^https?:$/.test(location.protocol)) return;
   const current = ++generation;
   try {
