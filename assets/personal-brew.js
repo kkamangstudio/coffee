@@ -48,6 +48,7 @@ function personalBrew({
     generation = 0,
     active = null,
     interval,
+    sound,
     wake,
     state = "";
   const running = () => !!active;
@@ -91,6 +92,8 @@ function personalBrew({
     recipes = [];
     state = "";
     clearInterval(interval);
+    sound?.close();
+    sound = null;
     active = null;
     wake?.release().catch(() => {});
     wake = null;
@@ -437,6 +440,156 @@ function personalBrew({
     }
     draw(first, other);
   }
+  // Schedule against the audio clock, independently of UI ticks and cup-note marks.
+  function pourSounds(run) {
+    const toggle = $("pbSound"),
+      test = $("pbListen"),
+      hint = $("pbSoundHint");
+    const message =
+      "높게 두 번은 붓기 시작, 낮게 한 번은 멈춤이에요." +
+      (run.rows.some((s) => !s.d)
+        ? " 붓는 시간이 없는 단계는 시작음만 울려요."
+        : "");
+    let ctx,
+      enabled = true,
+      closed = false,
+      interrupted = false,
+      pending = 0;
+    const sounds = new Set();
+
+    function render(note) {
+      toggle.textContent = enabled ? "소리 켜짐" : "소리 꺼짐";
+      toggle.setAttribute("aria-pressed", String(enabled));
+      test.disabled = !enabled;
+      hint.textContent = note || (enabled ? message : "화면으로만 안내해요.");
+    }
+    function cancel(index) {
+      for (const sound of sounds) {
+        if (
+          index !== undefined &&
+          (sound.index !== index || sound.at <= ctx.currentTime)
+        )
+          continue;
+        sound.osc.disconnect();
+        sound.osc.stop();
+        sounds.delete(sound);
+      }
+    }
+    function tone(index, at, hz, length, offset = 0) {
+      const osc = ctx.createOscillator(),
+        gain = ctx.createGain();
+      const sound = { index, at, osc };
+      at += offset;
+      sounds.add(sound);
+      osc.onended = () => sounds.delete(sound);
+      osc.frequency.value = hz;
+      gain.gain.setValueAtTime(0, at);
+      gain.gain.linearRampToValueAtTime(0.19, at + 0.009);
+      gain.gain.exponentialRampToValueAtTime(0.1, at + length * 0.72);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(at);
+      osc.stop(at + length);
+    }
+    function begin(i, at) {
+      tone(i, at, 1060, 0.115);
+      tone(i, at, 1060, 0.115, 0.175);
+    }
+    function schedule(i, startNow = false) {
+      const row = run.rows[i],
+        mark = run.marks[i];
+      const t = (Date.now() - run.start) / 1000,
+        now = ctx.currentTime;
+      if (startNow) begin(i, now);
+      else if (!mark && row.start > t) begin(i, now + row.start - t);
+      if (!row.d || mark?.end != null) return;
+      const until = Math.min(
+        (mark?.start ?? row.start) + row.d,
+        run.rows[i + 1]?.start ?? Infinity,
+        Number.isFinite(run.goal) ? run.goal : Infinity,
+      );
+      if (until > t) tone(i, now + until - t, 520, 0.52);
+    }
+    function unavailable() {
+      if (closed) return;
+      enabled = false;
+      cancel();
+      render(
+        "소리를 재생할 수 없어요. 기기 설정을 확인하고 소리를 다시 켜 주세요.",
+      );
+    }
+    function play(first = false) {
+      if (!enabled || closed) return;
+      const request = ++pending;
+      cancel();
+      try {
+        if (!ctx) {
+          ctx = new AudioContext();
+          ctx.onstatechange = () => {
+            if (!enabled || closed || active !== run) return;
+            if (ctx.state !== "running") {
+              interrupted = true;
+              cancel();
+              render("소리가 일시 중단됐어요. 소리를 껐다 켜 주세요.");
+            } else if (interrupted) {
+              interrupted = false;
+              render();
+              play();
+            }
+          };
+        }
+        const ready = () => {
+          if (closed || !enabled || request !== pending) return;
+          if (active === run) {
+            run.rows.forEach((row, i) =>
+              schedule(i, first && i === 0 && Date.now() - run.start < 800),
+            );
+          } else {
+            begin(-1, ctx.currentTime);
+            tone(-1, ctx.currentTime + 1, 520, 0.52);
+          }
+        };
+        if (ctx.state === "running") ready();
+        else
+          ctx
+            .resume()
+            .then(ready)
+            .catch(() => {
+              if (request === pending) unavailable();
+            });
+      } catch {
+        unavailable();
+      }
+    }
+    test.onclick = () => play();
+    toggle.onclick = () => {
+      enabled = !enabled;
+      render();
+      if (!enabled) cancel();
+      else play();
+    };
+    render();
+    return {
+      start() {
+        test.hidden = true;
+        play(true);
+      },
+      update(i, early = false) {
+        if (!enabled || ctx?.state !== "running") return;
+        try {
+          cancel(i);
+          schedule(i, early);
+        } catch {
+          unavailable();
+        }
+      },
+      close() {
+        closed = true;
+        cancel();
+        if (ctx) ctx.close().catch(() => {});
+      },
+    };
+  }
   function showTimer(id) {
     const r = recipes.find((x) => x.id === id);
     const heading = lead(
@@ -524,13 +677,18 @@ function personalBrew({
       <div class="pbDial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93" fill="none" stroke="var(--wash)" stroke-width="7"/><circle id="pbArc" cx="100" cy="100" r="93" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/></svg><div><small>총 추출 시간</small><strong id="pbElapsed" role="timer">0:00</strong><b id="pbPhase"></b></div></div>
       <div class="pbWater"><div><small>이번 주입량</small><strong id="pbWater"></strong></div><div><small>저울 누적량</small><strong id="pbTotal"></strong></div></div>
       <p id="pbCue"></p>${valve ? '<p class="hint">밸브 · ' + esc(valve) + "</p>" : ""}
+      <div class="stack pbSoundRow"><div class="between">
+        <button type="button" id="pbSound" class="pill" aria-label="주입 안내 소리"></button>
+        <button type="button" id="pbListen" class="txt">▷ 소리 미리 듣기</button>
+      </div><small id="pbSoundHint" role="status"></small></div>
       <div id="pbActions" class="stack"></div></section>
       <section class="panel stack"><h2>주입 순서</h2><p class="sub">${info(r)}</p>
       <table class="pbPlan"><thead><tr><th>단계</th><th>시작</th><th>이번 물</th><th>누적</th><th>붓기</th></tr></thead><tbody>${plan}</tbody></table>
       ${Number(x.dilution) > 0 ? "<p>추출 후 가수 " + esc(x.dilution) + "g</p>" : ""}
-      <div id="pbLog" class="stack"></div><div class="help">첫 물을 부을 때 시작하세요. 계획에 따라 안내가 바뀌고, 실제 시각은 버튼을 누를 때만 기록돼요. 놓친 값은 컵노트에서 수정하세요.</div>
+      <div id="pbLog" class="stack"></div><div class="help">화면을 켜 두고 첫 물을 부을 때 시작하세요. 소리는 계획에 맞춰 울리고, 실제 시각은 버튼을 누를 때만 기록돼요. 놓친 값은 컵노트에서 수정하세요.</div>
       ${goBtn("저장한 레시피 보기", edit(id), "edit", "txt")}</section></div>`;
     const run = { r, rows, goal, marks: [], pour: null };
+    sound = pourSounds(run);
     drawTimer(run, 0);
     $("pbActions").onclick = (e) => {
       const action = e.target.closest("[data-brew]")?.dataset.brew;
@@ -543,6 +701,7 @@ function personalBrew({
         run.marks[0] = { start: 0 };
         $("pbStatus").textContent = "추출 중";
         interval = setInterval(tick, 200);
+        sound.start();
         keepAwake();
       } else if (active !== run) return;
       else {
@@ -557,6 +716,8 @@ function personalBrew({
               grams: "",
             };
           });
+          sound.close();
+          sound = null;
           clearInterval(interval);
           active = null;
           cupNotes.fromTimer({
@@ -575,6 +736,7 @@ function personalBrew({
           if (t <= mark.start)
             return toast("1초 이상 지난 뒤 완료를 눌러 주세요.");
           mark.end = t;
+          sound.update(run.pour);
           run.pour = null;
         } else {
           const i = Number(action);
@@ -582,6 +744,7 @@ function personalBrew({
           if (run.marks.some((m) => m.start >= t)) return;
           run.pour = i;
           run.marks[i] = { start: t };
+          sound.update(i, t < rows[i].start);
         }
       }
       tick();
