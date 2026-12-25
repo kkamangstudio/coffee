@@ -608,9 +608,12 @@
     window.scrollTo(0, qBack[v]?.scroll || 0);
   }
   function predictor() {
+    const recipeId = new URLSearchParams(location.hash.split("?")[1]).get("recipe");
+    const openRecipe = admin && /^[a-f0-9-]{36}$/.test(recipeId || "");
     app.innerHTML =
       '<iframe title="레시피 예상 맛" id="calculator" src="./predict/?inside=1' +
       (guestPreview ? "&amp;public=1" : "") +
+      (openRecipe ? "#" + recipeId : "") +
       '"></iframe>';
     const frame = $("calculator");
     frame.onload = () => {

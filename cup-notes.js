@@ -518,19 +518,23 @@ const cupNotes = (() => {
     ]
       .filter(Boolean)
       .join(" · ");
+    const combined = [x.cupExtra, extra && "레시피 조건 · " + extra]
+      .filter(Boolean)
+      .join("\n");
     const values = {
       recipe: ("나만의 레시피 · " + title).slice(0, 200),
       bean: text(x.name),
       grams: number("dose"),
       water: number("water"),
       temperature: number("temp"),
-      dripper,
-      filter,
-      grinder,
-      grind,
-      pours,
+      dripper: x.cupDripper || dripper,
+      filter: x.cupFilter || filter,
+      grinder: grinder || x.cupGrinder,
+      grind: grind || x.cupGrind,
+      pours: pours || x.cupPours,
+      drink: x.cupDrink,
       roast: /^\d{4}-\d{2}-\d{2}$/.test(x.roastDate) ? x.roastDate : "",
-      extra: extra && "레시피 조건 · " + extra,
+      extra: combined.length > 2000 ? x.cupExtra : combined,
     };
     return Object.fromEntries(
       Object.entries(values).filter(([key, v]) => {
@@ -604,12 +608,21 @@ const cupNotes = (() => {
         if (k !== "extra" && !(k in values) && f[k].value === v) values[k] = "";
       }
       const recipeExtra = values.extra || "";
-      const lines = f.extra.value.split("\n");
-      if (importedExtra && lines.at(-1) === importedExtra) lines.pop();
-      const extra = lines.join("\n");
-      values.extra = lines.includes(recipeExtra)
-        ? extra
-        : [extra, recipeExtra].filter(Boolean).join("\n");
+      const current = f.extra.value;
+      const extra =
+        current === importedExtra
+          ? ""
+          : importedExtra && current.endsWith("\n" + importedExtra)
+            ? current.slice(0, -importedExtra.length - 1)
+            : current;
+      values.extra = [
+        extra,
+        ...recipeExtra
+          .split("\n")
+          .filter((line) => !extra.split("\n").includes(line)),
+      ]
+        .filter(Boolean)
+        .join("\n");
       if (values.extra.length > 2000) {
         status.textContent =
           "‘그 밖의 조건’이 너무 길어요. 내용을 줄인 뒤 다시 시도해 주세요.";
@@ -847,6 +860,95 @@ const cupNotes = (() => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
+  function offerRecipe(note) {
+    const wrap = $("#ntKeep");
+    if (!wrap || !admin || legacy || note.sample) return;
+    const input = cupRecipe.prepare(note);
+    const name = [
+      note.bean,
+      note.drink,
+      note.grams && note.grams + "g",
+      note.date,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const reference = [
+      !input.dripper && input.cupDripper,
+      !input.filter && input.cupFilter,
+      input.cupGrinder,
+      input.cupGrind,
+      input.cupPours,
+      input.cupExtra,
+    ].filter(Boolean);
+    wrap.innerHTML = `
+      <summary>나만의 레시피로 저장</summary>
+      <form class="ntKeepForm">
+        <label>레시피 이름<input name="title" required maxlength="300"></label>
+        <label>추출 방식<select name="method" required><option value="">추출 방식 선택</option></select></label>
+        <p class="ntHint">이 잔의 원두와 추출 조건만 새 레시피에 복사해요. 시음 소감과 맛 점수는 컵노트에 남습니다.</p>
+        ${reference.length ? `<div class="ntPrev"><b>원문으로 보관할 조건</b><p class="ntHint">${safe(reference.join("\n"))}</p></div>` : ""}
+        <div class="ntRow"><button type="button" class="ntLink">취소</button><button type="submit" class="ntAction">새 레시피 저장</button></div>
+      </form>
+      <div role="status" class="ntHint"></div>`;
+    const form = wrap.querySelector("form"),
+      f = form.elements,
+      status = wrap.querySelector('[role="status"]');
+    const titleInput = f.namedItem("title"),
+      methodInput = f.namedItem("method");
+    titleInput.value = name;
+    for (const [key, value] of Object.entries(cupRecipe.methods)) {
+      methodInput.add(new Option(value, key));
+    }
+    methodInput.value = input.method || "";
+    form.querySelector('[type="button"]').onclick = () => {
+      wrap.open = false;
+    };
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      if (busy || !admin || form.hidden) return;
+      const title = titleInput.value.trim();
+      if (!title) {
+        status.textContent = "레시피 이름을 입력해 주세요.";
+        titleInput.focus();
+        return;
+      }
+      const recipe = {
+        schema: 1,
+        title,
+        version: "컵노트 · " + note.date,
+        input: { ...input, method: methodInput.value },
+        result: null,
+      };
+      const find = $("#ntSearch");
+      busy = true;
+      find.disabled = true;
+      form.inert = true;
+      status.textContent = "나만의 레시피에 저장 중…";
+      try {
+        const result = await request("predictions", "POST", { recipe });
+        if (!wrap.isConnected || !admin) return;
+        form.hidden = true;
+        wrap.querySelector("summary").textContent = "나만의 레시피에 저장됨";
+        const a = document.createElement("a");
+        a.href = "#predict?recipe=" + encodeURIComponent(result.id);
+        a.className = "ntLink";
+        a.textContent = "저장한 레시피 열기";
+        status.textContent = "‘" + title + "’을 저장했어요. ";
+        status.append(a);
+        a.focus();
+      } catch (err) {
+        status.textContent =
+          err.status === 401
+            ? "로그인이 만료됐어요. 다시 로그인해 주세요."
+            : "저장을 확인하지 못했어요. 나만의 레시피 목록을 확인한 뒤 다시 시도해 주세요.";
+      } finally {
+        busy = false;
+        find.disabled = false;
+        form.inert = false;
+      }
+    };
+  }
+
   function show(n) {
     const same = notes.filter(
       (x) => x.bean === n.bean && x.id !== n.id && !!n.sample === !!x.sample,
@@ -883,6 +985,7 @@ const cupNotes = (() => {
                 .join("")}</dl>`
             : ""
         }
+        ${admin && !legacy && !n.sample ? '<details id="ntKeep"></details>' : ""}
         ${matches.length ? '<div class="ntBorder"><b>도감에서 보기</b><div class="ntChoice">' + matches.map(([url, t]) => '<a class="ntLink" href="' + url + '">' + safe(t) + " →</a>").join("") + "</div></div>" : ""}
         ${same.length ? '<div class="ntBorder"><b>같은 원두, 다른 잔</b>' + same.map((x) => link("/view/" + x.id, safe(x.date) + " · " + safe(summary(x)), "ntPick")).join("") + "</div>" : ""}
         <div class="ntRow ntBorder"><div class="ntChoice">${link("/edit/" + n.id, "수정", "ntButton")}<button id="ntDownload" class="ntButton">파일로 받기</button></div><button class="ntLink" id="ntRemove">삭제</button></div>
@@ -924,7 +1027,9 @@ const cupNotes = (() => {
         $("#ntRead").querySelector('a[href*="/edit/"]')?.remove();
         return;
       }
+      offerRecipe(n);
       $("#ntRemove").onclick = async () => {
+        if (busy) return;
         if (
           confirm("이 기록을 모든 기기에서 삭제할까요?") &&
           (await write(n, null))
@@ -1047,6 +1152,7 @@ const cupNotes = (() => {
       busy ||
       dirty ||
       $("#ntForm") ||
+      $("#ntKeep[open]") ||
       !$("#ntBody")
     )
       return;

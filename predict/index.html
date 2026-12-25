@@ -629,6 +629,23 @@ input[type="date"] {
   font-weight: 650;
   appearance: auto;
 }
+#cupSource {
+  margin: 12px 0;
+  border: 1px solid #d6b899;
+  background: #fff9ef;
+  border-radius: 12px;
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+}
+#cupSource summary {
+  color: #754226;
+  font-weight: 650;
+  cursor: pointer;
+}
+#cupSource .hint {
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
 #notice:not(:empty) {
   color: #235942;
   background: #f7f7ec;
@@ -1562,6 +1579,7 @@ nav a:hover strong {
 <button type="button" id="example" class="link">예시</button>
 <button type="button" id="new-recipe" class="link">입력 초기화</button></div></div>
 <div id="notice" role="status"></div>
+<details id="cupSource" hidden><summary></summary><div class="hint"></div></details>
 <div class="tab mobile" id="tabs"><button id="input-tab" aria-controls="recipe" aria-pressed="true">레시피 입력</button><button id="result-tab" aria-controls="result" aria-pressed="false">예상 맛</button></div>
 <noscript>자바스크립트를 실행할 수 있는 브라우저에서 열어 주세요.</noscript>
 <div class="layout">
@@ -3402,6 +3420,7 @@ if (
   location.replace("/#predict");
 const legacyLibrary = location.origin === "https://kkamangstudio.github.io";
 const storagePanel = document.querySelector(".storage");
+let openRecipeId = location.hash.slice(1);
 let admin = false,
   saving = false,
   generation = 0;
@@ -3486,6 +3505,12 @@ async function refreshLibrary() {
     );
     admin = true;
     showLibrary();
+    if (openRecipeId) {
+      const recipe = recipes.find(x => x.id === openRecipeId);
+      openRecipeId = "";
+      if (recipe) restore(recipe.input, recipe);
+      else notice("저장한 레시피를 찾지 못했어요. 다른 기록을 선택해 주세요.");
+    }
     if (!$("update").hidden && $("update").disabled)
       notice(
         "다른 기기에서 수정하거나 삭제한 기록이에요. ‘새로 저장’으로 사본을 만들거나 목록에서 최신 기록을 다시 열어 주세요.",
@@ -3513,6 +3538,7 @@ async function storeRecord(remove = false, update = false) {
   recipeActions();
   try {
     const entry = remove ? null : record();
+    if (update && previous.input.cupDate) entry.title = previous.title;
     if (entry && !validEntry(entry)) throw Error();
     const body = entry ? { recipe: entry } : {};
     if (remove || update) {
@@ -4973,7 +4999,34 @@ function historyInfo() {
       : "<p>계산 전 입력값만 저장했어요.</p>"
   }<p class="hint">위 결과는 현재 식으로 다시 계산한 값이에요.</p></details>`;
 }
+const cupLabels = {
+  cupDrink: "음료",
+  cupDuration: "실제 추출 시간",
+  cupDripper: "드리퍼",
+  cupFilter: "필터",
+  cupGrinder: "그라인더",
+  cupGrind: "분쇄 설정",
+  cupPours: "주입 순서와 시간",
+  cupExtra: "그 밖의 조건",
+};
+function cupSource() {
+  const box = $("cupSource");
+  const input = selected?.input;
+  box.hidden = !input?.cupDate;
+  box.querySelector("summary").textContent = box.hidden
+    ? ""
+    : ["컵노트에서 가져온 조건", input.cupDate, input.cupDuration && "실제 추출 " + input.cupDuration]
+        .filter(Boolean).join(" · ");
+  box.querySelector("div").textContent = box.hidden
+    ? ""
+    : Object.entries(cupLabels)
+        .filter(([k]) => input[k])
+        .map(([k, label]) => label + " · " + input[k])
+        .concat("컵노트 원문은 참고용입니다. 예상 맛은 아래 입력칸의 값으로 계산합니다.")
+        .join("\n");
+}
 function render() {
+  cupSource();
   const f = snapshot();
   $("summary").textContent = [
     isExample ? "예시 레시피" : selected ? "저장한 레시피" : "추출 전 예측",
@@ -5089,6 +5142,7 @@ function restore(f, entry = null) {
   for (const k of (f.overrides || "").split(",").filter(Boolean))
     beanOverrides.add(k);
   selected = entry;
+  $("cupSource").open = false;
   isExample = f === example;
   $("history").value = entry?.id ?? "";
   $("delete").disabled = !$("history").value || !!selected?.local;
@@ -5143,6 +5197,18 @@ function populateLibrary() {
 }
 function record() {
   const input = snapshot();
+  const source = selected?.input;
+  if (source?.cupDate) {
+    for (const k of ["cupDate", ...Object.keys(cupLabels)]) {
+      if (source[k]) input[k] = source[k];
+    }
+    // New input replaces an unparsed entry for the next cup.
+    if (input.dripper !== source.dripper) delete input.cupDripper;
+    if (input.filter !== source.filter) delete input.cupFilter;
+    if (input.grinder) delete input.cupGrinder;
+    if (input.grindValue) delete input.cupGrind;
+    if (input.mode === "steps" || input.times || input.pause) delete input.cupPours;
+  }
   input.linkedBean = linkedBean;
   input.overrides = [...beanOverrides].join(",");
   input.ratioBased = ratioBased ? "yes" : "no";
@@ -5205,7 +5271,7 @@ function validEntry(e) {
     !Object.entries(f).every(
       ([k, v]) =>
         ["rows", "words"].includes(k) ||
-        (typeof v === "string" && v.length < 500),
+        (typeof v === "string" && v.length <= (["cupPours", "cupExtra"].includes(k) ? 2000 : 499)),
     )
   )
     return false;

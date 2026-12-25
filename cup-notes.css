@@ -111,6 +111,26 @@
       gap: 15px;
       min-width: 0;
     }
+    #ntKeep {
+      padding: 14px 16px;
+      background: var(--tint);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    #ntKeep summary {
+      cursor: pointer;
+    }
+    .ntKeepForm {
+      display: grid;
+      gap: 13px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #ntKeep .ntPrev p {
+      white-space: pre-line;
+    }
+    #ntKeep [role="status"]:not(:empty) {
+      margin-top: 8px;
+    }
     #ntRecipes {
       min-width: 0;
       padding-bottom: 14px;
