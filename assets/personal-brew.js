@@ -449,7 +449,7 @@ function personalBrew({
       test = $("pbListen"),
       hint = $("pbSoundHint");
     const message =
-      "3초 전부터 매초 한 번, 시작은 높게 두 번, 멈춤은 낮게 한 번 울려요." +
+      "이번 물과 저울 누적량을 읽고 3초를 세요. 높게 두 번은 시작, 낮게 한 번은 멈춤이에요." +
       (run.rows.some((s) => !s.d)
         ? " 붓는 시간이 없는 단계는 멈춤음이 없어요."
         : "");
@@ -460,13 +460,98 @@ function personalBrew({
       pending = 0;
     const sounds = new Set();
 
+    // Keep the recipe on device. Only the planned gram values are spoken.
+    const synth = window.speechSynthesis;
+    let speech,
+      lastSpoken = 0;
+    function localVoice() {
+      try {
+        return synth
+          ?.getVoices()
+          .find((v) => v.localService && /^ko(-|_|$)/i.test(v.lang));
+      } catch {
+        return null;
+      }
+    }
+    localVoice(); // Some browsers populate the list asynchronously.
+    let speechWarning = "";
+    function stopSpeech() {
+      if (!speech) return;
+      const { finish } = speech;
+      finish();
+      synth.cancel();
+    }
+    function announce(index, limit) {
+      const row = run.rows[index];
+      const voice = localVoice();
+      if (!voice || !window.SpeechSynthesisUtterance) {
+        speechWarning = "기기에서 한국어 음성을 찾지 못해 신호음만 울려요.";
+        render();
+        return;
+      }
+      return new Promise((resolve) => {
+        const line = new SpeechSynthesisUtterance(
+          "이번에 " + row.g + "그램, 저울 " + row.total + "그램까지.",
+        );
+        line.lang = "ko-KR";
+        line.voice = voice;
+        line.rate = 1.1;
+        function finish(failed = false) {
+          if (speech?.line !== line) return;
+          clearTimeout(deadline);
+          speech = null;
+          if (failed) {
+            speechWarning = "음성 안내가 원활하지 않아 신호음으로 안내해요.";
+            render();
+          }
+          resolve();
+        }
+        const deadline = setTimeout(() => {
+          finish(true);
+          synth.cancel();
+        }, limit);
+        speech = { index, line, finish };
+        line.onend = () => finish();
+        line.onerror = () => finish(true);
+        synth.speak(line);
+      }).catch(() => {
+        if (speech?.index === index) speech.finish(true);
+        else {
+          speechWarning = "한국어 음성을 재생할 수 없어 신호음만 울려요.";
+          render();
+        }
+      });
+    }
+    function guideNext(i) {
+      if (!enabled || closed || interrupted || ctx?.state !== "running") return;
+      const t = (Date.now() - run.start) / 1000;
+      const next = run.rows[i + 1];
+      if (speech && (speech.index <= i || !next || next.start - t <= 3.25))
+        stopSpeech();
+      if (!next || lastSpoken >= i + 1 || next.start - t > 9) return;
+      const room = next.start - t - 3.25;
+      // Leave the three countdown clicks unobstructed, even after a late pour.
+      if (room < 3.6) return;
+      const current = run.rows[i],
+        mark = run.marks[i];
+      const end =
+        mark?.end ?? (mark?.start ?? current.start) + current.d + 0.52;
+      if (t < end) return;
+      lastSpoken = i + 1;
+      announce(i + 1, room * 1000);
+    }
+    function startClock() {
+      if (active === run && run.start === null) run.start = Date.now() + 3000;
+    }
     function render(note) {
       toggle.textContent = enabled ? "소리 켜짐" : "소리 꺼짐";
       toggle.setAttribute("aria-pressed", String(enabled));
       test.disabled = !enabled;
-      hint.textContent = note || (enabled ? message : "화면으로만 안내해요.");
+      hint.textContent =
+        note || (enabled ? speechWarning || message : "화면으로만 안내해요.");
     }
     function cancel(index) {
+      if (index === undefined) stopSpeech();
       for (const sound of sounds) {
         if (
           index !== undefined &&
@@ -535,13 +620,14 @@ function personalBrew({
     }
     function unavailable() {
       if (closed) return;
+      startClock();
       enabled = false;
       cancel();
       render(
         "소리를 재생할 수 없어요. 기기 설정을 확인하고 소리를 다시 켜 주세요.",
       );
     }
-    function play(first = false) {
+    async function play(first = false) {
       if (!enabled || closed) return;
       const request = ++pending;
       cancel();
@@ -549,7 +635,8 @@ function personalBrew({
         if (!ctx) {
           ctx = new AudioContext();
           ctx.onstatechange = () => {
-            if (!enabled || closed || active !== run) return;
+            if (!enabled || closed || active !== run || run.start === null)
+              return;
             if (ctx.state !== "running") {
               interrupted = true;
               cancel();
@@ -561,41 +648,54 @@ function personalBrew({
             }
           };
         }
-        const ready = () => {
+        // Unlock audio and start speech in the original tap. The clock starts
+        // only after the introduction, independently of the audio resume promise.
+        const resumed =
+          ctx.state === "running"
+            ? true
+            : ctx.resume().then(
+                () => true,
+                () => false,
+              );
+        if (first || !active) {
+          speechWarning = "";
+          render();
+          await announce(0, 7000);
           if (closed || !enabled || request !== pending) return;
-          if (active === run) {
-            run.rows.forEach((row, i) => schedule(i, false, first));
-          } else {
-            const at = ctx.currentTime + 3;
-            countdown(-1, at, at - 3);
-            begin(-1, at);
-            tone(-1, at + 1, 520, 0.52);
-          }
-        };
-        if (ctx.state === "running") ready();
-        else
-          ctx
-            .resume()
-            .then(ready)
-            .catch(() => {
-              if (request === pending) unavailable();
-            });
+          if (first) startClock();
+        }
+        const ready = await resumed;
+        if (closed || !enabled || request !== pending) return;
+        if (!ready) return unavailable();
+        if (active === run) {
+          run.rows.forEach((row, i) => schedule(i, false, first));
+        } else {
+          const at = ctx.currentTime + 3;
+          countdown(-1, at, at - 3);
+          begin(-1, at);
+          tone(-1, at + 1, 520, 0.52);
+        }
       } catch {
-        unavailable();
+        if (request === pending) unavailable();
       }
     }
     test.onclick = () => play();
     toggle.onclick = () => {
       enabled = !enabled;
       render();
-      if (!enabled) cancel();
-      else play();
+      if (!enabled) {
+        pending++;
+        cancel();
+        startClock();
+      } else play();
     };
     render();
     return {
+      guideNext,
       start() {
         test.hidden = true;
-        play(true);
+        if (enabled) play(true);
+        else startClock();
       },
       reset() {
         pending++;
@@ -605,6 +705,7 @@ function personalBrew({
       update(i, early = false) {
         if (!enabled || ctx?.state !== "running") return;
         try {
+          if (speech?.index === i) stopSpeech();
           cancel(i);
           schedule(i, early);
           const next = run.rows[i + 1];
@@ -718,7 +819,7 @@ function personalBrew({
       <section class="panel stack"><h2>주입 순서</h2><p class="sub">${info(r)}</p>
       <table class="pbPlan"><thead><tr><th>단계</th><th>시작</th><th>이번 물</th><th>누적</th><th>붓기</th></tr></thead><tbody>${plan}</tbody></table>
       ${Number(x.dilution) > 0 ? "<p>추출 후 가수 " + esc(x.dilution) + "g</p>" : ""}
-      <div id="pbLog" class="stack"></div><div class="help">화면을 켜 두세요. 처음 3초는 준비 시간으로, 추출 시간에서 제외돼요. 첫 물 이후의 실제 주입 시각은 버튼을 누를 때 기록돼요. 놓친 값은 컵노트에서 수정하세요.</div>
+      <div id="pbLog" class="stack"></div><div class="help">화면을 켜 두세요. 첫 물 안내와 준비 3초는 추출 시간에서 제외돼요. 다음 주입은 약 9초 전에 안내해요. 시간이 부족하면 신호음만 울려요. 첫 물 이후의 실제 주입 시각은 버튼을 누를 때 기록돼요. 놓친 값은 컵노트에서 수정하세요.</div>
       ${goBtn("저장한 레시피 보기", edit(id), "edit", "txt")}</section></div>`;
     const run = { r, rows, goal, marks: [], pour: null };
     sound = pourSounds(run);
@@ -729,7 +830,7 @@ function personalBrew({
       if (action === "start") {
         if (active) return;
         active = run;
-        run.start = Date.now() + 3000;
+        run.start = null;
         $("pbTimeLabel").textContent = "첫 물까지";
         $("pbPhase").textContent = "뜸 준비";
         $("pbActions").innerHTML =
@@ -740,7 +841,10 @@ function personalBrew({
         keepAwake();
       } else if (active !== run) return;
       else {
-        if (action === "cancel" && Date.now() < run.start) {
+        if (
+          action === "cancel" &&
+          (run.start === null || Date.now() < run.start)
+        ) {
           stopClock();
           sound.reset();
           $("pbTimeLabel").textContent = "총 추출 시간";
@@ -800,8 +904,15 @@ function personalBrew({
   function tick() {
     if (!active || !$("pbActions")) return;
     if (!active.marks.length) {
+      if (active.start === null) {
+        $("pbTimeLabel").textContent = "첫 물 안내";
+        $("pbElapsed").textContent = active.rows[0].g + "g";
+        $("pbCue").textContent = "음성 안내 후 3초를 세요";
+        return;
+      }
       const left = Math.ceil((active.start - Date.now()) / 1000);
       if (left > 0) {
+        $("pbTimeLabel").textContent = "첫 물까지";
         $("pbElapsed").textContent = left + "초";
         $("pbCue").textContent = "첫 물 " + active.rows[0].g + "g을 준비하세요";
         return;
@@ -819,6 +930,7 @@ function personalBrew({
       rows.findLastIndex((s) => s.start <= t),
       marks.findLastIndex(Boolean),
     );
+    if (active === run) sound.guideNext(idx);
     const s = rows[idx],
       next = rows[idx + 1]?.start ?? goal;
     const mark = marks[idx],
@@ -859,7 +971,7 @@ function personalBrew({
       !!active && (over || t - s.start < 3 || next - t <= 5),
     );
     $("pbCue").textContent = !active
-      ? "시작을 누르고 3초 뒤에 첫 물을 부으세요"
+      ? "3초 카운트다운이 끝나면 첫 물을 부으세요"
       : over
         ? run.r.record.input.end === "stop"
           ? "드리퍼를 들고 추출을 종료하세요"
