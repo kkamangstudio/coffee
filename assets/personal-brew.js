@@ -457,7 +457,10 @@ function personalBrew({
       /* Use the default when storage is unavailable. */
     }
     const signals =
-      "3초 전부터 매초 한 번, 시작은 높게 두 번, 멈춤은 낮게 한 번 울려요." +
+      (Number.isFinite(run.goal)
+        ? "주입과 종료 안내 3초 전부터 매초 한 번 울려요. "
+        : "주입 3초 전부터 매초 한 번 울려요. ") +
+      "시작은 높게 두 번, 멈춤은 낮게 한 번이에요." +
       (run.rows.some((s) => !s.d)
         ? " 붓는 시간이 없는 단계는 멈춤음이 없어요."
         : "");
@@ -580,11 +583,7 @@ function personalBrew({
       const room = next.start - t - 3.25;
       // Leave the three countdown clicks unobstructed, even after a late pour.
       if (room < 3.6) return;
-      const current = run.rows[i],
-        mark = run.marks[i];
-      const end =
-        mark?.end ?? (mark?.start ?? current.start) + current.d + 0.52;
-      if (t < end) return;
+      if (t < afterPour(i)) return;
       lastSpoken = i + 1;
       announce(i + 1, room * 1000);
     }
@@ -646,6 +645,11 @@ function personalBrew({
           tone(i, Math.max(ctx.currentTime, at - n), 760, 0.08);
       }
     }
+    function afterPour(i) {
+      const row = run.rows[i],
+        mark = run.marks[i];
+      return mark?.end ?? (mark?.start ?? row.start) + row.d + 0.52;
+    }
     function schedule(i, startNow = false, first = false) {
       const row = run.rows[i],
         mark = run.marks[i];
@@ -660,20 +664,26 @@ function personalBrew({
       else if (!mark && row.start > t) {
         const at = now + row.start - t;
         // Never count over the previous pour or repeat missed cues on resume.
-        const prev = run.rows[i - 1],
-          actual = run.marks[i - 1];
-        const ready =
-          actual?.end ?? (actual?.start ?? prev.start) + prev.d + 0.52;
-        countdown(i, at, Math.max(now, now + ready - t));
+        countdown(i, at, Math.max(now, now + afterPour(i - 1) - t));
         begin(i, at);
       }
-      if (!row.d || mark?.end != null) return;
-      const until = Math.min(
-        (mark?.start ?? row.start) + row.d,
-        run.rows[i + 1]?.start ?? Infinity,
-        Number.isFinite(run.goal) ? run.goal : Infinity,
-      );
-      if (until > t) tone(i, now + until - t, 520, 0.52);
+      if (row.d && mark?.end == null) {
+        const until = Math.min(
+          (mark?.start ?? row.start) + row.d,
+          run.rows[i + 1]?.start ?? Infinity,
+          Number.isFinite(run.goal) ? run.goal : Infinity,
+        );
+        if (until > t) tone(i, now + until - t, 520, 0.52);
+      }
+      // Keep the final clicks on the last pour's schedule so edits and mute
+      // cancel them together without moving the recipe's cutoff.
+      if (
+        i === run.rows.length - 1 &&
+        Number.isFinite(run.goal) &&
+        run.goal > t
+      ) {
+        countdown(i, now + run.goal - t, Math.max(now, now + afterPour(i) - t));
+      }
     }
     function unavailable() {
       if (closed) return;
