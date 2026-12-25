@@ -91,6 +91,8 @@
 
 [레시피 예상 맛](https://coffee.kkamangstudio.workers.dev/predict/)은 홈 상단, 레시피 도감과 통합 검색에서 엽니다. 원두량과 물량을 입력하고 배전도와 추출 조건을 보완하면 계산 가능한 맛을 비교합니다. 예상치와 실제 시음 기록은 구분합니다. 계산식을 갱신해도 `predict/index.html` 경로를 유지합니다.
 
+방문자는 레시피를 입력하고 계산 결과를 비교할 수 있습니다. 저장·삭제와 파일 불러오기는 [관리자 로그인](https://coffee.kkamangstudio.workers.dev/#my-recipes/notes) 후 이용할 수 있습니다. 저장할 때마다 D1에 관리자 전용 사본이 추가됩니다. 다른 기기에서 로그인하고 예상 맛 화면을 열면 같은 기록을 볼 수 있습니다. 기존 브라우저 기록은 그대로 유지하며 자동으로 전송하지 않습니다.
+
 ### 레시피 도감
 
 [레시피 도감](https://coffee.kkamangstudio.workers.dev/#recipes)에는 유튜브를 보고 정리한 레시피 18개와 비교 시연 1개를 싣습니다. `recipes.js`의 공개 목록으로 도감과 전체 검색을 구성합니다. [두 레시피 비교](https://coffee.kkamangstudio.workers.dev/#recipes/compare)와 [한 단계씩 보기](https://coffee.kkamangstudio.workers.dev/#recipe/an-hot/steps)를 지원합니다. 주입량, 저울 누적량, 서버에 받은 원액과 나중에 더하는 물을 구분합니다.
