@@ -670,9 +670,6 @@
   .ntPourRow > :first-child {text-align:left}
   .ntPourRow > :last-child {text-align:right;overflow-wrap:anywhere}
   .ntPourRunning {color:var(--green)}
-  .brewTime {gap:3px}
-  .brewTime > span::after {right:6px;width:5px;height:5px}
-  .brewTime > span select {padding:0 12px 0 2px;font-size:15px}
   input[type=number] {
     margin:0; padding:0 2px; text-align:center;
     font-weight:550; appearance:textfield;
@@ -695,15 +692,12 @@
   @container (max-width:345px){
     .ntPourRow {grid-template-columns:24px 108px repeat(2,minmax(0,1fr)) 45px;gap:4px}
     .ntPourHead {font-size:11px}
-    .brewTime > span select {font-size:14px}
     .ntHint,.ntLink,.ntPourTotal {font-size:13px}
   }
   @container (max-width:294px){
     .ntPourRow {grid-template-columns:21px 91px minmax(0,1fr) 52px 39px;gap:2px;font-size:13px}
     .ntPourHead {font-size:10px}
     input[type=number] {font-size:14px;padding:0}
-    .brewTime > span select {padding:0}
-    .brewTime > span::after {display:none}
     .ntHint,.ntLink,.ntPourTotal {font-size:12px}
   }
 }

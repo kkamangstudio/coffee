@@ -674,7 +674,7 @@ const cupNotes = (() => {
       if (rows.childElementCount >= 10) return;
       const row = append();
       check();
-      row.querySelector("select").focus();
+      row.querySelector(".brewClockField").focus();
     };
     remove.onclick = () => {
       rows.lastElementChild.remove();

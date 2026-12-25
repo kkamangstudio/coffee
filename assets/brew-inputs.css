@@ -1,51 +1,8 @@
 .brewTime {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
   min-width: 0;
-}
-.brewTime > span {
-  position: relative;
-  min-width: 0;
-}
-.brewTime > span::after {
-  content: "";
-  position: absolute;
-  right: 10px;
-  top: calc(50% - 5px);
-  width: 6px;
-  height: 6px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-  pointer-events: none;
-  opacity: 0.75;
-}
-.brewTime > span select,
-#journal .brewTime > span select {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  height: 44px;
-  appearance: none;
-  -webkit-appearance: none;
-  padding: 0 18px 0 4px;
-  border-radius: 10px;
-  text-align: center;
-  text-align-last: center;
-  font-size: 16px;
-  font-weight: 550;
-  color: inherit;
-  background: var(--card, #fffdf7);
-  border: 1px solid var(--control-line, #d5b99c);
-  font-variant-numeric: tabular-nums;
-}
-.brewTime select:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 1px;
 }
 .brewTime > small {
-  grid-column: 1/-1;
+  display: block;
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -53,4 +10,274 @@
 .brewTime input[type="hidden"],
 #journal .brewTime input[type="hidden"] {
   display: none;
+}
+.brewTime .brewClockField,
+#journal .brewTime .brewClockField {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 44px;
+  padding: 0 2px;
+  min-width: 0;
+  cursor: pointer;
+  background: var(--card, #fffdf7);
+  color: inherit;
+  border: 1px solid var(--control-line, #d5b99c);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.brewClockField svg {
+  width: 17px;
+  min-width: 12px;
+  color: var(--accent, #9b401f);
+}
+.brewTime .brewClockField:focus-visible,
+dialog.brewClock :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+html:has(dialog.brewClock[open]) {
+  overflow: hidden;
+}
+dialog.brewClock {
+  --card: #fffaf1;
+  --ink: #36251b;
+  --muted: #79634e;
+  --line: #decbb3;
+  --accent: #9b401f;
+  --soft: #f2e3cf;
+  --on: #fffaf1;
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    sans-serif;
+  word-break: keep-all;
+  overscroll-behavior: contain;
+  width: min(368px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 20px);
+  margin: auto;
+  padding: 18px 21px 20px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  box-shadow: 0 20px 72px #140b0340;
+}
+
+:root.dark dialog.brewClock {
+  --card: #2d2721;
+  --ink: #fcf3df;
+  --muted: #cebead;
+  --line: #5e4d3e;
+  --accent: #ffae7c;
+  --soft: #43362b;
+  --on: #301d11;
+}
+dialog.brewClock::backdrop {
+  background: rgba(26, 16, 10, 0.5);
+}
+dialog.brewClock,
+dialog.brewClock * {
+  box-sizing: border-box;
+}
+dialog.brewClock [hidden] {
+  display: none !important;
+}
+dialog.brewClock :is(button, input) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 11px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+dialog.brewClock button {
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 12px;
+  touch-action: manipulation;
+}
+dialog.brewClock button:hover {
+  background: var(--soft);
+}
+dialog.brewClock h2 {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0;
+}
+dialog.brewClock :is(.bcTitle, .bcActions, .adjust, .digital) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+dialog.brewClock #bc-close {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--muted);
+  min-width: 44px;
+  margin-right: -8px;
+}
+dialog.brewClock .digital {
+  justify-content: center;
+  margin: 8px 0 16px;
+  gap: 11px;
+}
+dialog.brewClock .digital button {
+  height: 66px;
+  padding: 0 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  font-size: 36px;
+  letter-spacing: -0.03em;
+  font-weight: 670;
+  line-height: 64px;
+  background: var(--soft);
+  border: 1px solid transparent;
+  min-width: 95px;
+}
+dialog.brewClock .digital span {
+  font-size: 15px;
+  font-weight: 600;
+}
+dialog.brewClock .digital strong {
+  color: var(--muted);
+  font-size: 28px;
+}
+dialog.brewClock .digital [aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--card));
+}
+dialog.brewClock #bc-face {
+  touch-action: none;
+  user-select: none;
+  margin: auto;
+  position: relative;
+  border-radius: 50%;
+  width: min(100%, 282px);
+  aspect-ratio: 1;
+  background: var(--soft);
+  cursor: crosshair;
+  display: block;
+}
+dialog.brewClock #bc-face svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+dialog.brewClock #bc-marks {
+  stroke: var(--muted);
+  stroke-linecap: round;
+}
+dialog.brewClock #bc-numbers {
+  font-size: 17px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+dialog.brewClock .adjust {
+  margin: 16px auto 12px;
+  max-width: 292px;
+}
+dialog.brewClock .adjust button {
+  background: var(--soft);
+  min-width: 74px;
+  font-size: 15px;
+  color: var(--accent);
+}
+dialog.brewClock .adjust #bc-type {
+  font-size: 14px;
+  color: var(--muted);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+dialog.brewClock .bcActions {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+dialog.brewClock .bcActions button {
+  min-width: 68px;
+}
+dialog.brewClock #bc-apply {
+  background: var(--accent);
+  color: var(--on);
+  min-width: 110px;
+}
+dialog.brewClock #bc-clear {
+  color: var(--muted);
+  margin-right: auto;
+  padding: 0 6px;
+}
+dialog.brewClock #bc-typed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--soft);
+  border-radius: 20px;
+  padding: 26px 10px;
+}
+dialog.brewClock #bc-typed input {
+  width: 35%;
+  background: var(--card);
+  padding: 8px;
+  font-size: 23px;
+  text-align: center;
+}
+dialog.brewClock #bc-alert {
+  font-size: 13px;
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  dialog.brewClock {
+    padding: 12px 18px 16px;
+  }
+}
+@media (max-width: 355px), (max-height: 640px) {
+  dialog.brewClock {
+    padding: 9px 14px 12px;
+  }
+  dialog.brewClock .digital {
+    margin: 3px 0 10px;
+  }
+  dialog.brewClock .digital button {
+    font-size: 30px;
+    line-height: 52px;
+    height: 54px;
+  }
+  dialog.brewClock .adjust {
+    margin: 8px auto;
+  }
+  dialog.brewClock .bcActions {
+    padding-top: 9px;
+  }
+  dialog.brewClock #bc-face {
+    max-width: 235px;
+  }
+  dialog.brewClock .bcActions button {
+    padding: 0 7px;
+    min-width: 49px;
+  }
+  dialog.brewClock #bc-apply {
+    min-width: 88px;
+  }
 }
