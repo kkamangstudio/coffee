@@ -484,6 +484,7 @@ function personalBrew({
       rateSlider.value = savedRate;
     // Give slower speech extra time without moving the countdown or brew clock.
     const speechStretch = () => Math.max(1, 1.1 / rateSlider.valueAsNumber);
+    const weightPauseMs = 450;
     let cueVolume = level(cueVolumeKey);
     const signals =
       (Number.isFinite(run.goal)
@@ -543,11 +544,12 @@ function personalBrew({
       const row = run.rows[index];
       return speak(
         index,
-        "이번에 " + row.g + "그램, 저울 " + row.total + "그램까지.",
+        "이번엔 " + row.g + "그램.",
         limit,
+        "저울은 " + row.total + "그램까지예요.",
       );
     }
-    function speak(index, text, limit) {
+    function speak(index, text, limit, followUp) {
       const voice = localVoice();
       if (!voice || !window.SpeechSynthesisUtterance) {
         speechWarning = "기기에서 한국어 음성을 찾지 못해 신호음만 울려요.";
@@ -559,14 +561,12 @@ function personalBrew({
         render();
       }
       return new Promise((resolve) => {
-        const line = new SpeechSynthesisUtterance(text);
-        line.lang = "ko-KR";
-        line.voice = voice;
-        line.rate = rateSlider.valueAsNumber;
-        line.volume = voiceVolume / 100;
+        const rate = rateSlider.valueAsNumber;
+        let pause;
         function finish(failed = false) {
-          if (speech?.line !== line) return;
+          if (speech?.finish !== finish) return;
           clearTimeout(deadline);
+          clearTimeout(pause);
           speech = null;
           if (failed) {
             speechWarning = "음성 안내가 원활하지 않아 신호음으로 안내해요.";
@@ -578,16 +578,28 @@ function personalBrew({
           finish(true);
           synth.cancel();
         }, limit);
-        speech = { index, line, finish };
-        line.onend = () => finish();
-        line.onerror = () => finish(true);
-        synth.speak(line);
-      }).catch(() => {
-        if (speech?.index === index) speech.finish(true);
-        else {
-          speechWarning = "한국어 음성을 재생할 수 없어 신호음만 울려요.";
-          render();
+        // Both weights share one deadline and one cancellation, including the pause.
+        function say(phrase, next) {
+          if (speech?.finish !== finish) return;
+          try {
+            const line = new SpeechSynthesisUtterance(phrase);
+            line.lang = "ko-KR";
+            line.voice = voice;
+            line.rate = rate;
+            line.volume = voiceVolume / 100;
+            line.onend = () => {
+              if (speech?.finish !== finish) return;
+              if (next) pause = setTimeout(() => say(next), weightPauseMs);
+              else finish();
+            };
+            line.onerror = () => finish(true);
+            synth.speak(line);
+          } catch {
+            finish(true);
+          }
         }
+        speech = { index, finish };
+        say(text, followUp);
       });
     }
     function guideNext(i, removalDue) {
@@ -612,9 +624,10 @@ function personalBrew({
       }
       if (!next || lastSpoken >= i + 1) return;
       const room = next.start - t - 3.25;
+      const speakingTime = room - weightPauseMs / 1000;
       // Leave the three countdown clicks unobstructed, even after a late pour.
       const stretch = speechStretch();
-      if (room > 5.75 * stretch || room < 3.6 * stretch) return;
+      if (speakingTime > 5.75 * stretch || speakingTime < 4 * stretch) return;
       if (t < afterPour(i)) return;
       lastSpoken = i + 1;
       announce(i + 1, room * 1000);
@@ -982,8 +995,8 @@ function personalBrew({
           <input id="pbVoiceVolume" type="range" min="0" max="100" step="1" value="100">
           <output for="pbVoiceVolume" id="pbVoicePercent">100%</output>
           <label for="pbVoiceRate">음성 속도</label>
-          <input id="pbVoiceRate" type="range" min="0.8" max="1.5" step="0.1" value="1.1">
-          <output for="pbVoiceRate" id="pbRateValue">1.1×</output>
+          <input id="pbVoiceRate" type="range" min="0.6" max="1.5" step="0.1" value="0.8">
+          <output for="pbVoiceRate" id="pbRateValue">0.8×</output>
           <label for="pbCueVolume">카운트다운</label>
           <input id="pbCueVolume" type="range" min="0" max="100" step="1" value="100">
           <output for="pbCueVolume" id="pbCuePercent">100%</output>
