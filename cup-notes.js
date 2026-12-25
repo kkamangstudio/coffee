@@ -447,12 +447,13 @@ const cupNotes = (() => {
         102: "칼리타 102",
         Wave: "칼리타 웨이브",
         F70: "F70",
+        DV02: "빈플러스 DV02",
       },
       x.dripper,
     );
     const filter =
       label(
-        { cone: "원뿔형 종이", trap: "사다리꼴 종이", wave: "웨이브형 종이" },
+        { cone: "원뿔형 종이", trap: "사다리꼴 종이", wave: x.dripper === "DV02" ? "웨이브 185 종이" : "웨이브형 종이" },
         x.filter,
       ) || text(x.filter);
     const grinder =
