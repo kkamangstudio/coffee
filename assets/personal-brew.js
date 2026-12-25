@@ -468,9 +468,10 @@ function personalBrew({
       pending = 0;
     const sounds = new Set();
 
-    // Keep the recipe on device. Only the planned gram values are spoken.
+    // Keep the recipe on device. Speak planned weights and the removal cue only.
     const synth = window.speechSynthesis;
     let speech,
+      finishHandled = false,
       lastSpoken = 0;
     function localVoice() {
       try {
@@ -507,6 +508,13 @@ function personalBrew({
     }
     function announce(index, limit) {
       const row = run.rows[index];
+      return speak(
+        index,
+        "이번에 " + row.g + "그램, 저울 " + row.total + "그램까지.",
+        limit,
+      );
+    }
+    function speak(index, text, limit) {
       const voice = localVoice();
       if (!voice || !window.SpeechSynthesisUtterance) {
         speechWarning = "기기에서 한국어 음성을 찾지 못해 신호음만 울려요.";
@@ -518,9 +526,7 @@ function personalBrew({
         render();
       }
       return new Promise((resolve) => {
-        const line = new SpeechSynthesisUtterance(
-          "이번에 " + row.g + "그램, 저울 " + row.total + "그램까지.",
-        );
+        const line = new SpeechSynthesisUtterance(text);
         line.lang = "ko-KR";
         line.voice = voice;
         line.rate = 1.1;
@@ -550,7 +556,10 @@ function personalBrew({
         }
       });
     }
-    function guideNext(i) {
+    function guideNext(i, removalDue) {
+      if (finishHandled) return;
+      // A muted cue must not be replayed later when the user unmutes.
+      if (removalDue) finishHandled = true;
       if (
         !enabled ||
         !voiceEnabled ||
@@ -563,6 +572,10 @@ function personalBrew({
       const next = run.rows[i + 1];
       if (speech && (speech.index <= i || !next || next.start - t <= 3.25))
         stopSpeech();
+      if (removalDue) {
+        speak(null, run.finishCue, 7000);
+        return;
+      }
       if (!next || lastSpoken >= i + 1 || next.start - t > 9) return;
       const room = next.start - t - 3.25;
       // Leave the three countdown clicks unobstructed, even after a late pour.
@@ -872,7 +885,7 @@ function personalBrew({
       <p id="pbCue"></p>${valve ? '<p class="hint">밸브 · ' + esc(valve) + "</p>" : ""}
       <div class="stack pbSoundRow"><div class="row">
         <button type="button" id="pbSound" class="pill" aria-label="전체 소리"></button>
-        <button type="button" id="pbVoice" class="pill" aria-label="주입량 음성 안내"></button>
+        <button type="button" id="pbVoice" class="pill" aria-label="주입량과 드리퍼 제거 음성 안내"></button>
         <button type="button" id="pbListen" class="txt">▷ 미리 듣기</button>
       </div><small id="pbSoundHint" role="status"></small></div>
       <div id="pbActions" class="stack"></div></section>
@@ -881,7 +894,11 @@ function personalBrew({
       ${Number(x.dilution) > 0 ? "<p>추출 후 가수 " + esc(x.dilution) + "g</p>" : ""}
       <div id="pbLog" class="stack"></div><div class="help">화면을 켜 두세요. 첫 물 안내와 준비 3초는 추출 시간에서 제외돼요. 다음 주입은 약 9초 전에 안내해요. 시간이 부족하면 신호음만 울려요. 첫 물 이후의 실제 주입 시각은 버튼을 누를 때 기록돼요. 놓친 값은 컵노트에서 수정하세요.</div>
       ${goBtn("저장한 레시피 보기", edit(id), "edit", "txt")}</section></div>`;
-    const run = { r, rows, goal, marks: [], pour: null };
+    const finishCue =
+      x.end === "stop"
+        ? "지금 드리퍼를 빼 주세요."
+        : "물이 다 빠지면 드리퍼를 빼 주세요.";
+    const run = { r, rows, goal, finishCue, marks: [], pour: null };
     sound = pourSounds(run);
     drawTimer(run, 0);
     $("pbActions").onclick = (e) => {
@@ -990,7 +1007,6 @@ function personalBrew({
       rows.findLastIndex((s) => s.start <= t),
       marks.findLastIndex(Boolean),
     );
-    if (active === run) sound.guideNext(idx);
     const s = rows[idx],
       next = rows[idx + 1]?.start ?? goal;
     const mark = marks[idx],
@@ -998,9 +1014,21 @@ function personalBrew({
     const over = t >= goal,
       remaining = Math.ceil(start + s.d - t);
     const waiting = mark?.end != null || remaining <= 0;
+    const timedLift = run.r.record.input.end === "stop";
+    const hasGoal = Number.isFinite(goal);
+    // Without a target, a known final pour end can prompt a check for drainage.
+    // It cannot tell us that the bed is dry or supply a missing cutoff time.
+    const removalDue =
+      idx === rows.length - 1 &&
+      (hasGoal
+        ? over
+        : !timedLift && waiting && (s.d > 0 || mark?.end != null));
+    if (active === run) sound.guideNext(idx, removalDue);
     $("pbGoal").textContent =
-      (Number.isFinite(goal)
-        ? "목표 " + stamp(Math.round(goal)) + "　·　"
+      (hasGoal
+        ? (timedLift ? "드리퍼 들기 " : "목표 ") +
+          stamp(Math.round(goal)) +
+          "　·　"
         : "") +
       (idx + 1) +
       " / " +
@@ -1032,17 +1060,19 @@ function personalBrew({
     );
     $("pbCue").textContent = !active
       ? "3초 카운트다운이 끝나면 첫 물을 부으세요"
-      : over
-        ? run.r.record.input.end === "stop"
-          ? "드리퍼를 들고 추출을 종료하세요"
-          : "물이 다 빠지면 추출을 종료하세요"
+      : removalDue
+        ? run.finishCue
         : !waiting
           ? stage(idx) + " 주입 · " + remaining + "초 남음"
           : !Number.isFinite(next)
-            ? "물이 다 빠지면 추출을 종료하세요"
+            ? timedLift
+              ? "드리퍼를 들 시각이 설정되지 않았어요"
+              : run.finishCue
             : (idx + 1 < rows.length
                 ? stage(idx + 1) + " 주입까지 "
-                : "목표 시간까지 ") + stamp(Math.ceil(next - t));
+                : timedLift
+                  ? "드리퍼를 들 때까지 "
+                  : "목표 시간까지 ") + stamp(Math.ceil(next - t));
     const key = [idx, pour, mark?.start, mark?.end].join("/");
     if (run.key === key) return;
     run.key = key;
