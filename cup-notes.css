@@ -111,6 +111,29 @@
       gap: 15px;
       min-width: 0;
     }
+    #ntRecipes {
+      min-width: 0;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ntImport {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 8px;
+    }
+    .ntImport select {
+      margin: 0;
+      text-overflow: ellipsis;
+    }
+    .ntImport .ntButton {
+      padding-inline: 13px;
+    }
+    .ntImport .ntButton:disabled {
+      opacity: 0.62;
+      cursor: default;
+    }
     .ntPair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -362,6 +385,7 @@
       min-width: auto;
     }
     .ntFacts dd {
+      white-space: pre-line;
       font-weight: 650;
     }
     .ntPrev {
