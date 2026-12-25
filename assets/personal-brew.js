@@ -458,9 +458,9 @@ function personalBrew({
     }
     const signals =
       (Number.isFinite(run.goal)
-        ? "주입과 종료 안내 3초 전부터 매초 한 번 울려요. "
-        : "주입 3초 전부터 매초 한 번 울려요. ") +
-      "시작은 높게 두 번, 멈춤은 낮게 한 번이에요." +
+        ? "3초 전부터 주입은 매초 짧게 한 번, 드리퍼를 들 때는 매초 낮게 두 번 울려요. "
+        : "주입 3초 전부터 매초 짧게 한 번 울려요. ") +
+      "붓기 시작은 높게 두 번, 멈춤은 길게 한 번이에요." +
       (run.rows.some((s) => !s.d)
         ? " 붓는 시간이 없는 단계는 멈춤음이 없어요."
         : "");
@@ -639,10 +639,16 @@ function personalBrew({
       tone(i, at, 1060, 0.115);
       tone(i, at, 1060, 0.115, 0.175);
     }
-    function countdown(i, at, after) {
+    function countdown(i, at, after, kind = "pour") {
       for (let n = 3; n >= 1; n--) {
-        if (at - n >= after)
-          tone(i, Math.max(ctx.currentTime, at - n), 760, 0.08);
+        if (at - n < after) continue;
+        const beat = Math.max(ctx.currentTime, at - n);
+        if (kind === "lift") {
+          tone(i, beat, 440, 0.135);
+          tone(i, beat, 440, 0.135, 0.22);
+        } else {
+          tone(i, beat, 760, 0.08);
+        }
       }
     }
     function afterPour(i) {
@@ -682,7 +688,12 @@ function personalBrew({
         Number.isFinite(run.goal) &&
         run.goal > t
       ) {
-        countdown(i, now + run.goal - t, Math.max(now, now + afterPour(i) - t));
+        countdown(
+          i,
+          now + run.goal - t,
+          Math.max(now, now + afterPour(i) - t),
+          "lift",
+        );
       }
     }
     function unavailable() {
@@ -745,6 +756,7 @@ function personalBrew({
           countdown(-1, at, at - 3);
           begin(-1, at);
           tone(-1, at + 1, 520, 0.52);
+          if (Number.isFinite(run.goal)) countdown(-1, at + 5, at, "lift");
         }
       } catch {
         if (request === pending) unavailable();
