@@ -161,7 +161,7 @@ const cupNotes = (() => {
       <section class="ntPaper ntSign"><div class="ntFields">
       <span class="ntPrivate">${lock} 1 / 2 · 까망커피 관리자</span>
       <h1 tabindex="-1">${setup ? "첫 패스키 등록" : "관리자 로그인"}</h1>
-      <p class="ntHint">${setup ? "휴대폰과 PC에서 사용할 패스키를 저장하세요. 다음 단계에서 Google Authenticator를 연결합니다." : "등록한 패스키와 Google Authenticator의 6자리 코드가 필요해요. PC에 패스키가 없다면 다른 기기 사용을 선택하세요."}</p>
+      <p class="ntHint">${setup ? "패스키를 저장하세요. 기기 선택 창에 QR 코드가 뜨면 휴대폰 기본 카메라로 스캔하세요. Google Authenticator는 2단계에서 사용합니다." : "등록한 패스키로 본인 확인을 해 주세요. 다른 기기의 패스키를 쓰면 휴대폰 기본 카메라로 QR 코드를 스캔하세요. Google Authenticator는 2단계에서 사용합니다."}</p>
       <button class="ntAction" id="ntLogin">${setup ? "패스키 등록하기" : "패스키로 계속"}</button>
       <div id="ntStatus" role="status" hidden></div>
       </div></section>`;
@@ -175,7 +175,7 @@ const cupNotes = (() => {
           true,
         );
       button.disabled = true;
-      message("기기에서 인증을 완료해 주세요.");
+      message("패스키 QR 코드가 보이면 휴대폰 기본 카메라로 스캔하세요.");
       const flow = setup ? { invite } : {};
       try {
         const optionsJSON = await request("auth/start", "POST", flow);
