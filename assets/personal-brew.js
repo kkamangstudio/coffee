@@ -446,10 +446,18 @@ function personalBrew({
   // Schedule against the audio clock, independently of UI ticks and cup-note marks.
   function pourSounds(run) {
     const toggle = $("pbSound"),
+      voiceToggle = $("pbVoice"),
       test = $("pbListen"),
       hint = $("pbSoundHint");
-    const message =
-      "이번 물과 저울 누적량을 읽고 3초를 세요. 높게 두 번은 시작, 낮게 한 번은 멈춤이에요." +
+    const voiceKey = "kkamang.coffee.pour-voice";
+    let voiceEnabled = true;
+    try {
+      voiceEnabled = localStorage.getItem(voiceKey) !== "off";
+    } catch {
+      /* Use the default when storage is unavailable. */
+    }
+    const signals =
+      "3초 전부터 매초 한 번, 시작은 높게 두 번, 멈춤은 낮게 한 번 울려요." +
       (run.rows.some((s) => !s.d)
         ? " 붓는 시간이 없는 단계는 멈춤음이 없어요."
         : "");
@@ -473,9 +481,25 @@ function personalBrew({
         return null;
       }
     }
-    localVoice(); // Some browsers populate the list asynchronously.
+    // Chrome may still be loading the on-device voices on the first tap.
+    localVoice();
+    let finishWaiting;
+    function waitForVoices() {
+      return new Promise((resolve) => {
+        function done() {
+          clearTimeout(timeout);
+          synth.removeEventListener("voiceschanged", done);
+          finishWaiting = null;
+          resolve();
+        }
+        const timeout = setTimeout(done, 900);
+        finishWaiting = done;
+        synth.addEventListener("voiceschanged", done);
+      });
+    }
     let speechWarning = "";
     function stopSpeech() {
+      finishWaiting?.();
       if (!speech) return;
       const { finish } = speech;
       finish();
@@ -488,6 +512,10 @@ function personalBrew({
         speechWarning = "기기에서 한국어 음성을 찾지 못해 신호음만 울려요.";
         render();
         return;
+      }
+      if (speechWarning) {
+        speechWarning = "";
+        render();
       }
       return new Promise((resolve) => {
         const line = new SpeechSynthesisUtterance(
@@ -523,7 +551,14 @@ function personalBrew({
       });
     }
     function guideNext(i) {
-      if (!enabled || closed || interrupted || ctx?.state !== "running") return;
+      if (
+        !enabled ||
+        !voiceEnabled ||
+        closed ||
+        interrupted ||
+        ctx?.state !== "running"
+      )
+        return;
       const t = (Date.now() - run.start) / 1000;
       const next = run.rows[i + 1];
       if (speech && (speech.index <= i || !next || next.start - t <= 3.25))
@@ -546,9 +581,18 @@ function personalBrew({
     function render(note) {
       toggle.textContent = enabled ? "소리 켜짐" : "소리 꺼짐";
       toggle.setAttribute("aria-pressed", String(enabled));
+      voiceToggle.disabled = !enabled;
+      voiceToggle.textContent =
+        enabled && voiceEnabled ? "음성 켜짐" : "음성 꺼짐";
+      voiceToggle.setAttribute("aria-pressed", String(enabled && voiceEnabled));
       test.disabled = !enabled;
       hint.textContent =
-        note || (enabled ? speechWarning || message : "화면으로만 안내해요.");
+        note ||
+        (!enabled
+          ? "화면으로만 안내해요."
+          : !voiceEnabled
+            ? signals
+            : speechWarning || "이번 물과 저울 누적량을 읽어요. " + signals);
     }
     function cancel(index) {
       if (index === undefined) stopSpeech();
@@ -660,7 +704,11 @@ function personalBrew({
         if (first || !active) {
           speechWarning = "";
           render();
-          await announce(0, 7000);
+          if (voiceEnabled && synth?.addEventListener && !localVoice()) {
+            await waitForVoices();
+            if (closed || !enabled || request !== pending) return;
+          }
+          if (voiceEnabled) await announce(0, 7000);
           if (closed || !enabled || request !== pending) return;
           if (first) startClock();
         }
@@ -680,6 +728,17 @@ function personalBrew({
       }
     }
     test.onclick = () => play();
+    voiceToggle.onclick = () => {
+      voiceEnabled = !voiceEnabled;
+      try {
+        localStorage.setItem(voiceKey, voiceEnabled ? "on" : "off");
+      } catch {
+        /* Keep this timer usable without storage. */
+      }
+      if (!voiceEnabled) stopSpeech();
+      speechWarning = "";
+      render();
+    };
     toggle.onclick = () => {
       enabled = !enabled;
       render();
@@ -811,9 +870,10 @@ function personalBrew({
       <div class="pbDial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93" fill="none" stroke="var(--wash)" stroke-width="7"/><circle id="pbArc" cx="100" cy="100" r="93" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/></svg><div><small id="pbTimeLabel">총 추출 시간</small><strong id="pbElapsed" role="timer">0:00</strong><b id="pbPhase"></b></div></div>
       <div class="pbWater"><div><small>이번 주입량</small><strong id="pbWater"></strong></div><div><small>저울 누적량</small><strong id="pbTotal"></strong></div></div>
       <p id="pbCue"></p>${valve ? '<p class="hint">밸브 · ' + esc(valve) + "</p>" : ""}
-      <div class="stack pbSoundRow"><div class="between">
-        <button type="button" id="pbSound" class="pill" aria-label="주입 안내 소리"></button>
-        <button type="button" id="pbListen" class="txt">▷ 소리 미리 듣기</button>
+      <div class="stack pbSoundRow"><div class="row">
+        <button type="button" id="pbSound" class="pill" aria-label="전체 소리"></button>
+        <button type="button" id="pbVoice" class="pill" aria-label="주입량 음성 안내"></button>
+        <button type="button" id="pbListen" class="txt">▷ 미리 듣기</button>
       </div><small id="pbSoundHint" role="status"></small></div>
       <div id="pbActions" class="stack"></div></section>
       <section class="panel stack"><h2>주입 순서</h2><p class="sub">${info(r)}</p>

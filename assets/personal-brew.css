@@ -212,10 +212,18 @@
   .pbSoundRow {
     gap: 4px;
   }
-  #pbListen {
+  .pbSoundRow .row {
+    gap: 6px;
+  }
+  .pbSoundRow .pill {
+    padding-inline: 10px;
     min-height: 40px;
   }
-  #pbSound[aria-pressed="true"] {
+  #pbListen {
+    margin-left: auto;
+    min-height: 40px;
+  }
+  .pbSoundRow .pill[aria-pressed="true"] {
     background: var(--pale);
     color: var(--green);
     border-color: transparent;
