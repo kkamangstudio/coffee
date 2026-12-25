@@ -407,7 +407,7 @@ const cupNotes = (() => {
     "extra",
   ];
   const inp = (n, placeholder = "", type = "text", list = []) =>
-    `<label>${fields[n]}<input name="${n}" type="${numeric[n] ? "number" : type}" placeholder="${safe(placeholder)}" ${numeric[n] ? 'min="' + numeric[n][0] + '" max="' + numeric[n][1] + '" step="any"' : ""} ${list.length ? 'list="nt-' + n + '"' : ""} ${n === "date" || n === "bean" ? "required" : ""} maxlength="200" autocomplete="off">${list.length ? '<datalist id="nt-' + n + '">' + list.map(([, v]) => '<option value="' + safe(v) + '"></option>').join("") + "</datalist>" : ""}</label>`;
+    `<label>${fields[n]}<input name="${n}" type="${numeric[n] ? "number" : type}" placeholder="${safe(placeholder)}" ${numeric[n] ? 'min="' + numeric[n][0] + '" max="' + numeric[n][1] + '" step="any" inputmode="decimal"' : ""} ${list.length ? 'list="nt-' + n + '"' : ""} ${n === "date" || n === "bean" ? "required" : ""} maxlength="200" autocomplete="off">${list.length ? '<datalist id="nt-' + n + '">' + list.map(([, v]) => '<option value="' + safe(v) + '"></option>').join("") + "</datalist>" : ""}</label>`;
   const area = (n, ph) =>
     `<label>${fields[n]}<textarea name="${n}" rows="2" placeholder="${ph}" maxlength="2000"></textarea></label>`;
   function choice(v, state, group) {
@@ -545,6 +545,32 @@ const cupNotes = (() => {
         );
       }),
     );
+  }
+
+  function grindPicker(field) {
+    const unit = $("#ntGrindUnit");
+    const value = $("#ntGrindValue");
+    const text = $("#ntGrindText");
+    const setting = cupRecipe.readGrind(field.value);
+    unit.value = setting.unit;
+    value.value = setting.unit === "custom" ? "" : setting.value;
+    text.value = setting.unit === "custom" ? setting.value : "";
+    function show() {
+      value.hidden = value.disabled = unit.value === "custom";
+      text.hidden = text.disabled = !value.hidden;
+    }
+    function update() {
+      show();
+      const number = value.value;
+      field.value = unit.value === "custom" ? text.value : number && {
+        click: number + "클릭",
+        average: number + " μm",
+        d90_um: "D90 " + number + " μm",
+        dial: number + " 눈금",
+      }[unit.value];
+    }
+    show();
+    unit.oninput = value.oninput = text.oninput = update;
   }
 
   function recipePicker(form, previous, item) {
@@ -691,6 +717,7 @@ const cupNotes = (() => {
       )
         return;
       for (const [k, v] of Object.entries(values)) f[k].value = v;
+      if ("grind" in values) grindPicker(f.grind);
       linkTo(recipe, true);
       imported = values;
       importedExtra = recipeExtra;
@@ -748,8 +775,19 @@ const cupNotes = (() => {
                   gearFor("filter"),
                 )}
                 ${inp("grinder", "사용한 그라인더", "text", gearFor("grinder"))}
-                ${inp("grind", "클릭 수 또는 측정한 입도(μm)")}
-                <div class="ntPair">${inp("grams", "예) 20")}${inp("water", "예) 300")}${inp("temperature", "예) 93")}${inp("duration", "분:초")}</div>
+                <div class="ntMeasure" role="group" aria-label="실제 분쇄 설정">
+                  실제 분쇄 설정
+                  <input type="hidden" name="grind">
+                  <div class="ntPair">
+                    <input id="ntGrindValue" type="number" inputmode="decimal" min="0" step="any" placeholder="수치" aria-label="분쇄 수치">
+                    <input id="ntGrindText" type="text" maxlength="200" placeholder="예) 조금 곱게" aria-label="분쇄 설명" hidden>
+                    <select id="ntGrindUnit" aria-label="분쇄 단위">
+                      <option value="click">클릭</option><option value="average">μm</option>
+                      <option value="d90_um">D90 μm</option><option value="dial">눈금</option><option value="custom">직접 설명</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ntPair">${inp("grams", "예) 20")}${inp("water", "예) 300")}${inp("temperature", "예) 93")}<div class="ntMeasure">추출 시간<div><input type="hidden" name="duration"></div></div></div>
                 ${area("pours", "예) 0:00 50g / 0:45 70g")}
                 ${area("extra", "어시스트, 가수량, 얼음량, 물 빠짐 등")}
                 <a class="ntLink" href="#guide/filter-flow" target="_blank" rel="noopener">필터별 물 빠짐 비교 방법 보기 (새 탭)</a>
@@ -778,6 +816,8 @@ const cupNotes = (() => {
     const form = $("#ntForm"),
       f = form.elements;
     for (const k of Object.keys(fields)) if (v[k]) f[k].value = v[k];
+    brewInputs.time(f.duration, "추출 시간");
+    grindPicker(f.grind);
     function previous() {
       const prev = notes.find(
         (n) =>

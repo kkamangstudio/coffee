@@ -120,23 +120,17 @@ const cupRecipe = (() => {
     };
     if (n.dripper) input.cupDripper = n.dripper;
     if (n.filter) input.cupFilter = n.filter;
-    const clicks = /^(\d+(?:\.\d+)?)\s*(?:클릭|clicks?)$/i.exec(n.grind);
-    const microns = /^(D90\s*)?(\d+(?:\.\d+)?)\s*[μµu]m$/i.exec(n.grind);
-    const dial = /^(\d+(?:\.\d+)?)\s*눈금$/.exec(n.grind);
-    if (clicks) {
-      input.grind = "click";
-      input.grindValue = clicks[1];
-      input.grinder = match(n.grinder, {
-        HG10a: /^(?:와블리스\s*)?HG10a$/i,
-        C40: /^(?:코만단테\s*)?C40$/i,
-        other: /^기타$/,
-      });
-    } else if (microns) {
-      input.grind = microns[1] ? "d90_um" : "average";
-      input.grindValue = microns[2];
-    } else if (dial && /^EK43$/i.test(n.grinder)) {
-      input.grind = "dial";
-      input.grindValue = dial[1];
+    const grind = readGrind(n.grind);
+    if (grind.value && grind.unit !== "custom" &&
+        (grind.unit !== "dial" || /^EK43$/i.test(n.grinder))) {
+      input.grind = grind.unit;
+      input.grindValue = grind.value;
+      if (grind.unit === "click")
+        input.grinder = match(n.grinder, {
+          HG10a: /^(?:와블리스\s*)?HG10a$/i,
+          C40: /^(?:코만단테\s*)?C40$/i,
+          other: /^기타$/,
+        });
     } else if (n.grind) input.cupGrind = n.grind;
     if (n.grinder && !input.grinder && input.grind !== "dial")
       input.cupGrinder = n.grinder;
@@ -144,5 +138,14 @@ const cupRecipe = (() => {
     readExtra(n.extra, input);
     return input;
   }
-  return { prepare, methods };
+  function readGrind(value) {
+    const clicks = /^(\d+(?:\.\d+)?)\s*(?:클릭|clicks?)$/i.exec(value);
+    const microns = /^(D90\s*)?(\d+(?:\.\d+)?)\s*[μµu]m$/i.exec(value);
+    const dial = /^(\d+(?:\.\d+)?)\s*눈금$/.exec(value);
+    if (clicks) return { unit: "click", value: clicks[1] };
+    if (microns) return { unit: microns[1] ? "d90_um" : "average", value: microns[2] };
+    if (dial) return { unit: "dial", value: dial[1] };
+    return { unit: value ? "custom" : "click", value };
+  }
+  return { prepare, methods, readGrind };
 })();

@@ -629,3 +629,15 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+#journal .ntMeasure {
+  min-width:0;
+  font-size:15px;
+  font-weight:650;
+}
+#journal .ntMeasure input[type="hidden"], #journal .ntMeasure [hidden] {display:none}
+#journal .ntMeasure .brewTime {margin-top:6px}
+@media (max-width:370px) {
+  #journal .ntMeasure:has(.brewTime) {grid-column:1/-1}
+  #journal .ntPair:has(.brewTime) > label:nth-child(3) {grid-column:1/-1}
+}

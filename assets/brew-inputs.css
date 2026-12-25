@@ -1,0 +1,56 @@
+.brewTime {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.brewTime > span {
+  position: relative;
+  min-width: 0;
+}
+.brewTime > span::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: calc(50% - 5px);
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+  opacity: 0.75;
+}
+.brewTime > span select,
+#journal .brewTime > span select {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  height: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 18px 0 4px;
+  border-radius: 10px;
+  text-align: center;
+  text-align-last: center;
+  font-size: 16px;
+  font-weight: 550;
+  color: inherit;
+  background: var(--card, #fffdf7);
+  border: 1px solid var(--control-line, #d5b99c);
+  font-variant-numeric: tabular-nums;
+}
+.brewTime select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.brewTime > small {
+  grid-column: 1/-1;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.brewTime > small:empty,
+.brewTime input[type="hidden"],
+#journal .brewTime input[type="hidden"] {
+  display: none;
+}
