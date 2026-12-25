@@ -3479,6 +3479,17 @@ const previewModes = {
   saved: "저장한 레시피",
 };
 const key = "kkamang.recipe-library.v1";
+// Existing records belong to the GitHub Pages origin.
+if (Study.public && location.origin === "https://kkamangstudio.github.io" &&
+    new URLSearchParams(location.search).get("legacy") !== "1") {
+  try {
+    const saved = localStorage.getItem(key);
+    if (!saved || saved === "[]")
+      location.replace("https://coffee.kkamangstudio.workers.dev/predict/" + location.search + location.hash);
+  } catch {
+    // Leave the original page usable if browser storage is blocked.
+  }
+}
 let ratioBased = false,
   linkedBean = "";
 const beanOverrides = new Set();

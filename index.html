@@ -9,6 +9,19 @@
       content="세계지도에서 원두 산지를 둘러보고 장비·티 정보를 찾아보며, 레시피를 골라 한 잔씩 따라 내리는 까망커피 핸드드립 가이드."
     />
     <title>까망커피 · 핸드드립 가이드</title>
+    <script>
+      // Existing records belong to the GitHub Pages origin.
+      if (location.origin === "https://kkamangstudio.github.io" &&
+          new URLSearchParams(location.search).get("legacy") !== "1") {
+        try {
+          const saved = localStorage.getItem("kkamang.coffee.cup-notes.v1");
+          if (!saved || saved === "[]")
+            location.replace("https://coffee.kkamangstudio.workers.dev/" + location.search + location.hash);
+        } catch {
+          // Leave the original page usable if browser storage is blocked.
+        }
+      }
+    </script>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
     <link rel="stylesheet" href="./style.css?v=home-1" />
     <link rel="stylesheet" href="./beans.css?v=basics-1" />
