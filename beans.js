@@ -683,7 +683,7 @@ ${[194, 235, 263, 291].map((y, j) => '<circle cx="83" cy="' + y + '" r="11" fill
         ["냉동 보관", "한 잔씩 나눠 공기가 들어가지 않게 밀봉하고 날짜를 써서 냉동하세요. 큰 봉투를 매번 열면 남은 원두에 습기가 맺힐 수 있어요."],
       ],
       note: "한 봉투에 100g이 있고 한 번에 20g씩 쓴다면, 이번 주에 마실 두 잔 분량 40g을 남기고 나머지 60g은 20g씩 세 봉으로 나눌 수 있습니다.",
-      examples: [["guide/technique", "뜸들이는 순서 보기"], ["my-recipes/notes/new", "날짜별 컵노트 쓰기"]],
+      examples: [["guide/technique", "뜸들이는 순서 보기"], ["my-recipes", "날짜별 컵노트 보기"]],
       sources: [
         ["https://sca.coffee/sca-news/coffee-decoded-9-fresh-coffee", "스페셜티커피협회 · 디게싱과 신선도"],
         ["https://www.aboutcoffee.org/beans/storage-and-shelf-life/", "미국커피협회 · 보관 방법"],

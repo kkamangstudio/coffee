@@ -30,7 +30,7 @@
 
 ### 컵노트
 
-[컵노트 쓰기](https://coffee.kkamangstudio.workers.dev/#my-recipes/notes/new)와 [내 컵노트](https://coffee.kkamangstudio.workers.dev/#my-recipes/notes)는 작성한 브라우저의 로컬 저장소를 사용합니다. 서버 전송이나 기기 간 동기화는 없습니다. 같은 브라우저 프로필에서는 다른 사용자도 열어 볼 수 있습니다. 사이트 데이터를 지우기 전에 보관할 노트를 Markdown 파일로 내려받으세요.
+[공개 컵노트](https://coffee.kkamangstudio.workers.dev/#my-recipes)는 누구나 읽을 수 있습니다. [관리자 로그인](https://coffee.kkamangstudio.workers.dev/#my-recipes/notes)에서 등록한 패스키로 인증하면 관리자 한 명만 작성·수정·삭제할 수 있습니다. 개인 기록은 Cloudflare D1에 비공개로 저장됩니다. 다른 기기에서 같은 패스키로 로그인하면 기록이 나타납니다. 목록을 열 때, 화면으로 돌아올 때, 목록이 열린 상태에서 30초마다 변경을 확인합니다. 동시 수정 시 이전 버전으로 덮어쓰지 않습니다.
 
 원두·장비·레시피 상세에서 시작하면 해당 항목만 미리 선택합니다. 실제 추출 조건은 직접 입력한 값으로 기록합니다. 예시는 따로 표시하며 지난 잔 계획에서 제외합니다.
 

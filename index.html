@@ -9,19 +9,7 @@
       content="세계지도에서 원두 산지를 둘러보고 장비·티 정보를 찾아보며, 레시피를 골라 한 잔씩 따라 내리는 까망커피 핸드드립 가이드."
     />
     <title>까망커피 · 핸드드립 가이드</title>
-    <script>
-      // Existing records belong to the GitHub Pages origin.
-      if (location.origin === "https://kkamangstudio.github.io" &&
-          new URLSearchParams(location.search).get("legacy") !== "1") {
-        try {
-          const saved = localStorage.getItem("kkamang.coffee.cup-notes.v1");
-          if (!saved || saved === "[]")
-            location.replace("https://coffee.kkamangstudio.workers.dev/" + location.search + location.hash);
-        } catch {
-          // Leave the original page usable if browser storage is blocked.
-        }
-      }
-    </script>
+    <script src="./assets/legacy.js"></script>
     <link rel="icon" type="image/webp" href="./assets/kkamang-coffee.webp" />
     <link rel="stylesheet" href="./style.css?v=home-1" />
     <link rel="stylesheet" href="./beans.css?v=basics-1" />
@@ -30,15 +18,16 @@
     <link rel="stylesheet" href="./home.css?v=predict-1" />
     <link rel="stylesheet" href="./atlas.css?v=1" />
     <link rel="stylesheet" href="./journal.css?v=journal-1" />
-    <link rel="stylesheet" href="./cup-notes.css?v=1" />
-    <script defer src="./beans.js?v=atlas-1"></script>
+    <link rel="stylesheet" href="./cup-notes.css?v=private-1" />
+    <script defer src="./beans.js?v=private-1"></script>
     <script defer src="./brew.js?v=cup-notes-1"></script>
     <script defer src="./equipment.js?v=basics-1"></script>
     <script defer src="./recipes.js?v=predict-1"></script>
     <script defer src="./atlas.js?v=1"></script>
     <script defer src="./home.js?v=atlas-1"></script>
-    <script defer src="./journal.js?v=cup-notes-1"></script>
-    <script defer src="./cup-notes.js?v=filter-flow-1"></script>
+    <script defer src="./journal.js?v=private-1"></script>
+    <script defer src="./assets/passkey-14.2.0.js"></script>
+    <script defer src="./cup-notes.js?v=private-1"></script>
     <script defer src="./app.js?v=cup-notes-1"></script>
   </head>
   <body>
@@ -971,11 +960,10 @@
             느낌도 비교해요.
           </p>
           <p>
-            한 잔씩 <strong>추출 조건 더 적기</strong>를 열어 필터 이름과
-            린싱 여부를 적어요. ‘추출 시간’에는 첫 물부터 잰 전체 시간을,
+            한 잔씩 필터 이름과 린싱 여부를 적어요. ‘추출 시간’에는 첫 물부터 잰 전체 시간을,
             ‘그 밖의 조건’에는 마지막 주입 후 배수 시간을 남기세요.
           </p>
-          <p><a href="#my-recipes/notes/new"><u>컵노트 쓰기 →</u></a></p>
+          <p><a href="#my-recipes"><u>까망의 컵노트 보기 →</u></a></p>
           <details class="guide-sources">
             <summary>물의 흐름과 채널링 참고 자료</summary>
             <ul>

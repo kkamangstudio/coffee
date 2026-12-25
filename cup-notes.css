@@ -521,3 +521,42 @@
 :is(#recipe-library, #bean-library, #equipment-library) .ntStart {
   margin-block: 20px;
 }
+
+#journal .notebook {
+  .ntSign {
+    max-width: 440px;
+    margin: clamp(36px, 11vh, 105px) auto;
+  }
+  .ntSign .ntFields {
+    padding: clamp(20px, 5vw, 32px);
+    gap: 18px;
+  }
+  .ntSign h1 {
+    font-size: 28px;
+    margin: 0;
+  }
+  .ntSign p {
+    margin: 0;
+    line-height: 1.75;
+  }
+  .ntSign .ntAction {
+    min-height: 48px;
+  }
+  .ntSign .ntAlert {
+    margin-bottom: 0;
+  }
+  .ntLoading {
+    padding: 32px 0;
+  }
+  button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+}
+#journal .ntNew #ntAccount {
+  gap: 8px;
+}
+#journal #ntAccount .ntButton {
+  font-size: 14px;
+  padding: 8px 14px;
+}

@@ -275,10 +275,7 @@ const journal = (() => {
 <select id="jkind" aria-label="기록 종류"><option value="">기록 전체</option>${[...new Set(entries.map((e) => e.kind))].map((v) => "<option>" + v + "</option>").join("")}</select></div></div>
 <div class="ntNew ntRow">
   <span>까망의 컵노트</span>
-  <div class="ntRow">
-    <a class="ntButton" href="#my-recipes/notes">내 컵노트</a>
-    <a class="ntAction" href="#my-recipes/notes/new">＋ 컵노트 쓰기</a>
-  </div>
+  <div class="ntRow" id="ntAccount"></div>
 </div>
 <div class="work"><aside><div class="month"><h2></h2><span id="count" role="status"></span></div><div class="jtrack"></div></aside>
 <div class="reader"></div></div>

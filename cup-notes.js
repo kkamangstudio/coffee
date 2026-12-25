@@ -1,4 +1,4 @@
-// Personal entries stay in this browser and never enter the public journal or search index.
+// Private D1 entries never enter the public journal or search index.
 const cupNotes = (() => {
   const base = "my-recipes/notes",
     key = "kkamang.coffee.cup-notes.v1";
@@ -65,25 +65,145 @@ const cupNotes = (() => {
     equipmentLibrary.art.device("neo") +
     "</svg>";
   const privateLabel =
-    '<span class="ntPrivate">' + lock + "이 브라우저에만 저장 · 비공개</span>";
+    '<span class="ntPrivate">' + lock + "관리자 전용 · 비공개</span>";
   const link = (route, label, style = "ntLink") =>
     '<a class="' + style + '" href="#' + base + route + '">' + label + "</a>";
   const newNote = link("/new", "＋ 컵노트 쓰기", "ntAction");
   const catalog = [...beans, ...recipes, ...gear];
   let notes = [],
-    storageError = false,
+    admin = false,
+    generation = 0,
+    busy = false,
     toast = "",
     dirty = false;
-  function read() {
+  const legacy = location.origin === "https://kkamangstudio.github.io";
+  const account = el.querySelector("#ntAccount");
+  let invite = location.hash.startsWith("#" + base + "/setup?")
+    ? new URLSearchParams(location.hash.split("?")[1]).get("invite")
+    : null;
+  if (invite) history.replaceState(null, "", "#" + base);
+  function localNotes() {
     try {
-      const data = JSON.parse(localStorage.getItem(key) ?? "[]");
-      if (!Array.isArray(data) || !data.every(validNote)) throw Error();
-      notes = data;
-      storageError = false;
+      const data = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(data) ? data.filter(validNote) : [];
     } catch {
-      notes = [];
-      storageError = true;
+      return [];
     }
+  }
+  async function request(path, method = "GET", data) {
+    const res = await fetch("/api/" + path, {
+      method,
+      credentials: "same-origin",
+      cache: "no-store",
+      redirect: "error",
+      headers: data ? { "Content-Type": "application/json" } : {},
+      body: data ? JSON.stringify(data) : undefined,
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok)
+      throw Object.assign(new Error("요청 실패"), { status: res.status });
+    return res.json();
+  }
+  function controls(active) {
+    admin = active;
+    document.querySelectorAll(".ntStart").forEach((a) => a.remove());
+    if (legacy) {
+      account.innerHTML = localNotes().length
+        ? link("", "이 브라우저의 이전 기록", "ntButton")
+        : "";
+    } else {
+      account.innerHTML = admin
+        ? link("", "내 컵노트", "ntButton") +
+          newNote +
+          '<button class="ntButton" data-logout>로그아웃</button>'
+        : link("", "관리자 로그인", "ntButton");
+      if (admin) attach(location.hash.slice(1).split("?")[0]);
+    }
+  }
+
+  const channel =
+    typeof BroadcastChannel === "function"
+      ? new BroadcastChannel("coffee-session")
+      : null;
+  if (channel)
+    channel.onmessage = (e) => {
+      if (e.data !== "logout" || legacy) return;
+      ++generation;
+      controls(false);
+      if (!box.hidden) {
+        dirty = false;
+        login("다른 탭에서 로그아웃했습니다.");
+      }
+    };
+  async function logout() {
+    if (busy || !canLeave()) return;
+    busy = true;
+    try {
+      await request("logout", "POST", {});
+      dirty = false;
+      controls(false);
+      channel?.postMessage("logout");
+      location.replace("#my-recipes");
+    } catch {
+      alert("로그아웃하지 못했어요. 연결을 확인하고 다시 시도해 주세요.");
+    } finally {
+      busy = false;
+    }
+  }
+  el.addEventListener("click", (e) => {
+    if (e.target.closest("[data-logout]")) logout();
+  });
+  function login(msg = "") {
+    controls(false);
+    notes = [];
+    const setup = !!invite;
+    box.innerHTML = `<div class="ntNav"><a href="#my-recipes">← 까망의 컵노트</a></div>
+      <section class="ntPaper ntSign"><div class="ntFields">
+      <span class="ntPrivate">${lock} 까망커피 관리자</span>
+      <h1 tabindex="-1">${setup ? "첫 패스키 등록" : "관리자 로그인"}</h1>
+      <p class="ntHint">${setup ? "나만 사용하는 기기의 암호 관리자에 패스키를 저장하세요. 등록은 한 번만 가능합니다." : "비공개 컵노트는 등록한 패스키로만 열 수 있어요. PC에 패스키가 없으면 다른 기기 사용을 선택해 휴대폰으로 인증하세요."}</p>
+      <button class="ntAction" id="ntLogin">${setup ? "패스키 등록하기" : "패스키로 로그인"}</button>
+      <div id="ntStatus" role="status" hidden></div>
+      </div></section>`;
+    window.scrollTo(0, 0);
+    if (msg) message(msg, true);
+    const button = $("#ntLogin");
+    button.onclick = async () => {
+      if (!window.SimpleWebAuthnBrowser?.browserSupportsWebAuthn())
+        return message(
+          "이 기기의 Safari 또는 Chrome에서 다시 열어 주세요.",
+          true,
+        );
+      button.disabled = true;
+      message("기기에서 인증을 완료해 주세요.");
+      const flow = setup ? { invite } : {};
+      try {
+        const optionsJSON = await request("auth/start", "POST", flow);
+        if (!button.isConnected) return;
+        const response = await (
+          setup
+            ? SimpleWebAuthnBrowser.startRegistration
+            : SimpleWebAuthnBrowser.startAuthentication
+        )({ optionsJSON });
+        await request("auth/finish", "POST", { ...flow, response });
+        invite = null;
+        controls(true);
+        if (button.isConnected) renderPage(true);
+      } catch (e) {
+        if (!button.isConnected) return;
+        button.disabled = false;
+        message(
+          e.status === 429
+            ? "시도가 많아요. 1분 뒤 다시 시도해 주세요."
+            : setup && e.status === 403
+              ? "이미 등록했거나 링크가 만료됐어요. 공개 목록에서 관리자 로그인으로 돌아가세요."
+              : e.name === "NotAllowedError"
+                ? "인증을 취소했거나 시간이 지났어요. 다시 시도해 주세요."
+                : "인증을 완료하지 못했어요. 등록한 패스키와 연결 상태를 확인해 주세요.",
+          true,
+        );
+      }
+    };
   }
   function validNote(n) {
     return (
@@ -109,40 +229,42 @@ const cupNotes = (() => {
     area.textContent = text;
     if (err) area.scrollIntoView({ block: "center" });
   }
-  // Merge independent additions and refuse stale edits from another tab.
-  function write(previous, updated) {
-    read();
-    if (storageError) {
-      message(
-        "저장 공간을 열 수 없어요. 브라우저 설정을 확인하거나 파일로 내려받으세요.",
-        true,
-      );
-      return false;
-    }
-    if (
-      previous &&
-      JSON.stringify(previous) !==
-        JSON.stringify(notes.find((n) => n.id === previous.id))
-    ) {
-      message(
-        "다른 탭에서 이 노트가 변경됐어요. 입력한 내용은 파일로 보관한 뒤 목록을 다시 열어 주세요.",
-        true,
-      );
-      return false;
-    }
-    const list = notes.filter((n) => n.id !== previous?.id);
-    if (updated) list.unshift(updated);
-    list.sort((a, b) => b.date.localeCompare(a.date));
+  async function write(previous, updated) {
+    if (busy || !admin) return false;
+    busy = true;
+    const g = generation;
+    const button = updated
+      ? box.querySelector('[type="submit"]')
+      : $("#ntRemove");
+    button.disabled = true;
+    const text = button.textContent;
+    button.textContent = updated ? "저장 중…" : "삭제 중…";
+    const form = $("#ntForm");
+    if (form) form.inert = true;
     try {
-      localStorage.setItem(key, JSON.stringify(list));
-      notes = list;
-      return true;
-    } catch {
+      await request("notes", !updated ? "DELETE" : previous ? "PUT" : "POST", {
+        id: previous?.id,
+        revision: previous?.revision,
+        note: updated,
+      });
+      return g === generation;
+    } catch (e) {
+      if (g !== generation) return false;
+
       message(
-        "브라우저가 저장을 차단했거나 공간이 부족해요. 입력한 내용은 파일로 내려받을 수 있어요.",
+        e.status === 409
+          ? "다른 기기에서 이미 변경한 기록입니다. 입력 내용은 파일로 보관하고 목록을 다시 열어 주세요."
+          : e.status === 401
+            ? "로그인이 만료됐어요. 새 탭에서 관리자 로그인 후 다시 시도해 주세요."
+            : "저장 결과를 확인할 수 없어요. 입력한 내용을 파일로 받은 뒤 연결과 목록을 확인해 주세요.",
         true,
       );
       return false;
+    } finally {
+      busy = false;
+      button.disabled = false;
+      button.textContent = text;
+      if (form) form.inert = false;
     }
   }
   const example = () => ({
@@ -225,6 +347,7 @@ const cupNotes = (() => {
     const scores = { ...v.scores },
       aromas = new Set(v.aromas);
     const item = v.id ? v : null;
+    const id = v.id || crypto.randomUUID();
 
     $("#ntBody").innerHTML = `
       <div class="ntRow" style="margin:0 0 14px">
@@ -334,7 +457,7 @@ const cupNotes = (() => {
     });
     function record() {
       const n = {
-        id: v.id || crypto.randomUUID(),
+        id,
         sample: Boolean(v.sample),
         aromas: [...aromas],
         scores,
@@ -343,7 +466,7 @@ const cupNotes = (() => {
       return n;
     }
     $("#ntFile").onclick = () => download(record());
-    form.onsubmit = (e) => {
+    form.onsubmit = async (e) => {
       e.preventDefault();
       const n = record();
       if (!n.bean) {
@@ -371,12 +494,12 @@ const cupNotes = (() => {
         );
         return;
       }
-      if (write(item, n)) {
+      if (await write(item, n)) {
         dirty = false;
         toast =
-          "이 브라우저에 " +
+          "비공개로 " +
           (n.sample ? "예시를 " : "노트를 ") +
-          "저장했어요. 까망의 컵노트에는 공개되지 않아요.";
+          "저장했어요. 다른 기기에서도 로그인하면 볼 수 있어요.";
         location.hash = base + "/view/" + n.id;
       }
     };
@@ -455,14 +578,14 @@ const cupNotes = (() => {
   }
   function listing(id) {
     $("#ntBody").innerHTML =
-      `<div class="ntRow" style="margin-bottom:15px">${privateLabel}${newNote}</div>
-    <p class="ntHint" style="margin-bottom:16px">같은 브라우저 프로필을 쓰는 사람도 노트를 볼 수 있어요. 사이트 데이터를 지우면 노트도 사라져요. 보관할 노트는 Markdown 파일로 받아 두세요.</p>
+      `<div class="ntRow" style="margin-bottom:15px">${legacy ? "이 브라우저에만 남아 있는 이전 기록" : privateLabel + newNote}</div>
+    <p class="ntHint" style="margin-bottom:16px">${legacy ? "기존 컵노트는 파일로 받을 수 있어요." : "저장한 내용은 로그인한 기기에서만 볼 수 있어요. 목록을 열거나 화면으로 돌아오면 새 기록을 불러옵니다."}</p>
     ${notes.length ? `<div class="ntGrid"><div><input type="search" id="ntSearch" aria-label="내 컵노트 검색" placeholder="원두, 레시피, 맛 검색"><div id="ntList"></div></div><div id="ntRead"></div></div>` : `<section class="ntPaper ntEmpty"><h2>첫 잔을 기록해 보세요</h2><p>기억에 남는 향이나 맛 한 가지로 시작해도 좋아요.</p><div class="ntRow">${link("/example", "예시 보기", "ntButton")}${newNote}</div></section>`}`;
-    if (storageError) {
-      $(".ntEmpty").hidden = true;
+    if (!notes.length) {
+      if (legacy)
+        $("#ntBody").textContent = "이 브라우저에 남은 컵노트가 없어요.";
       return;
     }
-    if (!notes.length) return;
     const find = $("#ntSearch");
     function results() {
       const q = find.value.toLowerCase().trim();
@@ -484,10 +607,15 @@ const cupNotes = (() => {
       $("#ntRead").innerHTML = n ? show(n) : "";
       if (!n) return;
       $("#ntDownload").onclick = () => download(n);
-      $("#ntRemove").onclick = () => {
+      if (legacy) {
+        $("#ntRemove").remove();
+        $("#ntRead").querySelector('a[href*="/edit/"]')?.remove();
+        return;
+      }
+      $("#ntRemove").onclick = async () => {
         if (
-          confirm("선택한 노트를 이 브라우저에서 삭제할까요?") &&
-          write(n, null)
+          confirm("이 기록을 모든 기기에서 삭제할까요?") &&
+          (await write(n, null))
         ) {
           toast = "선택한 노트를 삭제했어요.";
           go("");
@@ -511,17 +639,114 @@ const cupNotes = (() => {
     else location.hash = base + s;
   }
   function open(route, focus) {
+    const g = ++generation;
     const privatePage = route === base || route.startsWith(base + "/");
     box.hidden = !privatePage;
+    dirty = false;
+    notes = [];
+    box.replaceChildren();
     if (!privatePage) {
-      dirty = false;
-      box.replaceChildren();
-      notes = [];
+      invite = null;
+      if (
+        !legacy &&
+        (route.startsWith("my-recipes") ||
+          catalog.some(([href]) => href === "#" + route))
+      )
+        request("session")
+          .then((s) => {
+            if (g === generation) controls(s.admin === true);
+          })
+          .catch(() => {
+            if (g === generation) controls(false);
+          });
       return false;
     }
     el.hidden = false;
     el.classList.remove("reading");
-    read();
+    document.title = "컵노트 · 까망커피";
+    if (legacy) {
+      notes = localNotes();
+      paint(route.startsWith(base + "/view/") ? route : base, focus);
+      return true;
+    }
+    if (invite) {
+      login();
+      return true;
+    }
+    box.innerHTML =
+      '<p class="ntHint ntLoading" role="status">컵노트를 불러오는 중…</p>';
+    refresh(route, focus, g, false);
+    return true;
+  }
+  let pending = 0;
+  async function refresh(route, focus, g, background) {
+    const ticket = ++pending;
+    try {
+      if (!background) {
+        const session = await request("session");
+        if (g !== generation || ticket !== pending) return;
+        if (!session.admin) {
+          login();
+          return;
+        }
+      }
+      const result = await request("notes");
+      if (g !== generation || ticket !== pending || busy) return;
+      if (!Array.isArray(result.notes) || !result.notes.every(validNote))
+        throw Error();
+      const list = result.notes.sort((a, b) => b.date.localeCompare(a.date));
+      if (!admin) controls(true);
+      if (background && JSON.stringify(list) === JSON.stringify(notes)) {
+        if ($("#ntStatus")?.dataset.offline) {
+          delete $("#ntStatus").dataset.offline;
+          message("");
+        }
+        return;
+      }
+      const query = $("#ntSearch")?.value;
+      notes = list;
+      paint(route, focus);
+      if (query && $("#ntSearch")) {
+        $("#ntSearch").value = query;
+        $("#ntSearch").oninput();
+      }
+    } catch (e) {
+      if (g !== generation || ticket !== pending) return;
+      if (e.status === 401) {
+        login();
+        return;
+      }
+      if (background) {
+        message("동기화가 지연되고 있어요. 연결을 확인해 주세요.", true);
+        $("#ntStatus").dataset.offline = "1";
+        return;
+      }
+      box.innerHTML =
+        '<div class="ntNav"><a href="#my-recipes">← 까망의 컵노트</a></div><section class="ntPaper ntSign"><div class="ntFields"><p role="alert">컵노트를 불러오지 못했어요. 연결을 확인해 주세요.</p><button class="ntButton">다시 시도</button></div></section>';
+      $("button").onclick = () => renderPage(true);
+    }
+  }
+  function sync() {
+    if (
+      document.hidden ||
+      legacy ||
+      box.hidden ||
+      !admin ||
+      busy ||
+      dirty ||
+      $("#ntForm") ||
+      !$("#ntBody")
+    )
+      return;
+    refresh(location.hash.slice(1).split("?")[0], false, generation, true);
+  }
+  document.addEventListener("visibilitychange", sync);
+  window.addEventListener("online", sync);
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) sync();
+  });
+  setInterval(sync, 30000);
+  function paint(route, focus) {
     const [, , action, id] = route.split("/");
     const current = notes.find((n) => n.id === id);
     const editing =
@@ -529,20 +754,19 @@ const cupNotes = (() => {
       action === "example" ||
       (action === "edit" && current);
     document.title = "컵노트 · 까망커피";
-    box.innerHTML = `<div class="ntNav"><a href="#my-recipes">← 까망의 컵노트</a><button type="button" id="ntTheme">낮 · 밤 전환</button></div>
+    box.innerHTML = `<div class="ntNav"><a href="#my-recipes">← 까망의 컵노트</a><div class="ntRow"><button type="button" id="ntTheme">낮 · 밤 전환</button>${legacy ? "" : '<button type="button" data-logout>로그아웃</button>'}</div></div>
     <div class="ntHead"><div><span class="ntK">CUP NOTES</span><h1 tabindex="-1">컵노트</h1></div>
     <div class="ntTabs">${link("/new", action === "edit" ? "컵노트 수정" : "컵노트 쓰기", "")}${link("", "내 컵노트 " + notes.length, "")}</div></div>
     <div id="ntStatus" role="status" hidden></div><div id="ntBody"></div>`;
     $(".ntTabs").children[editing ? 0 : 1].setAttribute("aria-current", "page");
+    if (legacy) $(".ntTabs").remove();
     $("#ntTheme").onclick = () => document.querySelector("#theme").click();
-    if (storageError)
+    if (toast) message(toast);
+    else if ((action === "view" || action === "edit") && !current)
       message(
-        "이 브라우저에서는 저장된 노트를 열 수 없어요. 작성 후 파일로 받아 주세요.",
+        "해당 컵노트를 찾지 못했어요. 다른 기기에서 삭제했을 수 있어요.",
         true,
       );
-    else if (toast) message(toast);
-    else if ((action === "view" || action === "edit") && !current)
-      message("이 브라우저에서 해당 컵노트를 찾지 못했어요.", true);
     if (focus) {
       $("h1").focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -556,6 +780,7 @@ const cupNotes = (() => {
     return true;
   }
   function attach(route) {
+    if (!admin) return;
     const name = "#" + route;
     const entry = catalog.find(([k]) => name === k);
     const article = document.querySelector(
@@ -576,6 +801,7 @@ const cupNotes = (() => {
     article.append(a);
   }
   function canLeave() {
+    if (busy) return false;
     return (
       !dirty ||
       confirm("작성 중인 내용이 저장되지 않았어요. 이 화면에서 나갈까요?")
@@ -587,5 +813,6 @@ const cupNotes = (() => {
       e.returnValue = "";
     }
   });
+  controls(false);
   return { open, attach, canLeave };
 })();
