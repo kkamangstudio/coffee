@@ -335,9 +335,8 @@ const journal = (() => {
   const track = $(".jtrack"),
     reader = $(".reader");
   function render(focus = false) {
-    const selected = entries.find(
-      (e) => href(e) === location.hash.split("?")[0],
-    );
+    const route = location.hash.split("?")[0].replace(/^#reference\//, "#");
+    const selected = entries.find((e) => href(e) === route);
     let list = results();
     if (selected && !list.includes(selected)) {
       query.value = "";
