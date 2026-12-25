@@ -967,6 +967,13 @@ legend {
     margin-top: 13px;
     flex-wrap: nowrap;
   }
+  #tools:has(#update:not([hidden])) {
+    flex-wrap: wrap;
+  }
+  #tools:has(#update:not([hidden])) #history {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
   #tools button {
     white-space: nowrap;
   }
@@ -1828,7 +1835,7 @@ nav a:hover strong {
 </div></div>
 <div class="foot"><span>추출 전 예측　·　시음 기록과 별도</span><a href="../#recipes">레시피 도감으로</a></div>
 <details class="storage" hidden><summary>저장 위치와 레시피 파일</summary>
-<p class="hint" id="storage-hint">저장할 때마다 관리자 전용 기록이 새로 생겨요. 로그인한 다른 기기에서도 열 수 있어요. ‘이전 기록’은 이 브라우저에만 남아 있고 저장을 누르면 사본이 추가돼요.</p>
+<p class="hint" id="storage-hint">저장한 레시피를 열고 ‘수정 저장’을 누르면 선택한 기록에 반영돼요. ‘새로 저장’은 별도의 사본을 만들어요. 다른 기기에서도 로그인하면 볼 수 있어요. ‘이전 기록’은 이 브라우저에만 남고 저장하면 사본이 추가돼요.</p>
 <div class="actions"><button type="button" class="link" id="download">현재 레시피 받기</button><label class="link" for="upload">파일 불러오기<input id="upload" type="file" accept=".json" /></label><button type="button" class="link" id="delete" disabled>선택 기록 삭제</button></div></details>
 </main>
 <script>"use strict";
@@ -3388,13 +3395,35 @@ const RecipeModel = (() => {
   };
 })();
 
-if (window.top === window && location.origin === "https://coffee.kkamangstudio.workers.dev")
+if (
+  window.top === window &&
+  location.origin === "https://coffee.kkamangstudio.workers.dev"
+)
   location.replace("/#predict");
 const legacyLibrary = location.origin === "https://kkamangstudio.github.io";
 const storagePanel = document.querySelector(".storage");
 let admin = false,
   saving = false,
   generation = 0;
+function recipeActions() {
+  const existing = !!(
+    admin &&
+    selected?.id &&
+    selected.revision &&
+    !selected.local
+  );
+  $("update").hidden = $("delete").hidden = !existing;
+  $("save").textContent = existing ? "새로 저장" : "저장";
+  const stale =
+    existing &&
+    !library.some(
+      (x) =>
+        !x.local && x.id === selected.id && x.revision === selected.revision,
+    );
+  if (stale) $("history").value = "";
+  $("delete").disabled = $("update").disabled = !existing || stale || saving;
+  $("save").disabled = saving;
+}
 function showLibrary() {
   const available = admin || (legacyLibrary && library.length > 0);
   $("history").hidden = storagePanel.hidden = !available;
@@ -3457,35 +3486,49 @@ async function refreshLibrary() {
     );
     admin = true;
     showLibrary();
+    if (!$("update").hidden && $("update").disabled)
+      notice(
+        "다른 기기에서 수정하거나 삭제한 기록이에요. ‘새로 저장’으로 사본을 만들거나 목록에서 최신 기록을 다시 열어 주세요.",
+      );
   } catch {
     if (current !== generation) return;
     lockLibrary();
     notice("저장 권한을 확인하지 못했어요. 새로고침 후 다시 시도해 주세요.");
   }
 }
-async function storeRecord(remove = false) {
-  if (!admin || saving || (remove && (!selected?.id || selected.local))) return;
+async function storeRecord(remove = false, update = false) {
+  const previous = selected;
+  if (!admin || saving) return;
+  if (
+    (remove || update) &&
+    (!previous?.id || previous.local || !previous.revision)
+  )
+    return;
   if (!remove && !$("dose").value && !$("water").value && !$("name").value) {
     notice("저장할 레시피를 먼저 입력해 주세요.");
     return;
   }
-  const previous = selected;
   const current = ++generation;
   saving = true;
-  $("save").disabled = $("delete").disabled = true;
+  recipeActions();
   try {
     const entry = remove ? null : record();
     if (entry && !validEntry(entry)) throw Error();
+    const body = entry ? { recipe: entry } : {};
+    if (remove || update) {
+      body.id = previous.id;
+      body.revision = previous.revision;
+    }
     const response = await api(
       "predictions",
-      remove ? "DELETE" : "POST",
-      remove ? { id: previous.id } : { recipe: entry },
+      remove ? "DELETE" : update ? "PUT" : "POST",
+      body,
     );
     if (current !== generation || !admin) return;
-    if (remove) {
-      library = library.filter((x) => x.id !== previous.id);
-    } else {
+    if (remove || update) library = library.filter((x) => x.id !== previous.id);
+    if (entry) {
       entry.id = response.id;
+      entry.revision = response.revision;
       library.unshift(entry);
     }
     if (selected === previous) selected = entry;
@@ -3493,20 +3536,22 @@ async function storeRecord(remove = false) {
     notice(
       remove
         ? "선택한 기록을 지웠어요. 화면의 입력값은 그대로예요."
-        : "관리자만 볼 수 있는 내 레시피에 저장했어요.",
+        : update
+          ? "선택한 레시피에 변경 내용을 저장했어요."
+          : "나만의 레시피에 저장했어요. 관리자만 볼 수 있어요.",
     );
     render();
   } catch (e) {
-    if (current === generation)
-      notice(
-        e.message === "409"
-          ? "이미 삭제된 기록이에요. 목록을 다시 열어 주세요."
-          : "변경을 확인하지 못했어요. 연결과 저장 목록을 확인해 주세요.",
-      );
+    if (current === generation) {
+      if (e.message === "409") {
+        saving = false;
+        await refreshLibrary();
+      } else
+        notice("변경을 확인하지 못했어요. 연결과 저장 목록을 확인해 주세요.");
+    }
   } finally {
     saving = false;
-    $("save").disabled = false;
-    $("delete").disabled = !selected?.id || !!selected.local;
+    recipeActions();
   }
 }
 async function allowDownload() {
@@ -3523,6 +3568,17 @@ async function allowDownload() {
   return true;
 }
 function initStorage() {
+  const update = document.createElement("button");
+  update.id = "update";
+  update.className = "link";
+  update.type = "button";
+  update.textContent = "수정 저장";
+  update.hidden = true;
+  update.onclick = () => storeRecord(false, true);
+  $("save").before(update);
+  $("delete").textContent = "삭제";
+  $("delete").setAttribute("aria-label", "선택한 레시피 삭제");
+  $("save").after($("delete"));
   if (legacyLibrary) {
     try {
       library = readLocal();
@@ -5018,9 +5074,12 @@ function showResult(show, scroll = true) {
 }
 function markEdited() {
   clearHeat();
-  selected = null;
-  $("history").value = "";
-  $("delete").disabled = true;
+  // Keep the original revision while editing a private server record.
+  if (!Study.public || !selected?.revision || selected.local || !selected.id) {
+    selected = null;
+    $("history").value = "";
+    $("delete").disabled = true;
+  }
   isExample = false;
   notice("");
 }
@@ -5033,6 +5092,7 @@ function restore(f, entry = null) {
   isExample = f === example;
   $("history").value = entry?.id ?? "";
   $("delete").disabled = !$("history").value || !!selected?.local;
+  if (Study.public) recipeActions();
   $("recipe").reset();
   clearHeat();
   delete $("profile-inputs").dataset.key;
@@ -5077,6 +5137,7 @@ function populateLibrary() {
       .join("");
   $("history").value = selected?.id || "";
   $("delete").disabled = !$("history").value || !!selected?.local;
+  if (Study.public) recipeActions();
   if ($("compare").value === "saved")
     comparisonInput("saved", $("other")?.value);
 }
@@ -5354,6 +5415,7 @@ function events() {
     else {
       selected = null;
       $("delete").disabled = true;
+      if (Study.public) recipeActions();
       render();
     }
   };

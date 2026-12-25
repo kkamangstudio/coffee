@@ -346,10 +346,6 @@ body {
     padding: 4px 9px;
     border-radius: 6px;
   }
-  .badge.draft {
-    background: var(--wash);
-    color: var(--sub);
-  }
   .stack {
     display: grid;
     gap: 15px;
@@ -837,105 +833,11 @@ body {
     color: var(--green);
     font-weight: bold;
   }
-  .side {
-    position: sticky;
-    top: calc(var(--top) + 20px);
-  }
-  .edit label {
-    font-weight: 600;
-    font-size: 14px;
-    display: grid;
-    gap: 6px;
-  }
-  .edit input,
-  .edit textarea,
-  .edit select {
-    font-size: 15px;
-  }
-  .edit .cols > * {
-    min-width: 0;
-  }
-  .edit .stack {
-    gap: 17px;
-  }
-  .editornav {
-    display: flex;
-    border-bottom: 1px solid var(--line);
-    margin: 0 0 22px;
-    gap: 23px;
-  }
-  .editornav button {
-    color: var(--sub);
-    padding: 13px 0;
-    border-bottom: 3px solid transparent;
-  }
-  .editornav button.on {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  .check {
-    display: flex !important;
-    align-items: center;
-    gap: 8px !important;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 12px;
-    font-weight: 500 !important;
-    cursor: pointer;
-  }
-  .check:has(:checked) {
-    background: var(--pale);
-    color: var(--green);
-    border-color: var(--green);
-  }
-  input[type="checkbox"] {
-    width: 17px;
-    height: 17px;
-    accent-color: var(--green);
-  }
-  .danger {
-    color: #b44331;
-  }
-  .dark .danger {
-    color: #ffa294;
-  }
-  .manageItem {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .manageItem:last-child {
-    border: none;
-  }
-  .manageItem > .entry {
-    border: 0;
-    padding: 0;
-    flex: 1;
-  }
-  .manageItem .row {
-    gap: 6px;
-  }
   .actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
-  }
-  .editbar {
-    margin-top: 18px;
-    position: sticky;
-    bottom: 12px;
-    z-index: 4;
-    padding: 14px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: 0 4px 20px #28120614;
-  }
-  .danger:hover {
-    background: #bd483016;
   }
   .help {
     padding: 13px 17px;
@@ -943,10 +845,6 @@ body {
     border-radius: 10px;
     font-size: 14px;
     color: var(--sub);
-  }
-  .error {
-    color: var(--accent);
-    font-weight: 600;
   }
   dialog {
     border-radius: 17px;
@@ -1156,16 +1054,6 @@ body {
     .compass {
       width: 36px;
     }
-    .edit .split {
-      display: block;
-    }
-    .edit .side {
-      position: static;
-      margin-top: 20px;
-    }
-    .editbar {
-      bottom: 6px;
-    }
     .acct b {
       display: none;
     }
@@ -1183,9 +1071,6 @@ body {
     .split > .stack + *,
     .split > .detail + * {
       margin-top: 17px;
-    }
-    .side {
-      position: static;
     }
     .logo {
       font-size: 20px;
@@ -1379,23 +1264,10 @@ body {
     .cols {
       gap: 10px;
     }
-    .check {
-      padding: 9px;
-      font-size: 13px !important;
-    }
     .crumb {
       font-size: 13px;
       gap: 3px;
       margin: 16px 0;
-    }
-    .manageItem {
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 12px 0;
-    }
-    .manageItem .entry {
-      flex: 1 1 65%;
-      gap: 9px;
     }
     .entry img {
       width: 68px;
@@ -1406,31 +1278,8 @@ body {
     .entry small {
       font-size: 12px;
     }
-    .manageItem > .row {
-      width: 100%;
-      justify-content: flex-end;
-    }
-    .editornav {
-      gap: 15px;
-      font-size: 14px;
-      flex-wrap: wrap;
-    }
-    .edit input,
-    .edit textarea,
-    .edit select,
     input:not([type="checkbox"]) {
       font-size: 16px;
-    }
-    .editbar {
-      flex-wrap: wrap;
-      padding: 10px;
-      gap: 6px;
-    }
-    .editbar .btn {
-      padding: 0 10px;
-    }
-    .edit .side {
-      margin-bottom: 10px;
     }
     .stat b {
       font-size: 16px;
@@ -1514,15 +1363,6 @@ body {
     .entry .i {
       width: 15px;
     }
-    .edit .panel {
-      padding: 15px;
-    }
-    .editbar .btn {
-      height: 39px;
-    }
-    .editornav {
-      gap: 13px;
-    }
   }
   @media (max-width: 365px) {
     header .wrap {
@@ -1551,13 +1391,6 @@ body {
     .pinlabel {
       font-size: 11px;
     }
-    .editornav {
-      font-size: 13px;
-      gap: 9px;
-    }
-    .editbar .btn {
-      padding: 0 7px;
-    }
     .shelf small {
       display: none;
     }
@@ -1583,9 +1416,6 @@ body {
     }
     #actions .txt {
       height: 44px;
-    }
-    .editornav button {
-      min-height: 44px;
     }
     .country section {
       margin-top: 10px;
@@ -1676,18 +1506,8 @@ body {
 #studio #studioFoot {
   margin-top: 40px;
 }
-#studio .danger:disabled {
-  opacity: 0.5;
-}
 #studio .country .entry:focus-visible {
   outline-offset: -2px;
-}
-#studio .busy {
-  opacity: 0.68;
-  pointer-events: none;
-}
-#studio .error {
-  margin-bottom: 15px;
 }
 #studio .step p,
 #studio .body p {
@@ -1705,9 +1525,6 @@ body {
 #studio .country .entry img {
   height: 50px;
 }
-#studio .editbar {
-  z-index: 6;
-}
 #studio .country {
   scrollbar-width: thin;
 }
@@ -1716,9 +1533,6 @@ body {
 }
 #studio .country .tag {
   overflow-wrap: anywhere;
-}
-#studio .edit label {
-  min-width: 0;
 }
 #studio .step .sub {
   font-size: 13px;
@@ -1735,18 +1549,12 @@ body {
 #studio .crumb + .between {
   gap: 8px;
 }
-#studio .editornav button:focus-visible {
-  outline-offset: 0;
-}
 #studio .nav-ref {
   margin: 18px 0;
 }
 #studio .dialogActions {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
-}
-#studio .editornav {
   flex-wrap: wrap;
 }
 #studio .stack .stats {
@@ -1757,9 +1565,6 @@ body {
 }
 #studio #toast {
   z-index: 50;
-}
-#studio .editornav button {
-  min-height: 44px;
 }
 #studio .world {
   pointer-events: none;
@@ -1789,9 +1594,6 @@ body {
 #studio .actions {
   flex-wrap: wrap;
 }
-#studio .edit .actions {
-  flex-wrap: nowrap;
-}
 #studio #toast[hidden] {
   display: none;
 }
@@ -1806,17 +1608,6 @@ body {
 }
 #studio .header-tools {
   margin-top: 1rem;
-}
-@media (max-width: 540px) {
-  #studio .editbar .btn {
-    padding: 0 8px;
-  }
-  #studio .edit .cols:has(.check) {
-    grid-template-columns: 1fr;
-  }
-  #studio .manageItem > .row {
-    gap: 7px;
-  }
 }
 
 @media (max-width: 965px) {
@@ -1849,7 +1640,4 @@ body {
 }
 #studio .fact b {
   white-space: pre-line;
-}
-html.dark #studio .danger {
-  color: #ffaf98;
 }

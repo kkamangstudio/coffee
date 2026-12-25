@@ -26,8 +26,7 @@
     plus: "M12 4v16M4 12h16",
     minus: "M4 12h16",
     close: "M5 5l14 14M5 19 19 5",
-    edit: "M4 16 17 3l4 4L8 20l-5 1 1-5Zm10-10 4 4",
-    trash: "M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7",
+
     grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
     book: "M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1V20",
     chart: "M3 3v18h18M7 15v-4m5 4V5m5 10V8",
@@ -90,25 +89,19 @@
     mode = "home",
     part = "",
     section = "",
-    area = "B",
     filter = "",
     query = "",
     country = "에티오피아",
     zone = "전체",
     zoom = 1,
-    form = null,
-    tab = 0,
-    dirty = false,
-    back = "",
     timer,
-    trash = [],
     qBack = {},
     viewBefore = "";
   const studio = $("studio"),
     legacy = location.origin === "https://kkamangstudio.github.io";
   const original = new Map(),
     pics = { logo: "./assets/kkamang-coffee.webp" };
-  const D = { P: recipeLibrary.profiles };
+
   for (const x of beanLibrary.originals) {
     pics[x.id] = "./assets/beans/" + x.id + ".webp";
     original.set(x.id, x);
@@ -159,25 +152,15 @@
       return reverseGear.get(id) || id;
     }),
   }));
-  let afterLogin = "",
-    editVersion = null,
-    version = null,
-    ready = false,
-    saving = false,
-    processing = false,
+  let ready = false,
     requestId = 0,
     hasSession = false,
-    guestPreview = false,
-    photoData = null;
+    guestPreview = false;
   const sessions =
     typeof BroadcastChannel === "function"
       ? new BroadcastChannel("coffee-session")
       : null;
-  const updates =
-    typeof BroadcastChannel === "function"
-      ? new BroadcastChannel("coffee-catalog")
-      : null;
-  const manageModes = ["manage", "trash", "edit"];
+
   function normalizeItem(x) {
     const a = x.origins || [];
     return {
@@ -187,20 +170,17 @@
       group: x.roaster || x.brand || x.author || "",
       steps: x.steps || [],
       tags: x.tags || "",
-      photo: x.image ? "/api/catalog/image/" + x.id + "?v=" + version : "",
+      photo: x.image ? "/api/catalog/image/" + x.id : "",
     };
   }
-  async function api(method = "GET", data) {
+  async function fetchCatalog() {
     const res = await fetch(
       "/api/catalog" + (guestPreview ? "?public=1" : ""),
       {
-        method,
         signal: AbortSignal.timeout(25000),
         cache: "no-store",
         redirect: "error",
         credentials: "same-origin",
-        headers: data ? { "Content-Type": "application/json" } : {},
-        body: data ? JSON.stringify(data) : undefined,
       },
     );
     if (!res.ok) throw Object.assign(Error("catalog"), { status: res.status });
@@ -209,19 +189,19 @@
   async function load(redraw = true) {
     const n = ++requestId;
     try {
-      const data = legacy ? { items: [] } : await api();
+      const data = legacy ? { items: [] } : await fetchCatalog();
       if (n !== requestId) return;
-      if (!redraw && !saving && mode === "edit" && data.admin) return;
+
       if (data.admin !== true && !guestPreview && admin) {
         endSession();
         return;
       }
       admin = !guestPreview && data.admin === true;
       hasSession = admin || guestPreview;
-      version = data.version;
+
       const all = data.items.map(normalizeItem);
       items = [...all.filter((x) => !x.deleted), ...logs];
-      trash = all.filter((x) => x.deleted);
+
       cupNotes.setCatalog(
         items
           .filter((x) => x.k !== "J" && visible(x))
@@ -246,9 +226,7 @@
   }
   function endSession() {
     requestId++;
-    admin = hasSession = guestPreview = dirty = false;
-    form = photoData = version = null;
-    trash = [];
+    admin = hasSession = guestPreview = false;
     items = [];
     ready = false;
     $("overlay").hidden = true;
@@ -259,140 +237,8 @@
     $("toast").hidden = true;
     app.innerHTML = '<div class="loading"></div>';
     header();
-    if (manageModes.includes(mode) || mode === "item" || mode === "private")
-      history.replaceState(null, "", "#my-recipes");
+    if (mode === "private") history.replaceState(null, "", "#my-recipes");
     load();
-  }
-  async function mutate(method, data, next, message, undo = "") {
-    if (!admin || saving || processing) return;
-    saving = true;
-    modal.close();
-    app.inert = true;
-    app.classList.add("busy");
-    try {
-      await api(method, {
-        ...data,
-        version: mode === "edit" ? editVersion : version,
-      });
-      if (!admin) return;
-      dirty = false;
-      photoData = null;
-      form = null;
-      updates?.postMessage("changed");
-      const synced = await load(false);
-      if (!synced) {
-        location.replace("#manage/" + area);
-        location.reload();
-        return;
-      }
-      const destination = next || "manage/" + area;
-      delete qBack[destination];
-      if (location.hash === "#" + destination) route();
-      else location.hash = destination;
-      toast(message, undo);
-    } catch (e) {
-      if (e.status === 401) {
-        endSession();
-        toast("로그인이 만료됐어요. 다시 로그인해 주세요.");
-        return;
-      }
-      const msg =
-        e.status === 409
-          ? "다른 화면에서 먼저 변경했어요. 입력한 내용을 복사한 뒤 새로고침해 주세요."
-          : e.status === 400
-            ? "이름, 링크, 입력 길이와 추출 단계를 확인해 주세요."
-            : e.status === 413
-              ? "사진이 너무 큽니다. 더 작은 사진으로 다시 시도해 주세요."
-              : "저장을 확인하지 못했어요. 연결을 확인하고 다시 시도해 주세요.";
-      if ($("err")) {
-        $("err").innerText = msg;
-        $("err").hidden = false;
-        $("err").scrollIntoView({ block: "center" });
-      } else toast(msg);
-    } finally {
-      saving = false;
-      app.inert = false;
-      app.classList.remove("busy");
-    }
-  }
-  function save(status) {
-    if (!form || !admin) return;
-    if (processing)
-      return toast("사진을 준비하고 있어요. 잠시만 기다려 주세요.");
-    syncForm();
-    const entry = structuredClone(form);
-    delete entry.photo;
-    entry.status = status;
-    entry.steps.forEach((s) => {
-      if (/^\d+(\.\d+)?$/.test(s.water)) s.water += "g";
-    });
-    mutate(
-      by(entry.id) ? "PUT" : "POST",
-      { id: entry.id, entry, photo: photoData },
-      "manage/" + area,
-      status === "초안" ? "초안을 저장했어요." : status + " 상태로 저장했어요.",
-    );
-  }
-  function removeNow(id) {
-    const x = by(id);
-    if (!x) return;
-    mutate(
-      "DELETE",
-      { id },
-      "manage/" + x.k,
-      "휴지통으로 이동했어요.",
-      btn("되돌리기", "recover:" + id, "", ""),
-    );
-  }
-  function recover(id) {
-    mutate(
-      "PATCH",
-      { id },
-      mode === "trash" ? "trash" : "manage/" + area,
-      "도감에 복원했어요.",
-    );
-  }
-  async function photo(input) {
-    const file = input.files[0],
-      target = form;
-    if (!file || processing) return;
-    if (
-      file.size > 16 * 1024 * 1024 ||
-      !/^image\/(webp|jpeg|png)$/.test(file.type)
-    ) {
-      input.value = "";
-      return toast("16MB 이하 JPG, PNG, WebP 사진을 선택하세요.");
-    }
-    processing = true;
-    try {
-      const bitmap = await createImageBitmap(file);
-      const canvas = document.createElement("canvas");
-      const scale = Math.min(1, 1280 / bitmap.width, 960 / bitmap.height);
-      canvas.width = Math.round(bitmap.width * scale);
-      canvas.height = Math.round(bitmap.height * scale);
-      canvas
-        .getContext("2d")
-        .drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      bitmap.close();
-      let uri = canvas.toDataURL("image/webp", 0.84);
-      if (!uri.startsWith("data:image/webp;")) {
-        const raw = canvas.toDataURL("image/jpeg", 0.8);
-        if (!raw.startsWith("data:image/jpeg;")) throw Error();
-        uri = raw;
-      }
-      if (uri.length > 418000) {
-        uri = canvas.toDataURL(uri.split(";")[0].slice(5), 0.56);
-      }
-      if (uri.length > 418000) throw Error();
-      if (form !== target || !admin) return;
-      photoData = uri.split(",")[1];
-      change("photo", uri);
-    } catch {
-      input.value = "";
-      toast("사진을 준비하지 못했어요. 더 작은 이미지를 선택하세요.");
-    } finally {
-      processing = false;
-    }
   }
 
   const defaultImage =
@@ -435,13 +281,7 @@
             : x.k === "R"
               ? [x.grams, x.temp, x.end].filter(Boolean).join("　")
               : x.summary,
-      ),
-    badge = (x) =>
-      '<span class="badge ' +
-      (visible(x) ? "" : "draft") +
-      '">' +
-      x.status +
-      "</span>";
+      );
   const lead = (s, e, acts = "") =>
       '<div class="between lead"><div><div class="kicker">' +
       e +
@@ -486,11 +326,7 @@
             ? "R"
             : mode === "item"
               ? by(part)?.k
-              : mode === "edit"
-                ? form?.k
-                : mode === "manage"
-                  ? area
-                  : mode;
+              : mode;
     const nav = studio.querySelector("nav");
     if (!nav.children.length)
       nav.innerHTML = Object.entries(names)
@@ -560,19 +396,7 @@
     $("toast").hidden = false;
     timer = setTimeout(() => ($("toast").hidden = true), 4100);
   }
-  function leave(fn) {
-    dialog(
-      "편집을 끝낼까요?",
-      '<p>저장하지 않은 변경 사항이 사라집니다.</p><br><div class="actions">' +
-        btn("계속 편집", "close") +
-        '<button class="btn strong" id="discard">나가기</button></div>',
-    );
-    $("discard").onclick = () => {
-      dirty = false;
-      modal.close();
-      fn();
-    };
-  }
+
   studio.querySelector(".logo").onclick = (e) => {
     e.preventDefault();
     go("home");
@@ -609,9 +433,8 @@
               : "까망커피") +
           "</small>" +
           (admin
-            ? goBtn("도감 관리", "manage/" + area, "grid", "hover") +
-              goBtn("내 컵노트", "my-recipes/notes", "book", "hover") +
-              goBtn("휴지통", "trash", "trash", "hover") +
+            ? goBtn("내 컵노트", "my-recipes/notes", "book", "hover") +
+              goBtn("나만의 레시피", "predict", "chart", "hover") +
               btn("방문자로 보기", "preview", "eye", "hover")
             : guestPreview
               ? btn("관리자 화면으로", "preview", "user", "hover")
@@ -624,27 +447,18 @@
   }
   function previewRole() {
     if (!hasSession) return;
-    if (dirty) return leave(previewRole);
+
     if (!cupNotes.canLeave()) return;
-    if (
-      manageModes.includes(mode) ||
-      mode === "private" ||
-      (mode === "item" && !visible(by(part)))
-    )
-      history.replaceState(null, "", "#" + pathsByMode[area]);
+    if (mode === "private") history.replaceState(null, "", "#my-recipes");
     guestPreview = !guestPreview;
     if (guestPreview) {
       admin = false;
-      trash = [];
-      items = items.filter(visible);
-      form = null;
+
       app.replaceChildren();
     }
     load();
   }
   function go(v) {
-    if (saving) return;
-    if (dirty) return leave(() => go(v));
     if (v.startsWith("item/")) {
       const x = by(v.slice(5));
       if (x) v = href(x);
@@ -674,11 +488,7 @@
   }
   function route() {
     if (!ready) return;
-    if (dirty) {
-      const target = location.hash.slice(1);
-      history.replaceState(null, "", "#" + viewBefore);
-      return leave(() => go(target));
-    }
+
     modal.close();
     modal.replaceChildren();
     $("overlay").hidden = true;
@@ -686,8 +496,7 @@
     const v = location.hash.slice(1) || "home",
       path = v.split("?")[0];
     viewBefore = v;
-    form = null;
-    photoData = null;
+
     const found = items.find((x) => href(x) === path);
     let dest = Object.keys(pathsByMode).find(
       (k) => pathsByMode[k] === path && k !== "note",
@@ -697,7 +506,13 @@
     else if (found) dest = "item/" + found.id;
     else if (/^recipe\/[^/]+\/steps/.test(path))
       dest = "follow/" + path.split("/")[1] + "/" + (path.split("/")[3] || "0");
-    else if (!dest && /^(manage|edit|trash|home)(\/|$)/.test(path)) dest = path;
+    else if (path === "home") dest = path;
+    else if (/^(manage|edit|trash)(\/|$)/.test(path)) {
+      // Old bookmarks open the corresponding read-only library.
+      const key = path.split("/")[1];
+      location.replace("#" + (kinds.includes(key) ? pathsByMode[key] : "home"));
+      return;
+    }
     const alias = recipeAliases.get(location.hash);
     if (alias) {
       go(alias);
@@ -705,16 +520,7 @@
     }
     if (!dest) dest = "reference";
     [mode, part, section] = dest.split("/");
-    if (!admin && manageModes.includes(mode)) {
-      if (!guestPreview) afterLogin = path;
-      go(guestPreview ? "home" : "my-recipes/notes");
-      return;
-    }
-    if (mode !== "private") afterLogin = "";
-    if (kinds.includes(mode)) area = mode;
-    if (mode === "item" && kinds.includes(found?.k)) area = found.k;
-    if (mode === "manage" || mode === "edit")
-      area = kinds.includes(part) ? part : "B";
+
     filter = qBack[v]?.filter || "";
     query = qBack[v]?.query || "";
     if (mode !== "private") hideOld();
@@ -722,13 +528,11 @@
     document.title =
       (names[mode] ||
         {
-          manage: "도감 관리",
-          edit: "도감 편집",
           item: by(part)?.title,
           guide: "추출 가이드",
           predict: "레시피 예상 맛",
           compare: "레시피 비교",
-          trash: "휴지통",
+
           follow: "추출 순서",
         }[mode] ||
         "홈") + " · 까망커피";
@@ -795,15 +599,9 @@
           }
         }
       }
-    } else if (mode === "edit") {
-      if (section !== "new" && (!by(section) || by(section).k !== area))
-        go("manage/" + area);
-      else editorStart();
     } else if (mode === "item") detail(by(part));
     else if (mode === "home") home();
-    else if (mode === "manage" || kinds.includes(mode) || mode === "J")
-      library();
-    else if (mode === "trash") bin();
+    else if (kinds.includes(mode) || mode === "J") library();
     else if (mode === "predict") predictor();
     else tools();
     header();
@@ -987,7 +785,6 @@
           "</div>"
         : "") +
       '<div class="between section"><h2>도감 둘러보기</h2>' +
-      (admin ? goBtn("도감 관리", "manage/" + area, "grid", "txt") : "") +
       '</div><div class="grid shelf">' +
       kinds
         .map(
@@ -1060,14 +857,12 @@
       .every((w) => text.includes(normalize(w)));
   }
   function publicEntries() {
-    return items
-      .filter(visible)
-      .map((x) => ({
-        href: "#" + href(x),
-        title: x.title,
-        summary: x.desc,
-        keywords: keywords(x),
-      }));
+    return items.filter(visible).map((x) => ({
+      href: "#" + href(x),
+      title: x.title,
+      summary: x.desc,
+      keywords: keywords(x),
+    }));
   }
   function searchAll() {
     dialog(
@@ -1101,24 +896,21 @@
         "</div>";
   }
   function filters(k) {
-    return mode === "manage"
-      ? ["전체", "공개", "초안", "비공개"]
-      : k === "B"
-        ? ["전체", "싱글 오리진", "블렌드", "디카페인"]
-        : k === "G"
-          ? ["전체", ...new Set(list(k).map((x) => x.type))]
-          : k === "R"
-            ? ["전체", "핫", "아이스", "단맛", "산미 · 향", "기본 · 범용"]
-            : ["전체", "겨울숨", "예가체프", "디카페인"];
+    return k === "B"
+      ? ["전체", "싱글 오리진", "블렌드", "디카페인"]
+      : k === "G"
+        ? ["전체", ...new Set(list(k).map((x) => x.type))]
+        : k === "R"
+          ? ["전체", "핫", "아이스", "단맛", "산미 · 향", "기본 · 범용"]
+          : ["전체", "겨울숨", "예가체프", "디카페인"];
   }
   function library() {
-    const manage = mode === "manage",
-      k = manage ? area : mode,
+    const k = mode,
       j = k === "J";
     app.innerHTML =
       lead(
-        manage ? "도감 관리" : names[k] + (j ? "" : " 도감"),
-        manage ? "Library manager" : en[k],
+        names[k] + (j ? "" : " 도감"),
+        en[k],
         '<div class="actions">' +
           (j
             ? '<span class="ntNew actions" id="studioAccount">' +
@@ -1133,41 +925,16 @@
                       "lock",
                     )) +
               "</span>"
-            : admin
-              ? (manage
-                  ? goBtn("휴지통", "trash", "trash")
-                  : goBtn("관리", "manage/" + k, "grid")) +
-                goBtn(
-                  names[k] + " 등록",
-                  "edit/" + k + "/new",
-                  "plus",
-                  "btn strong",
-                )
-              : "") +
+            : "") +
           "</div>",
       ) +
-      (manage
-        ? '<div class="editornav">' +
-          kinds
-            .map((n) =>
-              goBtn(
-                names[n] + " " + items.filter((x) => x.k === n).length,
-                "manage/" + n,
-                "",
-                n === area ? "on" : "",
-              ),
-            )
-            .join("") +
-          "</div>"
-        : "") +
       '<div class="between filters"><div id="filters" class="links"></div>' +
       findBox(names[k] + " 검색") +
       '</div><div id="results"></div>';
     results();
   }
   function results() {
-    const manage = mode === "manage",
-      k = manage ? area : mode,
+    const k = mode,
       f = filter || "전체";
     $("filters").innerHTML = filters(k)
       .map((x, i) =>
@@ -1177,103 +944,83 @@
     const rows = items.filter(
       (x) =>
         x.k === k &&
-        (manage || visible(x)) &&
+        visible(x) &&
         matches(x, query) &&
         (f === "전체" ||
-          (manage
-            ? f === x.status
-            : k === "B"
-              ? f === "싱글 오리진"
-                ? x.origins.length === 1
-                : f === "블렌드"
-                  ? x.origins.length > 1
-                  : matches(x, f)
-              : k === "G"
-                ? x.type === f
-                : k === "R"
-                  ? x.mode.includes(f) || x.taste === f
-                  : matches(x, f))),
+          (k === "B"
+            ? f === "싱글 오리진"
+              ? x.origins.length === 1
+              : f === "블렌드"
+                ? x.origins.length > 1
+                : matches(x, f)
+            : k === "G"
+              ? x.type === f
+              : k === "R"
+                ? x.mode.includes(f) || x.taste === f
+                : matches(x, f))),
     );
     $("results").innerHTML =
       '<div class="between" style="margin:19px 0 13px"><small>' +
       rows.length +
       "개" +
-      (manage ? " · 관리자 전용" : "") +
       "</small>" +
-      (manage
-        ? goBtn("공개 도감 보기" + ic("arrow"), k, "", "txt")
-        : k === "R"
+      (k === "R"
+        ? '<div class="links">' +
+          goBtn("예상 맛", "predict", "chart", "txt") +
+          goBtn("레시피 비교" + ic("arrow"), "compare", "", "txt") +
+          "</div>"
+        : k === "G"
           ? '<div class="links">' +
-            goBtn("예상 맛", "predict", "chart", "txt") +
-            goBtn("레시피 비교" + ic("arrow"), "compare", "", "txt") +
+            goBtn("장비 상식", "equipment/basics", "book", "txt") +
+            goBtn(
+              "호환 필터 찾기" + ic("arrow"),
+              "equipment/match",
+              "",
+              "txt",
+            ) +
             "</div>"
-          : k === "G"
+          : k === "B"
             ? '<div class="links">' +
-              goBtn("장비 상식", "equipment/basics", "book", "txt") +
-              goBtn(
-                "호환 필터 찾기" + ic("arrow"),
-                "equipment/match",
-                "",
-                "txt",
-              ) +
+              goBtn("원두 상식", "guide/beans/basics", "book", "txt") +
+              goBtn("산지 지도" + ic("arrow"), "home", "", "txt") +
               "</div>"
-            : k === "B"
-              ? '<div class="links">' +
-                goBtn("원두 상식", "guide/beans/basics", "book", "txt") +
-                goBtn("산지 지도" + ic("arrow"), "home", "", "txt") +
-                "</div>"
-              : "") +
+            : "") +
       "</div>" +
       (!rows.length
         ? empty(
             "조건에 맞는 글이 없어요.",
             btn("검색과 필터 초기화", "reset", "reset"),
           )
-        : manage
-          ? '<div class="panel" style="padding-block:5px">' +
-            rows
-              .map(
-                (x) =>
-                  '<div class="manageItem">' +
-                  row(x) +
-                  badge(x) +
-                  '<div class="row">' +
-                  goBtn("수정", "edit/" + k + "/" + x.id, "edit") +
-                  btn("삭제", "removeAsk:" + x.id, "trash", "btn danger") +
-                  "</div></div>",
-              )
-              .join("") +
-            "</div>"
-          : '<div class="grid">' +
-            rows
-              .map(
-                (x) =>
-                  '<button class="card" data-act="open:' +
-                  x.id +
-                  '">' +
-                  img(x) +
-                  '<div class="pad"><span class="tag">' +
-                  tag(x) +
-                  '</span><div class="between"><h3>' +
-                  title(x) +
-                  "</h3>" +
-                  ic("right") +
-                  '</div><div class="sub">' +
-                  caption(x) +
-                  '</div><div class="line sub">' +
-                  esc(
-                    x.k === "R"
-                      ? x.taste
-                      : x.k === "J"
-                        ? x.tag || x.kind
-                        : x.k === "G"
-                          ? x.blurb || x.brand
-                          : x.roaster,
-                  ) +
-                  "</div></div></button>",
-              )
-              .join("") +
-            "</div>");
+        : '<div class="grid">' +
+          rows
+            .map(
+              (x) =>
+                '<button class="card" data-act="open:' +
+                x.id +
+                '">' +
+                img(x) +
+                '<div class="pad"><span class="tag">' +
+                tag(x) +
+                '</span><div class="between"><h3>' +
+                title(x) +
+                "</h3>" +
+                ic("right") +
+                '</div><div class="sub">' +
+                caption(x) +
+                '</div><div class="line sub">' +
+                esc(
+                  x.k === "R"
+                    ? x.taste
+                    : x.k === "J"
+                      ? x.tag || x.kind
+                      : x.k === "G"
+                        ? x.blurb || x.brand
+                        : x.roaster,
+                ) +
+                "</div></div></button>",
+            )
+            .join("") +
+          "</div>");
   }
   const stat = (k, v) =>
     '<div class="stat"><small>' +
@@ -1293,8 +1040,8 @@
           "</b></div>",
       )
       .join("");
-  function detail(x, preview = false) {
-    if (!x || (!visible(x) && !admin)) {
+  function detail(x) {
+    if (!visible(x)) {
       app.innerHTML = empty("볼 수 없는 글입니다.", goBtn("홈으로", "home"));
       return;
     }
@@ -1302,9 +1049,7 @@
       j = k === "J",
       r = k === "R",
       b = k === "B",
-      pairs = preview
-        ? items.filter((y) => visible(y) && x.links.includes(y.id))
-        : related(x);
+      pairs = related(x);
     const steps = x.steps || [];
     const html =
       '<div class="split"><article class="detail">' +
@@ -1390,8 +1135,8 @@
           " ↗</a></div>"
         : "") +
       '</div></article><aside class="stack">' +
-      (!preview ? extras(x) : "") +
-      (r && steps.length && !preview
+      extras(x) +
+      (r && steps.length
         ? goBtn("한 단계씩 따라 내리기", "follow/" + x.id, "cup", "btn strong")
         : "") +
       [...kinds, "J"]
@@ -1408,15 +1153,13 @@
             "</h3>" +
             pairs
               .filter((y) => y.k === n)
-              .map((y) =>
-                preview ? '<p class="line">' + title(y) + "</p>" : row(y),
-              )
+              .map((y) => row(y))
               .join("") +
             "</div>",
         )
         .join("") +
       "</aside></div>";
-    if (preview) return html;
+
     app.innerHTML =
       (j
         ? '<div class="crumb">' +
@@ -1424,486 +1167,11 @@
           "</div>"
         : crumb(k, x.title)) +
       '<div class="between" style="margin-bottom:20px">' +
-      goBtn("목록으로", visible(x) ? k : "manage/" + k, "back", "txt") +
-      (admin && !j
-        ? '<div class="actions">' +
-          badge(x) +
-          goBtn("수정", "edit/" + k + "/" + x.id, "edit") +
-          btn("삭제", "removeAsk:" + x.id, "trash", "btn danger") +
-          "</div>"
-        : "") +
+      goBtn("목록으로", k, "back", "txt") +
       "</div>" +
       html;
   }
-  function removeAsk(id) {
-    if (!admin) return;
-    const x = by(id),
-      links = related(x);
-    dialog(
-      "휴지통으로 이동할까요?",
-      '<div class="stack"><h3>' +
-        title(x) +
-        "</h3><p>공개 목록에서 사라집니다. 휴지통에서 복원할 수 있어요.</p>" +
-        (links.length
-          ? '<div class="help">연결된 글 ' +
-            links.length +
-            "개는 유지하고 이 항목으로 가는 링크만 숨겨요.<br>" +
-            links.slice(0, 3).map(title).join(" · ") +
-            (links.length > 3 ? " 외" : "") +
-            "</div>"
-          : "") +
-        '<div class="actions">' +
-        btn("취소", "close") +
-        btn("휴지통으로 이동", "removeNow:" + id, "trash", "btn strong") +
-        "</div></div>",
-    );
-  }
-  function bin() {
-    app.innerHTML =
-      lead(
-        "휴지통",
-        "Deleted entries",
-        goBtn("도감 관리", "manage/" + area, "back"),
-      ) +
-      (trash.length
-        ? '<div class="panel">' +
-          trash
-            .map(
-              (x) =>
-                '<div class="manageItem"><div class="grow">' +
-                names[x.k] +
-                " · " +
-                title(x) +
-                "</div>" +
-                btn("복원", "recover:" + x.id, "reset") +
-                "</div>",
-            )
-            .join("") +
-          "</div>"
-        : empty("휴지통이 비어 있어요."));
-  }
-  function editorStart() {
-    $("toast").hidden = true;
-    editVersion = version;
-    const orig = by(section);
-    if (orig && orig.k !== area) return go(area);
-    form = orig
-      ? structuredClone(orig)
-      : {
-          id: "new",
-          k: area,
-          title: "",
-          desc: "",
-          brand: "",
-          author: "",
-          roaster: "",
-          country: "",
-          origins: [],
-          links: [],
-          tags: "",
-          level: "",
-          type: "드리퍼",
-          key: "호환 필터",
-          value: "",
-          kind: "V60",
-          mode: ["핫"],
-          taste: "기본 · 범용",
-          status: "초안",
-          steps: area === "B" ? [] : [{ title: "", action: "" }],
-        };
-    form.location = form.origins.join(", ");
-    form.tempMode = form.mode?.join(" · ");
-    form.process ??= form.facts?.find((a) => a[0] === "가공법")?.[1] || "";
 
-    tab = 0;
-    dirty = false;
-    editor();
-  }
-  const field = (id, name, placeholder = "", options = null) =>
-    "<label>" +
-    name +
-    (Array.isArray(options)
-      ? '<select  id="f-' +
-        id +
-        '">' +
-        options
-          .map(
-            (o) =>
-              "<option " +
-              (String(form[id] ?? "") === o ? "selected" : "") +
-              ">" +
-              esc(o) +
-              "</option>",
-          )
-          .join("") +
-        "</select>"
-      : options === "text"
-        ? '<textarea id="f-' +
-          id +
-          '" placeholder="' +
-          esc(placeholder) +
-          '" >' +
-          esc(form[id]) +
-          "</textarea>"
-        : '<input id="f-' +
-          id +
-          '" placeholder="' +
-          esc(placeholder) +
-          '" value="' +
-          esc(form[id]) +
-          '" >') +
-    "</label>";
-  const cols = (a, b) => '<div class="cols">' + a + b + "</div>";
-  function change(k, v) {
-    form[k] = v;
-    dirty = true;
-    syncForm();
-    if ($("snapshot")) $("snapshot").innerHTML = sideCard();
-    else editor();
-    $("err").hidden = true;
-  }
-  function syncForm() {
-    if (area === "B") {
-      form.origins = form.location
-        .split(/[,，]/)
-        .map((a) => a.trim())
-        .filter(Boolean);
-      form.country =
-        form.origins.length > 1 ? "블렌드" : form.origins[0] || "산지 미정";
-      form.level = roasts.indexOf(form.roast);
-    } else if (area === "R") {
-      form.mode = form.tempMode.split(" · ");
-    }
-    form.group = form.roaster || form.brand || form.author || "";
-  }
-  function sideCard() {
-    return (
-      '<div class="card" style="transform:none">' +
-      img(form) +
-      '<div class="pad"><div class="tag">' +
-      tag(form) +
-      "</div><h3>" +
-      title(form) +
-      '</h3><div class="sub">' +
-      caption(form) +
-      "</div></div></div>"
-    );
-  }
-  function basic() {
-    const x = form,
-      k = area;
-    return (
-      field(
-        "title",
-        names[k] + " 이름 *",
-        k === "B" ? "예가체프 G2" : k === "G" ? "V60 네오 01" : "4:6 메소드 핫",
-      ) +
-      (k === "B"
-        ? cols(
-            field("roaster", "로스터", "로스터 이름"),
-            field("roast", "배전도", "", ["배전 미정", ...roasts]),
-          ) +
-          cols(
-            field("location", "산지 국가", "콜롬비아, 에티오피아"),
-            field("region", "지역 · 농장", "지역이나 농장 이름"),
-          )
-        : k === "G"
-          ? cols(
-              field("brand", "브랜드", "하리오"),
-              field("type", "분류", "", [
-                "드리퍼",
-                "종이필터",
-                "그라인더",
-                "드립포트",
-                "어시스트",
-                "기타",
-              ]),
-            ) + field("blurb", "한 줄 특징", "장비의 가장 큰 특징")
-          : cols(
-              field("author", "시연자", "카스야 테츠"),
-              field("kind", "추출 도구", "V60"),
-            ) +
-            cols(
-              field("tempMode", "음료", "", [
-                "핫",
-                "아이스",
-                "핫 · 아이스",
-                "핫 · 아이스 · 카페오레",
-              ]),
-              field("taste", "맛의 방향", "", [
-                ...new Set(Object.values(D.P).map((a) => a[0])),
-              ]),
-            )) +
-      field(
-        "desc",
-        "소개 *",
-        "처음 보는 사람도 이해할 수 있게 특징을 적어 주세요.",
-        "text",
-      ) +
-      field(
-        "src",
-        k === "B"
-          ? "공식 구매처 링크"
-          : k === "R"
-            ? "유튜브 시연 링크 *"
-            : "공식 제품 링크",
-        "https://…",
-      ) +
-      '<label>대표 그림 또는 사진<input type="file" accept="image/jpeg,image/webp,image/png" ></label><small>사진은 저장할 때 크기를 줄여 등록합니다.</small>'
-    );
-  }
-  function details() {
-    if (area === "B")
-      return (
-        field("tags", "향미", "레드체리, 바닐라, 카카오") +
-        cols(
-          field("process", "가공 방식", "워시드"),
-          field("weight", "포장 중량", "200g"),
-        ) +
-        field(
-          "grindText",
-          "분쇄 가이드",
-          "기구와 입도(μm)를 원문 기준으로 적어 주세요.",
-          "text",
-        ) +
-        "<small>확인되지 않은 값은 비워 두세요. 산지 국가를 쉼표로 구분하면 여러 산지에 연결됩니다.</small>"
-      );
-    const r = area === "R";
-    return (
-      (r
-        ? cols(
-            field("grams", "원두량", "20g"),
-            field("amount", "총 주입량", "300g"),
-          ) +
-          cols(
-            field("temp", "물 온도", "93°C"),
-            field("end", "추출 시간", "3:30"),
-          ) +
-          field("tool", "필요한 장비와 필터", "V60 · 원뿔 필터") +
-          cols(
-            field("grind", "분쇄 설정", "그라인더와 클릭 수"),
-            field("microns", "입도 (μm)", "확인된 경우만 입력"),
-          ) +
-          field(
-            "prep",
-            "시작 전 준비",
-            "필터를 헹구고 저울을 0g에 맞춥니다.",
-            "text",
-          ) +
-          field("finish", "마무리", "", "text")
-        : cols(
-            field("key", "호환 정보 항목", "호환 필터"),
-            field("value", "호환 제품 · 규격", "V60 01"),
-          ) + field("tip", "사용 팁", "주의할 점")) +
-      '<div class="between line"><h3>' +
-      (r ? "추출 순서" : "사용법") +
-      "</h3>" +
-      btn("단계 추가", "add", "plus") +
-      "</div>" +
-      form.steps
-        .map(
-          (s, i) =>
-            '<div class="panel stack"><div class="between"><b>' +
-            (i + 1) +
-            '단계</b><div class="row">' +
-            (i ? icon("위로 이동", "move:" + i + ",-1", "up") : "") +
-            (i < form.steps.length - 1
-              ? icon("아래로 이동", "move:" + i + ",1", "down")
-              : "") +
-            icon("단계 삭제", "move:" + i + ",0", "trash") +
-            "</div></div>" +
-            stepField(i, "title", "단계명") +
-            (r
-              ? cols(
-                  stepField(i, "time", "시각"),
-                  stepField(i, "water", "이번 주입량 (g)"),
-                ) +
-                '<b id="sum' +
-                i +
-                '" class="tag">저울 누적량　' +
-                esc(s.total || "—") +
-                "</b>"
-              : "") +
-            stepField(i, "action", "할 일", true) +
-            "</div>",
-        )
-        .join("") +
-      btn("단계 추가", "add", "plus")
-    );
-  }
-  function stepField(i, k, s, large = false) {
-    const a = large ? "textarea" : "input",
-      v = esc(form.steps[i][k]);
-    return (
-      "<label>" +
-      s +
-      "<" +
-      a +
-      ' data-step="' +
-      i +
-      ":" +
-      k +
-      '" ' +
-      (large ? ">" + v + "</textarea>" : 'value="' + v + '">') +
-      "</label>"
-    );
-  }
-  function setStep(i, k, v) {
-    form.steps[i][k] = v;
-    dirty = true;
-    if (k === "water") totals();
-  }
-  function totals() {
-    if (area !== "R") return;
-    let sum = 0;
-    form.steps.forEach((s, i) => {
-      const v = (s.water || "").trim().match(/^(\d+(?:\.\d+)?)\s*g?$/i);
-      if (v) sum += Number(v[1]);
-      s.total = sum ? Number(sum.toFixed(2)) + "g" : "—";
-      if ($("sum" + i)) $("sum" + i).textContent = "저울 누적량　" + s.total;
-    });
-  }
-  function addStep() {
-    form.steps.push({ title: "", action: "" });
-    dirty = true;
-    editor();
-    document
-      .querySelectorAll(".edit .stack .panel input")
-      .forEach((n, i, all) => {
-        if (i === all.length - (area === "R" ? 3 : 1)) n.focus();
-      });
-  }
-  function moveStep(i, n) {
-    const [s] = form.steps.splice(i, 1);
-    if (n) form.steps.splice(i + n, 0, s);
-    dirty = true;
-    totals();
-    editor();
-  }
-  function linksEdit() {
-    return (
-      '<div class="help">선택한 글의 상세 화면에도 이 글이 연결됩니다. 공개된 글끼리만 방문자에게 보여요.</div>' +
-      (area === "R" ? ["B", "G"] : ["R"])
-        .map(
-          (k) =>
-            "<h3>" +
-            names[k] +
-            ' 연결</h3><div class="cols">' +
-            list(k)
-              .map(
-                (x) =>
-                  '<label class="check"><input type="checkbox" ' +
-                  (form.links.includes(x.id) ? "checked" : "") +
-                  ' data-link="' +
-                  x.id +
-                  '">' +
-                  title(x) +
-                  "</label>",
-              )
-              .join("") +
-            "</div>",
-        )
-        .join("")
-    );
-  }
-  function linkChange(id, on) {
-    dirty = true;
-    form.links = form.links.filter((v) => v !== id);
-    if (on) form.links.push(id);
-    $("linkcount").textContent = form.links.length + "개 연결";
-  }
-  function setTab(i) {
-    tab = i;
-    editor();
-    scrollTo(0, 0);
-  }
-  function editor() {
-    const k = area,
-      f = form,
-      isNew = !by(f.id),
-      tabs = [
-        "기본 정보",
-        k === "B" ? "향미 · 분쇄" : k === "G" ? "호환 · 사용법" : "추출 순서",
-        "도감 연결",
-        "미리보기",
-      ];
-    f.roast ??= roasts[f.level] || "배전 미정";
-    if (f.level === "") f.level = -1;
-    app.innerHTML =
-      '<div class="edit">' +
-      crumb(k, isNew ? "새 글" : f.title) +
-      lead(
-        names[k] + (isNew ? " 등록" : " 수정"),
-        isNew ? "New entry" : "Edit entry",
-        '<div class="row">' +
-          badge(f) +
-          goBtn("편집 취소", "manage/" + k, "close", "txt") +
-          "</div>",
-      ) +
-      '<div class="editornav">' +
-      tabs
-        .map((n, i) => btn(n, "tab:" + i, "", tab === i ? "on" : ""))
-        .join("") +
-      '</div><div class="help error" role="alert" id="err" hidden></div>' +
-      (tab === 3
-        ? detail(f, true)
-        : '<div class="split"><div class="panel stack">' +
-          (tab === 0 ? basic() : tab === 1 ? details() : linksEdit()) +
-          '</div><div class="side stack"><div class="between"><h3>목록 미리보기</h3><small id="linkcount">' +
-          f.links.length +
-          '개 연결</small></div><div id="snapshot">' +
-          sideCard() +
-          '</div><div class="help">초안은 관리자만 볼 수 있어요. 공개할 때는 도감과 연결된 화면을 함께 확인하세요.</div></div></div>') +
-      '<div class="editbar between"><div class="row">' +
-      (tab < 3
-        ? btn("다음" + ic("right"), "tab:" + (tab + 1), "", "txt")
-        : btn("편집으로", "tab:0", "back", "txt")) +
-      '</div><div class="actions">' +
-      (visible(f)
-        ? btn("비공개", "confirmSave:비공개", "lock")
-        : btn("초안 저장", "save:초안", "save")) +
-      btn(
-        visible(f) ? "변경 저장" : "공개하기",
-        "confirmSave:공개",
-        "checked",
-        "btn strong",
-      ) +
-      "</div></div></div>";
-  }
-  function confirmSave(status) {
-    if (!admin) return;
-    const f = form;
-    if (
-      status === "공개" &&
-      (!f.title.trim() ||
-        !f.desc.trim() ||
-        (area === "R" &&
-          !/^https:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\//.test(
-            f.src || "",
-          )))
-    ) {
-      setTab(0);
-      $("err").hidden = false;
-      $("err").textContent =
-        "이름과 소개를 입력해 주세요." +
-        (area === "R" ? " 레시피에는 유튜브 시연 링크도 필요합니다." : "");
-      $("err").style.marginBottom = "16px";
-      return;
-    }
-    dialog(
-      status === "공개" ? "도감에 공개할까요?" : "비공개로 전환할까요?",
-      '<div class="stack"><b>' +
-        title(f) +
-        "</b><p>" +
-        (status === "공개"
-          ? "방문자가 이 글을 읽을 수 있습니다."
-          : "목록과 연결된 글에서 숨기고 관리자만 볼 수 있습니다.") +
-        '</p><div class="actions">' +
-        btn("취소", "close") +
-        btn("확인", "save:" + status, "checked", "btn strong") +
-        "</div></div>",
-    );
-  }
   function choose(id, arr, index = 0, callback = "") {
     return (
       '<select aria-label="' +
@@ -2153,10 +1421,7 @@
     theme,
     menu: (_, node) => menu(node),
     tools: (_, node) => menu(node, "tools"),
-    logout: () => {
-      if (dirty) return leave(() => cupNotes.logout());
-      cupNotes.logout();
-    },
+    logout: () => cupNotes.logout(),
     preview: previewRole,
     quick: (q) => {
       modal.querySelector("input").value = q;
@@ -2167,22 +1432,15 @@
       library();
     },
     filter: (i) => {
-      filter = filters(mode === "manage" ? area : mode)[i];
+      filter = filters(mode)[i];
       results();
     },
-    removeAsk,
-    removeNow,
-    recover,
-    save,
-    confirmSave,
-    tab: (i) => setTab(Number(i)),
-    add: addStep,
-    move: (v) => moveStep(...v.split(",").map(Number)),
+
     reload: () => location.reload(),
   };
   studio.addEventListener("click", (e) => {
     const el = e.target.closest("[data-act]");
-    if (!el || saving) return;
+    if (!el) return;
     const [cmd, ...args] = el.dataset.act.split(":");
     if (Object.hasOwn(actions, cmd)) actions[cmd](args.join(":"), el);
   });
@@ -2193,36 +1451,25 @@
     else if (el.dataset.search === "local") {
       query = v;
       results();
-    } else if (el.id.startsWith("f-")) change(el.id.slice(2), v);
-    else if (el.dataset.step) {
-      const [i, k] = el.dataset.step.split(":");
-      setStep(+i, k, v);
     }
   });
   studio.addEventListener("change", (e) => {
     const el = e.target;
-    if (el.type === "file") photo(el);
-    else if (el.dataset.link) linkChange(el.dataset.link, el.checked);
-    else if (el.dataset.select === "compare") comparison();
+    if (el.dataset.select === "compare") comparison();
     else if (el.dataset.select === "guide") matchGear();
   });
   window.addEventListener("hashchange", (e) => {
-    if (saving || !cupNotes.canLeave()) {
+    if (!cupNotes.canLeave()) {
       history.replaceState(null, "", e.oldURL);
       return;
     }
     route();
   });
-  window.addEventListener("beforeunload", (e) => {
-    if (dirty || saving) {
-      e.preventDefault();
-      e.returnValue = "";
-    }
-  });
+
   window.addEventListener("coffee-route", route);
   window.addEventListener("coffee-login", () => {
     guestPreview = false;
-    if (afterLogin) history.replaceState(null, "", "#" + afterLogin);
+
     load();
   });
   window.addEventListener("coffee-logout", () => {
@@ -2234,34 +1481,20 @@
   if (sessions)
     sessions.onmessage = (e) => {
       if (e.data === "logout" && hasSession) endSession();
-      else if (e.data === "login" && !dirty && !saving && !$("ntOtpForm"))
+      else if (e.data === "login" && !$("ntOtpForm"))
         load(mode !== "private" || !!$("ntLogin"));
     };
   function refresh() {
-    if (
-      legacy ||
-      saving ||
-      dirty ||
-      processing ||
-      document.hidden ||
-      !ready ||
-      mode === "edit"
-    )
-      return;
-    const before = version,
-      oldAdmin = admin,
+    if (legacy || document.hidden || !ready) return;
+    const oldAdmin = admin,
       previous = items;
     load(false).then((ok) => {
       if (
         ok &&
         mode !== "private" &&
-        !dirty &&
-        !saving &&
         !modal.open &&
-        mode !== "edit" &&
         mode !== "predict" &&
-        (before !== version ||
-          oldAdmin !== admin ||
+        (oldAdmin !== admin ||
           JSON.stringify(previous) !== JSON.stringify(items))
       ) {
         const pos = scrollY;
@@ -2270,7 +1503,7 @@
       }
     });
   }
-  if (updates) updates.onmessage = refresh;
+
   document.addEventListener("visibilitychange", refresh);
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) refresh();
