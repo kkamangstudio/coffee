@@ -91,9 +91,12 @@ function personalBrew({
     generation++;
     recipes = [];
     state = "";
-    clearInterval(interval);
+    stopClock();
     sound?.close();
     sound = null;
+  }
+  function stopClock() {
+    clearInterval(interval);
     active = null;
     wake?.release().catch(() => {});
     wake = null;
@@ -446,9 +449,9 @@ function personalBrew({
       test = $("pbListen"),
       hint = $("pbSoundHint");
     const message =
-      "높게 두 번은 붓기 시작, 낮게 한 번은 멈춤이에요." +
+      "3초 전부터 매초 한 번, 시작은 높게 두 번, 멈춤은 낮게 한 번 울려요." +
       (run.rows.some((s) => !s.d)
-        ? " 붓는 시간이 없는 단계는 시작음만 울려요."
+        ? " 붓는 시간이 없는 단계는 멈춤음이 없어요."
         : "");
     let ctx,
       enabled = true,
@@ -480,7 +483,6 @@ function personalBrew({
         gain = ctx.createGain();
       const sound = { index, at, osc };
       at += offset;
-      sounds.add(sound);
       osc.onended = () => sounds.delete(sound);
       osc.frequency.value = hz;
       gain.gain.setValueAtTime(0, at);
@@ -489,19 +491,40 @@ function personalBrew({
       gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
       osc.connect(gain).connect(ctx.destination);
       osc.start(at);
+      sounds.add(sound);
       osc.stop(at + length);
     }
     function begin(i, at) {
       tone(i, at, 1060, 0.115);
       tone(i, at, 1060, 0.115, 0.175);
     }
-    function schedule(i, startNow = false) {
+    function countdown(i, at, after) {
+      for (let n = 3; n >= 1; n--) {
+        if (at - n >= after)
+          tone(i, Math.max(ctx.currentTime, at - n), 760, 0.08);
+      }
+    }
+    function schedule(i, startNow = false, first = false) {
       const row = run.rows[i],
         mark = run.marks[i];
       const t = (Date.now() - run.start) / 1000,
         now = ctx.currentTime;
-      if (startNow) begin(i, now);
-      else if (!mark && row.start > t) begin(i, now + row.start - t);
+      if (i === 0 && t < 0) {
+        const at = now - t;
+        // Allow a short delay while the browser activates audio on the first tap.
+        countdown(i, at, first ? now - 0.4 : now);
+        begin(i, at);
+      } else if (startNow) begin(i, now);
+      else if (!mark && row.start > t) {
+        const at = now + row.start - t;
+        // Never count over the previous pour or repeat missed cues on resume.
+        const prev = run.rows[i - 1],
+          actual = run.marks[i - 1];
+        const ready =
+          actual?.end ?? (actual?.start ?? prev.start) + prev.d + 0.52;
+        countdown(i, at, Math.max(now, now + ready - t));
+        begin(i, at);
+      }
       if (!row.d || mark?.end != null) return;
       const until = Math.min(
         (mark?.start ?? row.start) + row.d,
@@ -541,12 +564,12 @@ function personalBrew({
         const ready = () => {
           if (closed || !enabled || request !== pending) return;
           if (active === run) {
-            run.rows.forEach((row, i) =>
-              schedule(i, first && i === 0 && Date.now() - run.start < 800),
-            );
+            run.rows.forEach((row, i) => schedule(i, false, first));
           } else {
-            begin(-1, ctx.currentTime);
-            tone(-1, ctx.currentTime + 1, 520, 0.52);
+            const at = ctx.currentTime + 3;
+            countdown(-1, at, at - 3);
+            begin(-1, at);
+            tone(-1, at + 1, 520, 0.52);
           }
         };
         if (ctx.state === "running") ready();
@@ -574,11 +597,21 @@ function personalBrew({
         test.hidden = true;
         play(true);
       },
+      reset() {
+        pending++;
+        cancel();
+        test.hidden = false;
+      },
       update(i, early = false) {
         if (!enabled || ctx?.state !== "running") return;
         try {
           cancel(i);
           schedule(i, early);
+          const next = run.rows[i + 1];
+          if (next && !run.marks[i + 1] && next.start > elapsed()) {
+            cancel(i + 1);
+            schedule(i + 1);
+          }
         } catch {
           unavailable();
         }
@@ -674,7 +707,7 @@ function personalBrew({
       heading +
       `<div class="pbTimer"><section class="panel stack">
       <div class="between"><span class="pbTag" id="pbStatus">추출 준비</span><small id="pbGoal"></small></div>
-      <div class="pbDial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93" fill="none" stroke="var(--wash)" stroke-width="7"/><circle id="pbArc" cx="100" cy="100" r="93" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/></svg><div><small>총 추출 시간</small><strong id="pbElapsed" role="timer">0:00</strong><b id="pbPhase"></b></div></div>
+      <div class="pbDial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93" fill="none" stroke="var(--wash)" stroke-width="7"/><circle id="pbArc" cx="100" cy="100" r="93" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/></svg><div><small id="pbTimeLabel">총 추출 시간</small><strong id="pbElapsed" role="timer">0:00</strong><b id="pbPhase"></b></div></div>
       <div class="pbWater"><div><small>이번 주입량</small><strong id="pbWater"></strong></div><div><small>저울 누적량</small><strong id="pbTotal"></strong></div></div>
       <p id="pbCue"></p>${valve ? '<p class="hint">밸브 · ' + esc(valve) + "</p>" : ""}
       <div class="stack pbSoundRow"><div class="between">
@@ -685,7 +718,7 @@ function personalBrew({
       <section class="panel stack"><h2>주입 순서</h2><p class="sub">${info(r)}</p>
       <table class="pbPlan"><thead><tr><th>단계</th><th>시작</th><th>이번 물</th><th>누적</th><th>붓기</th></tr></thead><tbody>${plan}</tbody></table>
       ${Number(x.dilution) > 0 ? "<p>추출 후 가수 " + esc(x.dilution) + "g</p>" : ""}
-      <div id="pbLog" class="stack"></div><div class="help">화면을 켜 두고 첫 물을 부을 때 시작하세요. 소리는 계획에 맞춰 울리고, 실제 시각은 버튼을 누를 때만 기록돼요. 놓친 값은 컵노트에서 수정하세요.</div>
+      <div id="pbLog" class="stack"></div><div class="help">화면을 켜 두세요. 처음 3초는 준비 시간으로, 추출 시간에서 제외돼요. 첫 물 이후의 실제 주입 시각은 버튼을 누를 때 기록돼요. 놓친 값은 컵노트에서 수정하세요.</div>
       ${goBtn("저장한 레시피 보기", edit(id), "edit", "txt")}</section></div>`;
     const run = { r, rows, goal, marks: [], pour: null };
     sound = pourSounds(run);
@@ -696,15 +729,24 @@ function personalBrew({
       if (action === "start") {
         if (active) return;
         active = run;
-        run.start = Date.now();
-        run.pour = 0;
-        run.marks[0] = { start: 0 };
-        $("pbStatus").textContent = "추출 중";
+        run.start = Date.now() + 3000;
+        $("pbTimeLabel").textContent = "첫 물까지";
+        $("pbPhase").textContent = "뜸 준비";
+        $("pbActions").innerHTML =
+          '<button type="button" class="btn" data-brew="cancel">준비 취소</button>';
+        run.key = null;
         interval = setInterval(tick, 200);
         sound.start();
         keepAwake();
       } else if (active !== run) return;
       else {
+        if (action === "cancel" && Date.now() < run.start) {
+          stopClock();
+          sound.reset();
+          $("pbTimeLabel").textContent = "총 추출 시간";
+          drawTimer(run, 0);
+          return;
+        }
         const t = elapsed();
         if (action === "finish") {
           const actual = rows.map((s, i) => {
@@ -716,10 +758,9 @@ function personalBrew({
               grams: "",
             };
           });
+          stopClock();
           sound.close();
           sound = null;
-          clearInterval(interval);
-          active = null;
           cupNotes.fromTimer({
             recipe: r.record,
             actual,
@@ -757,7 +798,20 @@ function personalBrew({
       Math.max(0, Math.floor((Date.now() - active.start) / 1000)),
     );
   function tick() {
-    if (active && $("pbActions")) drawTimer(active, elapsed());
+    if (!active || !$("pbActions")) return;
+    if (!active.marks.length) {
+      const left = Math.ceil((active.start - Date.now()) / 1000);
+      if (left > 0) {
+        $("pbElapsed").textContent = left + "초";
+        $("pbCue").textContent = "첫 물 " + active.rows[0].g + "g을 준비하세요";
+        return;
+      }
+      active.pour = 0;
+      active.marks[0] = { start: 0 };
+      $("pbTimeLabel").textContent = "총 추출 시간";
+      $("pbStatus").textContent = "추출 중";
+    }
+    drawTimer(active, elapsed());
   }
   function drawTimer(run, t) {
     const { rows, marks, goal, pour } = run;
@@ -805,7 +859,7 @@ function personalBrew({
       !!active && (over || t - s.start < 3 || next - t <= 5),
     );
     $("pbCue").textContent = !active
-      ? "첫 물과 함께 타이머를 시작하세요"
+      ? "시작을 누르고 3초 뒤에 첫 물을 부으세요"
       : over
         ? run.r.record.input.end === "stop"
           ? "드리퍼를 들고 추출을 종료하세요"
@@ -829,7 +883,7 @@ function personalBrew({
       title +
       "</button>";
     $("pbActions").innerHTML = !active
-      ? action("start", ic("clock") + "추출 시작 · 뜸")
+      ? action("start", ic("clock") + "추출 시작 · 3초 준비")
       : (pour != null
           ? action("done", stage(pour) + " 붓기 완료")
           : !mark
