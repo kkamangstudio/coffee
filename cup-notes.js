@@ -553,11 +553,26 @@ const cupNotes = (() => {
       button = $("#ntLoadRecipe"),
       status = $("#ntRecipeStatus");
     const f = form.elements;
-    let recipeId = item?.recipeId;
+    let recipeId = item?.recipeId,
+      forecast = item?.forecast;
     const linked = $("#ntLinked");
     const only = $("#ntLinkOnly");
-    function linkTo(recipe) {
+    function linkTo(recipe, imported = false) {
+      if (recipeId !== recipe?.id) forecast = undefined;
       recipeId = recipe?.id;
+      // Only the saved recipe's own intensities belong in the comparison.
+      if (imported) {
+        const values = recipe.result?.panel_0_100;
+        const panel = {};
+        for (const key of ["산미", "단맛", "비터", "묵직함", "여운"]) {
+          const value = values?.[key];
+          if (Number.isFinite(value) && value >= 0 && value <= 100)
+            panel[key] = value;
+        }
+        forecast = Object.keys(panel).length
+          ? { recipeId, revision: recipe.revision, panel }
+          : undefined;
+      }
       linked.hidden = !recipe;
       linked.firstElementChild.textContent = recipe ? "연결된 레시피 · " + recipe.title : "";
     }
@@ -676,7 +691,7 @@ const cupNotes = (() => {
       )
         return;
       for (const [k, v] of Object.entries(values)) f[k].value = v;
-      linkTo(recipe);
+      linkTo(recipe, true);
       imported = values;
       importedExtra = recipeExtra;
       dirty = true;
@@ -686,7 +701,7 @@ const cupNotes = (() => {
         "추출 조건을 불러왔어요. 실제와 다른 값은 고쳐 주세요. 원본 레시피는 그대로 유지돼요.";
     }
     load();
-    return () => recipeId;
+    return () => (recipeId ? { recipeId, forecast } : {});
   }
 
   function edit(v) {
@@ -823,7 +838,7 @@ const cupNotes = (() => {
         aromas: [...aromas],
         scores,
       };
-      if (linkedRecipe?.()) n.recipeId = linkedRecipe();
+      if (linkedRecipe) Object.assign(n, linkedRecipe());
       for (const k of Object.keys(fields)) n[k] = f[k].value.trim();
       return n;
     }
