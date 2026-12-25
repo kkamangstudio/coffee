@@ -30,7 +30,7 @@
 
 ### 컵노트
 
-[공개 컵노트](https://coffee.kkamangstudio.workers.dev/#my-recipes)는 누구나 읽을 수 있습니다. [관리자 로그인](https://coffee.kkamangstudio.workers.dev/#my-recipes/notes)에서 등록한 패스키로 인증하면 관리자 한 명만 작성·수정·삭제할 수 있습니다. 개인 기록은 Cloudflare D1에 비공개로 저장됩니다. 다른 기기에서 같은 패스키로 로그인하면 기록이 나타납니다. 목록을 열 때, 화면으로 돌아올 때, 목록이 열린 상태에서 30초마다 변경을 확인합니다. 동시 수정 시 이전 버전으로 덮어쓰지 않습니다.
+[공개 컵노트](https://coffee.kkamangstudio.workers.dev/#my-recipes)는 누구나 읽을 수 있습니다. [관리자 로그인](https://coffee.kkamangstudio.workers.dev/#my-recipes/notes)에서 등록한 패스키와 Google Authenticator의 6자리 일회용 코드로 인증하면 관리자 한 명만 작성·수정·삭제할 수 있습니다. 개인 기록은 Cloudflare D1에 비공개로 저장됩니다. 다른 기기에서 같은 패스키와 새로운 인증 코드로 로그인하면 기록이 나타납니다. 목록을 열 때, 화면으로 돌아올 때, 목록이 열린 상태에서 30초마다 변경을 확인합니다. 동시 수정 시 이전 버전으로 덮어쓰지 않습니다.
 
 원두·장비·레시피 상세에서 시작하면 해당 항목만 미리 선택합니다. 실제 추출 조건은 직접 입력한 값으로 기록합니다. 예시는 따로 표시하며 지난 잔 계획에서 제외합니다.
 

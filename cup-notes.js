@@ -159,10 +159,10 @@ const cupNotes = (() => {
     const setup = !!invite;
     box.innerHTML = `<div class="ntNav"><a href="#my-recipes">← 까망의 컵노트</a></div>
       <section class="ntPaper ntSign"><div class="ntFields">
-      <span class="ntPrivate">${lock} 까망커피 관리자</span>
+      <span class="ntPrivate">${lock} 1 / 2 · 까망커피 관리자</span>
       <h1 tabindex="-1">${setup ? "첫 패스키 등록" : "관리자 로그인"}</h1>
-      <p class="ntHint">${setup ? "나만 사용하는 기기의 암호 관리자에 패스키를 저장하세요. 등록은 한 번만 가능합니다." : "비공개 컵노트는 등록한 패스키로만 열 수 있어요. PC에 패스키가 없으면 다른 기기 사용을 선택해 휴대폰으로 인증하세요."}</p>
-      <button class="ntAction" id="ntLogin">${setup ? "패스키 등록하기" : "패스키로 로그인"}</button>
+      <p class="ntHint">${setup ? "휴대폰과 PC에서 사용할 패스키를 저장하세요. 다음 단계에서 Google Authenticator를 연결합니다." : "등록한 패스키와 Google Authenticator의 6자리 코드가 필요해요. PC에 패스키가 없다면 다른 기기 사용을 선택하세요."}</p>
+      <button class="ntAction" id="ntLogin">${setup ? "패스키 등록하기" : "패스키로 계속"}</button>
       <div id="ntStatus" role="status" hidden></div>
       </div></section>`;
     window.scrollTo(0, 0);
@@ -185,10 +185,12 @@ const cupNotes = (() => {
             ? SimpleWebAuthnBrowser.startRegistration
             : SimpleWebAuthnBrowser.startAuthentication
         )({ optionsJSON });
-        await request("auth/finish", "POST", { ...flow, response });
+        const next = await request("auth/finish", "POST", {
+          ...flow,
+          response,
+        });
         invite = null;
-        controls(true);
-        if (button.isConnected) renderPage(true);
+        if (button.isConnected) otpStep(next);
       } catch (e) {
         if (!button.isConnected) return;
         button.disabled = false;
@@ -200,6 +202,82 @@ const cupNotes = (() => {
               : e.name === "NotAllowedError"
                 ? "인증을 취소했거나 시간이 지났어요. 다시 시도해 주세요."
                 : "인증을 완료하지 못했어요. 등록한 패스키와 연결 상태를 확인해 주세요.",
+          true,
+        );
+      }
+    };
+  }
+  function otpStep(info) {
+    const setup = !!info.seed;
+    box.innerHTML = `<div class="ntNav"><a href="#my-recipes">← 까망의 컵노트</a></div>
+      <section class="ntPaper ntSign ntOtp"><form id="ntOtpForm" class="ntFields" method="dialog">
+      <span class="ntPrivate">${lock} 2 / 2 · 패스키 확인 완료</span>
+      <h1>${setup ? "인증 앱 연결" : "인증 코드 입력"}</h1>
+      ${
+        setup
+          ? `<p class="ntHint">휴대폰의 Google Authenticator에서 ＋ → QR 코드 스캔을 선택하세요. 이 코드는 다른 사람에게 보여주지 마세요.</p>
+      <canvas id="ntQR" aria-label="인증 앱 등록용 QR 코드"></canvas>
+      <details><summary>같은 휴대폰에서 직접 입력하기</summary>
+      <p class="ntHint">인증 앱에서 시간 기반 키를 선택해 아래 키를 입력하세요.</p><code id="ntSeed"></code></details>`
+          : '<p class="ntHint">Google Authenticator의 Kkamang Coffee 항목에서 6자리 코드를 확인하세요.</p>'
+      }
+      <label>인증 코드<input name="otp" id="ntCode" inputmode="numeric" type="text" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required placeholder="000000"></label>
+      <button class="ntAction" type="submit">${setup ? "등록하고 로그인" : "로그인"}</button>
+      <div id="ntStatus" role="status" hidden></div>
+      <button type="button" id="ntRetry" class="ntLink">패스키부터 다시 시작</button>
+      </form></section>`;
+    window.scrollTo(0, 0);
+    const form = $("#ntOtpForm"),
+      code = $("#ntCode"),
+      submit = form.querySelector('[type="submit"]');
+    if (setup) {
+      $("#ntSeed").textContent = info.seed;
+      CupQR.toCanvas($("#ntQR"), info.uri, { width: 224, margin: 4 }).catch(
+        () => {
+          if (form.isConnected)
+            message("인증 앱에 직접 입력용 키를 등록해 주세요.");
+        },
+      );
+    } else code.focus({ preventScroll: true });
+    const timer = setTimeout(() => {
+      if (form.isConnected)
+        login("인증 시간이 지났어요. 패스키로 다시 시작해 주세요.");
+    }, 300000);
+    $("#ntRetry").onclick = () => {
+      clearTimeout(timer);
+      login();
+    };
+    code.oninput = () => {
+      code.value = code.value.replace(/[^0-9]/g, "");
+    };
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      submit.disabled = true;
+      try {
+        const result = await request("auth/otp", "POST", { code: code.value });
+        if (!result.ok || !form.isConnected) return;
+        clearTimeout(timer);
+        controls(true);
+        renderPage(true);
+      } catch (e) {
+        if (!form.isConnected) return;
+        if (e.status === 401) {
+          clearTimeout(timer);
+          login(
+            "인증 시간이 지났거나 시도 횟수를 초과했어요. 다시 로그인해 주세요.",
+          );
+          return;
+        }
+        code.value = "";
+        submit.disabled = false;
+        code.focus();
+        message(
+          e.status === 422
+            ? "올바르지 않거나 이미 쓴 코드예요. 인증 앱에 다음 코드가 뜨면 입력해 주세요."
+            : e.status === 429
+              ? "시도가 많아요. 1분 뒤 다시 시도해 주세요."
+              : "인증을 완료하지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
           true,
         );
       }
