@@ -413,6 +413,9 @@ const cupNotes = (() => {
   function choice(v, state, group) {
     return `<button type="button" data-pick="${group}" aria-pressed="${state}" value="${v}">${v}</button>`;
   }
+  // Only the just-finished brew crosses this route, never local storage or the URL.
+  let timedCup = null;
+  function fromTimer(cup) { timedCup = cup; }
   function blankNote() {
     const note = { date: now(), aromas: [], scores: {} };
     const from = new URLSearchParams(location.hash.split("?")[1]).get("from");
@@ -687,12 +690,13 @@ const cupNotes = (() => {
 
   const roundGrams = (n) => String(Number(n.toFixed(4)));
 
-  function pourTable(plan) {
+  function pourTable(plan, original) {
     let running = 0;
     const lines = plan.rows.map(({ start, duration, grams }, i) => {
       running = grams === "" ? NaN : running + Number(grams);
       const time = start && !start.includes(":") ? start + "초" : start;
-      return `<tr><th scope="row">${cupRecipe.stage(i)}</th><td>${safe(time || "–")}</td><td>${safe(duration || "–")}</td><td>${safe(grams || "–")}</td><td>${Number.isFinite(running) ? roundGrams(running) : "–"}</td></tr>`;
+      const expected = original?.times[i] ? '<small style="display:block">계획 ' + safe(original.times[i]) + '</small>' : "";
+      return `<tr><th scope="row">${cupRecipe.stage(i)}</th><td>${safe(time || "–")}${expected}</td><td>${safe(duration || "–")}</td><td>${safe(grams || "–")}</td><td>${Number.isFinite(running) ? roundGrams(running) : "–"}</td></tr>`;
     });
     return (
       `<table class="ntPourTable"><caption>주입 순서와 시간</caption>
@@ -702,7 +706,7 @@ const cupNotes = (() => {
     );
   }
 
-  function recipePicker(form, previous, item, pours, setBrew, refresh) {
+  function recipePicker(form, previous, item, pours, setBrew, refresh, timed) {
     const picker = $("#ntRecipes");
     const select = $("#ntSavedRecipe"),
       button = $("#ntLoadRecipe"),
@@ -731,6 +735,7 @@ const cupNotes = (() => {
       linked.hidden = !recipe;
       linked.firstElementChild.textContent = recipe ? "연결된 레시피 · " + recipe.title : "";
     }
+    if (timed) linkTo(timed.recipe, true);
     linked.querySelector("button").onclick = () => {
       linkTo(null);
       refresh();
@@ -775,9 +780,9 @@ const cupNotes = (() => {
         button.textContent = "불러오기";
         button.onclick = apply;
         const current = saved.find(r => r.id === recipeId);
-        if (current) {
+        if (current && !timed) {
           linkTo(current);
-          if (!item.brew && !dirty) setBrew(cupTaste.settings(item, current));
+          if (item && !item.brew && !dirty) setBrew(cupTaste.settings(item, current));
           refresh();
         }
         const from = !item && new URLSearchParams(location.hash.split("?")[1]).get("recipe");
@@ -855,6 +860,7 @@ const cupNotes = (() => {
       if ("grind" in values) grindPicker(f.grind);
       if ("pours" in values) pours.load();
       else pours.check();
+      $("#ntTimed")?.remove();
       linkTo(recipe, true);
       setBrew(recipe.input);
       refresh();
@@ -870,7 +876,7 @@ const cupNotes = (() => {
     return () => (recipeId ? { recipeId, forecast } : {});
   }
 
-  function edit(v) {
+  function edit(v, timed) {
     const scores = { ...v.scores },
       aromas = new Set(v.aromas);
     const item = v.id ? v : null;
@@ -937,6 +943,12 @@ const cupNotes = (() => {
                 <section id="ntPours" aria-label="주입 순서와 시간">
                   <input type="hidden" name="pours">
                   <div class="ntRow"><b>주입 순서와 시간</b><button type="button" id="ntPourAdd" class="ntLink">＋ 주입 추가</button></div>
+                  ${timed ? `<div id="ntTimed" class="ntPrev">
+                    <b>타이머 기록 · 목표 ${safe(timed.goal)} / 실제 ${safe(timed.total)}</b>
+                    <p class="ntHint">계획한 시작 시각 · ${timed.plan.map(safe).join(" → ")}</p>
+                    <p class="ntHint">누르지 않은 시간은 비워 두었어요. 실제 물량을 직접 입력하거나 계획대로 부었다면 아래 버튼을 눌러 주세요.</p>
+                    <button id="ntPlannedWater" class="ntLink" type="button">빈칸에 계획한 물량 넣기</button>
+                  </div>` : ""}
                   <p id="ntPourBrief" class="ntHint" hidden></p>
                   <div class="ntPourRow ntPourHead" aria-hidden="true"><span>단계</span><span>시작 시각</span><span>붓기(초)</span><span>이번 물(g)</span><span>누적(g)</span></div>
                   <div id="ntPourRows"></div>
@@ -1012,8 +1024,19 @@ const cupNotes = (() => {
     };
     f.date.oninput = previous;
     const pours = pourEditor(f);
+    if (timed) {
+      dirty = true;
+      const plan = timed.recipe.input.rows;
+      const amounts = () => [...form.querySelectorAll('#ntPourRows [data-col="grams"]')];
+      amounts().forEach((el,i) => {if(plan[i]) el.placeholder = plan[i].grams;});
+      $("#ntPlannedWater").onclick = () => {
+        const inputs=amounts();
+        for (const [i,el] of inputs.entries()) if (!el.value && plan[i]) el.value=plan[i].grams;
+        inputs[0].dispatchEvent(new Event("input", { bubbles:true }));
+      };
+    }
     const linkedRecipe =
-      $("#ntRecipes") && recipePicker(form, previous, item, pours, setBrew, refresh);
+      $("#ntRecipes") && recipePicker(form, previous, item, pours, setBrew, refresh, timed);
     function refresh() {
       const host = $("#ntTaste");
       const opened = host.querySelector("details")?.open;
@@ -1069,6 +1092,7 @@ const cupNotes = (() => {
         scores,
       };
       if (linkedRecipe) Object.assign(n, linkedRecipe());
+      if (v.plan && v.plan.recipeId === n.recipeId && (!timed || $("#ntTimed"))) n.plan = v.plan;
       for (const k of Object.keys(fields)) n[k] = f[k].value.trim();
       if (v.brew || editedBrew || f.roastLevel.value || f.brewMethod.value ||
           f.dilution.value || f.brewEnd.value === "stop" || Object.keys(facts).length)
@@ -1287,7 +1311,8 @@ const cupNotes = (() => {
                 .join("")}</dl>`
             : ""
         }
-        ${plan.rows ? pourTable(plan) : ""}
+        ${n.plan ? '<p class="ntHint">목표 시간 ' + safe(n.plan.goal) + ' · 실제 추출 시간 ' + safe(n.duration || "미기록") + '</p>' : ""}
+        ${plan.rows ? pourTable(plan,n.plan) : ""}
         ${admin && !legacy && !n.sample ? cupTaste.render(n, safe) : ""}
         ${admin && !legacy && !n.sample ? '<details id="ntKeep"></details>' : ""}
         ${matches.length ? '<div class="ntBorder"><b>도감에서 보기</b><div class="ntChoice">' + matches.map(([url, t]) => '<a class="ntLink" href="' + url + '">' + safe(t) + " →</a>").join("") + "</div></div>" : ""}
@@ -1373,6 +1398,7 @@ const cupNotes = (() => {
   }
   function open(route, focus) {
     const g = ++generation;
+    if (route !== base + "/new" || !new URLSearchParams(location.hash.split("?")[1]).has("timer")) timedCup = null;
     const privatePage = route === base || route.startsWith(base + "/");
     box.hidden = !privatePage;
     dirty = false;
@@ -1508,7 +1534,21 @@ const cupNotes = (() => {
     dirty = false;
     if (action === "edit" && current) edit(current);
     else if (action === "example") edit(example());
-    else if (action === "new") edit(blankNote());
+    else if (action === "new") {
+      const timed = timedCup;
+      timedCup = null;
+      const note = blankNote();
+      if (timed) {
+        const { recipe, actual, total, plan, goal } = timed;
+        const x = recipe.input;
+        Object.assign(note, brewFields(recipe), {
+          duration: total, water: "", pours: cupRecipe.formatPours(actual),
+          brew: { ...cupRecipe.beanFacts(x), roast:x.roast||"", method:x.method, end:x.end||"full", dilution:x.dilution||"" },
+          plan: { recipeId:recipe.id, times:plan, goal },
+        });
+      }
+      edit(note, timed);
+    }
     else listing(id);
     toast = "";
     return true;
@@ -1561,5 +1601,5 @@ const cupNotes = (() => {
     }
     catalog.splice(0,catalog.length,...beans,...recipes,...gear);
   }
-  return { open, attach, canLeave, logout, setCatalog };
+  return { open, attach, canLeave, logout, setCatalog, request, fromTimer };
 })();

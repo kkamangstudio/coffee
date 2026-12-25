@@ -16,6 +16,7 @@
           })[c],
       );
   const paths = {
+    clock: "M9 2h6m-3 0v3m6 2 2-2M12 9v5l3 1M3 14a9 9 0 1 0 18 0 9 9 0 1 0-18 0",
     search: "M20.5 20.5 16 16 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0",
     moon: "M20.8 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 10.8 11Z",
     sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
@@ -226,6 +227,8 @@
   }
   function endSession() {
     requestId++;
+    brews.clear();
+    cupNotes.fromTimer(null);
     admin = hasSession = guestPreview = false;
     items = [];
     ready = false;
@@ -307,6 +310,11 @@
       "</h3>" +
       a +
       "</div>";
+  const brews = personalBrew({
+    app, esc, ic, btn, goBtn, lead, endSession, go, dialog, toast,
+    admin: () => admin && !guestPreview,
+    refresh: () => mode === "R" ? results() : detail(by(part)),
+  });
   $("brand").src = pics.logo;
   function header() {
     const active =
@@ -322,7 +330,7 @@
                 : "guide"
         : mode === "private"
           ? "J"
-          : mode === "follow"
+          : ["follow","timer","compare","predict"].includes(mode)
             ? "R"
             : mode === "item"
               ? by(part)?.k
@@ -448,8 +456,9 @@
   function previewRole() {
     if (!hasSession) return;
 
-    if (!cupNotes.canLeave()) return;
+    if (!brews.canLeave() || !cupNotes.canLeave()) return;
     if (mode === "private") history.replaceState(null, "", "#my-recipes");
+    brews.clear();
     guestPreview = !guestPreview;
     if (guestPreview) {
       admin = false;
@@ -467,7 +476,7 @@
         .replace("follow/", "recipe/")
         .replace(/^recipe\/([^/]+)/, "recipe/$1/steps");
     else v = Object.hasOwn(pathsByMode, v) ? pathsByMode[v] : v;
-    if (location.hash === "#" + v) route();
+    if (location.hash === "#" + v) { if(!brews.running()) route(); }
     else location.hash = v;
   }
   function openItem(id) {
@@ -488,7 +497,8 @@
   }
   function route() {
     if (!ready) return;
-
+    brews.clear();
+    $("toast").hidden = true;
     modal.close();
     modal.replaceChildren();
     $("overlay").hidden = true;
@@ -503,6 +513,8 @@
     );
     if (path === "my-recipes/notes" || path.startsWith("my-recipes/notes/"))
       dest = "private";
+    else if (/^recipes\/timer\/[a-f0-9-]{36}$/.test(path))
+      dest = admin ? "timer/" + path.split("/")[2] : "R";
     else if (found) dest = "item/" + found.id;
     else if (/^recipe\/[^/]+\/steps/.test(path))
       dest = "follow/" + path.split("/")[1] + "/" + (path.split("/")[3] || "0");
@@ -533,6 +545,7 @@
           predict: "레시피 예상 맛",
           compare: "레시피 비교",
 
+          timer: "추출 타이머",
           follow: "추출 순서",
         }[mode] ||
         "홈") + " · 까망커피";
@@ -599,9 +612,18 @@
           }
         }
       }
-    } else if (mode === "item") detail(by(part));
+    } else if (mode === "timer") {
+      brews.load(() => brews.showTimer(part));
+      brews.showTimer(part);
+    } else if (mode === "item") {
+      detail(by(part));
+      if (admin && by(part).k === "B") brews.load(() => detail(by(part)));
+    }
     else if (mode === "home") home();
-    else if (kinds.includes(mode) || mode === "J") library();
+    else if (kinds.includes(mode) || mode === "J") {
+      if (mode === "R" && admin) brews.load(results);
+      library();
+    }
     else if (mode === "predict") predictor();
     else tools();
     header();
@@ -904,7 +926,7 @@
       : k === "G"
         ? ["전체", ...new Set(list(k).map((x) => x.type))]
         : k === "R"
-          ? ["전체", "핫", "아이스", "단맛", "산미 · 향", "기본 · 범용"]
+          ? ["전체", ...(admin ? ["나만의 레시피"] : []), "유튜브", "핫", "아이스", "단맛", "산미 · 향", "기본 · 범용"]
           : ["전체", "겨울숨", "예가체프", "디카페인"];
   }
   function library() {
@@ -928,7 +950,7 @@
                       "lock",
                     )) +
               "</span>"
-            : "") +
+            : k === "R" && admin ? goBtn("나만의 레시피 만들기", "predict", "plus", "btn strong") : "") +
           "</div>",
       ) +
       '<div class="between filters"><div id="filters" class="links"></div>' +
@@ -944,6 +966,7 @@
         btn(esc(x), "filter:" + i, "", "pill " + (f === x ? "chosen" : "")),
       )
       .join("");
+    const mine = k === "R" ? brews.filtered(f,query) : [];
     const rows = items.filter(
       (x) =>
         x.k === k &&
@@ -959,12 +982,12 @@
             : k === "G"
               ? x.type === f
               : k === "R"
-                ? x.mode.includes(f) || x.taste === f
+                ? f === "유튜브" ? x.src?.includes("youtu") : x.mode.includes(f) || x.taste === f
                 : matches(x, f))),
     );
     $("results").innerHTML =
       '<div class="between" style="margin:19px 0 13px"><small>' +
-      rows.length +
+      (rows.length + mine.length) +
       "개" +
       "</small>" +
       (k === "R"
@@ -989,8 +1012,9 @@
               "</div>"
             : "") +
       "</div>" +
+      (k === "R" && admin ? brews.catalog(mine,f === "나만의 레시피") : "") +
       (!rows.length
-        ? empty(
+        ? mine.length || (admin && f === "나만의 레시피") ? "" : empty(
             "조건에 맞는 글이 없어요.",
             btn("검색과 필터 초기화", "reset", "reset"),
           )
@@ -1142,6 +1166,8 @@
       (r && steps.length
         ? goBtn("한 단계씩 따라 내리기", "follow/" + x.id, "cup", "btn strong")
         : "") +
+      (r ? goBtn("레시피 비교","recipes/compare?recipe="+x.id,"grid") : "") +
+      (b && admin ? brews.bean(x) : "") +
       [...kinds, "J"]
         .filter((n) => n !== k && pairs.some((y) => y.k === n))
         .map(
@@ -1208,36 +1234,10 @@
           '<p class="sub">차마다 산지와 원료, 물 온도와 우림 시간을 정리할 공간이에요.</p>',
         );
     else if (mode === "compare") {
-      const rows = list("R");
-      app.innerHTML =
-        lead(
-          "레시피 비교",
-          "Compare recipes",
-          goBtn("레시피 목록", "R", "back"),
-        ) +
-        '<div class="cols">' +
-        [0, 1]
-          .map(
-            (n) =>
-              '<div class="stack">' +
-              choose(
-                "비교" + n,
-                rows,
-                n
-                  ? Math.max(
-                      0,
-                      rows.findIndex((x) => x.id === "kasuya-46"),
-                    )
-                  : 0,
-                "compare",
-              ) +
-              '<div id="compare' +
-              n +
-              '"></div></div>',
-          )
-          .join("") +
-        "</div>";
-      comparison();
+      app.innerHTML = lead("레시피 비교","Compare recipes",goBtn("레시피 목록","R","back")) +
+        '<section id="pbCompare" class="panel stack"><p role="status">레시피를 불러오는 중…</p></section>';
+      const selected = new URLSearchParams(location.hash.split("?")[1]).get("recipe");
+      brews.load(() => brews.comparison(list("R"),selected));
     } else if (mode === "guide") {
       app.innerHTML =
         lead(
@@ -1308,31 +1308,6 @@
           : goBtn("완료", "item/" + x.id, "checked", "btn strong")) +
         "</div></div>";
     } else go("home");
-  }
-  function comparison() {
-    for (let n = 0; n < 2; n++) {
-      let x = by($("비교" + n).value);
-      $("compare" + n).innerHTML = !x
-        ? empty("레시피가 없어요.")
-        : '<div class="detail">' +
-          img(x) +
-          '<div class="body stack"><h3>' +
-          title(x) +
-          '</h3><div class="stats">' +
-          [
-            ["원두", x.grams],
-            ["주입량", x.amount],
-            ["물 온도", x.temp],
-            ["시간", x.end],
-            ["단계", x.steps.length + "회"],
-            ["특징", x.taste],
-          ]
-            .map((v) => stat(...v))
-            .join("") +
-          "</div>" +
-          goBtn("상세 보기", "item/" + x.id, "arrow") +
-          "</div></div>";
-    }
   }
   function matchGear() {
     const g = by($("드리퍼").value),
@@ -1424,7 +1399,9 @@
     theme,
     menu: (_, node) => menu(node),
     tools: (_, node) => menu(node, "tools"),
-    logout: () => cupNotes.logout(),
+    logout: () => { if(brews.canLeave()) cupNotes.logout(); },
+    pbRename: brews.rename,
+    pbRetry: route,
     preview: previewRole,
     quick: (q) => {
       modal.querySelector("input").value = q;
@@ -1458,11 +1435,10 @@
   });
   studio.addEventListener("change", (e) => {
     const el = e.target;
-    if (el.dataset.select === "compare") comparison();
-    else if (el.dataset.select === "guide") matchGear();
+    if (el.dataset.select === "guide") matchGear();
   });
   window.addEventListener("hashchange", (e) => {
-    if (!cupNotes.canLeave()) {
+    if (!brews.canLeave() || !cupNotes.canLeave()) {
       history.replaceState(null, "", e.oldURL);
       return;
     }
@@ -1484,7 +1460,7 @@
   if (sessions)
     sessions.onmessage = (e) => {
       if (e.data === "logout" && hasSession) endSession();
-      else if (e.data === "login" && !$("ntOtpForm"))
+      else if (e.data === "login" && !$("ntOtpForm") && !brews.running())
         load(mode !== "private" || !!$("ntLogin"));
     };
   function refresh() {
@@ -1496,7 +1472,7 @@
         ok &&
         mode !== "private" &&
         !modal.open &&
-        mode !== "predict" &&
+        mode !== "predict" && !brews.running() &&
         (oldAdmin !== admin ||
           JSON.stringify(previous) !== JSON.stringify(items))
       ) {

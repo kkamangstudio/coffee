@@ -1,0 +1,288 @@
+#studio {
+  .pbList {
+    margin-bottom: 20px;
+  }
+  .pbTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--pale);
+    color: var(--green);
+    border-radius: 9px;
+    padding: 5px 9px;
+    font-weight: 650;
+    font-size: 13px;
+  }
+  .pbTag .i {
+    width: 16px;
+    height: 16px;
+  }
+  .pbCard {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+    min-width: 0;
+    align-content: start;
+    overflow-wrap: anywhere;
+  }
+  .pbTitle {
+    text-align: left;
+    font-size: 20px;
+    line-height: 1.35;
+    min-height: 38px;
+    font-weight: 700;
+  }
+  .pbCard .txt {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .pbBar {
+    display: flex;
+    gap: 3px;
+    min-width: 0;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .pbBar span {
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    min-width: 34px;
+    min-height: 28px;
+    border-radius: 5px;
+    background: var(--wash);
+    font-weight: 700;
+  }
+  .pbBar span:nth-child(odd) {
+    background: var(--pale);
+    color: var(--green);
+  }
+  #pbName {
+    display: grid;
+    gap: 14px;
+  }
+  #pbName input {
+    margin-top: 6px;
+    width: 100%;
+  }
+  #pbName [role="alert"] {
+    color: var(--accent);
+  }
+  .pbPlan,
+  .pbTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  :is(.pbPlan, .pbTable) :is(th, td) {
+    padding: 11px 5px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    text-align: right;
+  }
+  :is(.pbPlan, .pbTable) th {
+    font-weight: 600;
+    color: var(--sub);
+    font-size: 13px;
+  }
+  :is(.pbPlan, .pbTable) tr > :first-child {
+    text-align: left;
+  }
+  :is(.pbPlan, .pbTable) td:last-child {
+    color: var(--green);
+    font-weight: 650;
+  }
+  .pbPlan .pbNow :is(th, td) {
+    background: var(--pale);
+    color: var(--green);
+    font-weight: 700;
+  }
+  #pbCompare {
+    max-width: 940px;
+    margin: auto;
+  }
+  .pbTable {
+    table-layout: fixed;
+  }
+  .pbTable th:first-child {
+    width: 24%;
+  }
+  .pbTable tr > :not(:first-child) {
+    text-align: center;
+  }
+  .pbTable td:nth-child(2) {
+    background: var(--wash);
+  }
+  .pbTable td:last-child {
+    background: var(--pale);
+  }
+  .pbCols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .pbCols > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .pbCols h3,
+  .pbCols .pbBar {
+    margin-block: 8px;
+  }
+  .pbCols select {
+    width: 100%;
+    max-width: 100%;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  .pbCols .btn,
+  .pbCols .txt {
+    justify-content: center;
+    min-height: 43px;
+  }
+  .pbTimer {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    max-width: 1000px;
+    margin: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .pbTimer .panel {
+    min-width: 0;
+  }
+  .pbDial {
+    width: min(218px, 100%);
+    aspect-ratio: 1;
+    margin: auto;
+    position: relative;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+  .pbDial svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .pbDial strong {
+    font-size: 52px;
+    letter-spacing: -0.055em;
+    line-height: 1.17;
+    display: block;
+  }
+  .pbDial b,
+  .pbRecorded {
+    color: var(--accent);
+    font-size: 14px;
+    text-align: center;
+  }
+  .pbWater {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 14px;
+    background: var(--wash);
+    padding: 12px 0;
+    text-align: center;
+  }
+  .pbWater div + div {
+    border-left: 1px solid var(--line);
+  }
+  .pbWater strong {
+    display: block;
+    font-size: 28px;
+    line-height: 1.3;
+  }
+  #pbCue {
+    font-size: 16px;
+    text-align: center;
+    background: var(--pale);
+    color: var(--green);
+    border-radius: 12px;
+    padding: 12px;
+    font-weight: 650;
+  }
+  #pbCue.pbNow {
+    background: var(--solid);
+    color: #fff9eb;
+  }
+  #pbActions button {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  #pbActions .strong {
+    font-size: 17px;
+    min-height: 54px;
+  }
+  @media (max-width: 740px) {
+    .pbTimer {
+      grid-template-columns: 100%;
+      gap: 13px;
+    }
+    .pbTimer .panel,
+    #pbCompare {
+      padding: 16px;
+      gap: 12px;
+    }
+    .pbDial {
+      width: 188px;
+    }
+    .pbDial strong {
+      font-size: 46px;
+    }
+    .pbCols {
+      gap: 10px;
+    }
+    .pbCols .pbBar span {
+      min-width: 24px;
+      font-size: 11px;
+    }
+    .pbCols .btn {
+      padding-inline: 6px;
+      font-size: 14px;
+    }
+    .pbCols h3 {
+      font-size: 16px;
+    }
+    :is(.pbPlan, .pbTable) :is(th, td) {
+      font-size: 13px;
+      padding-inline: 3px;
+    }
+  }
+  @media (max-width: 360px), (max-height: 690px) {
+    .pbTimer .panel,
+    #pbCompare,
+    .pbCard {
+      padding: 12px;
+      gap: 8px;
+    }
+    .pbTimer .pbDial {
+      width: 146px;
+    }
+    .pbDial strong {
+      font-size: 38px;
+    }
+    .pbWater {
+      padding: 6px 0;
+    }
+    .pbWater strong {
+      font-size: 23px;
+    }
+    .pbTimer #pbActions {
+      gap: 6px;
+    }
+    .pbCols .pbBar span {
+      min-width: 21px;
+      font-size: 10px;
+    }
+    .pbCols .pbTag,
+    .pbCols .tag {
+      font-size: 11px;
+      padding: 4px;
+    }
+  }
+}

@@ -2110,6 +2110,13 @@ dialog.brewClock #bc-alert {
     padding-inline: 4px;
   }
 }
+
+#personalTitle {margin:12px 0;padding:14px 18px;background:#fff9ef;border:1px solid #d6b899;border-radius:14px}
+#personalTitle .field {max-width:640px}
+#personalTitle input {width:100%;font-size:16px}
+#personalActions {display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:6px}
+#personalActions a {display:inline-flex;align-items:center;min-height:42px;font-size:15px;color:#854123;text-underline-offset:4px;font-weight:700}
+#personalActions small {color:#735745;font-size:13px}
 :is(#journal, #cupResult) .ctTaste {
   --ct-accent: var(--accent, #79431f);
   --ct-line: var(--line, #dfcebb);
@@ -4249,6 +4256,15 @@ function recipeActions() {
         !x.local && x.id === selected.id && x.revision === selected.revision,
     );
   if (stale) $("history").value = "";
+  $("personalTitle").hidden = !admin;
+  $("personalActions").hidden = !existing || stale;
+  if (existing && !stale) {
+    $("personalTimer").href="../#recipes/timer/"+selected.id;
+    $("personalCompare").href="../#recipes/compare?recipe="+selected.id;
+  } else {
+    $("personalTimer").removeAttribute("href");
+    $("personalCompare").removeAttribute("href");
+  }
   showRecipeCups(existing && !stale ? selected.id : null);
   $("delete").disabled = $("update").disabled = !existing || stale || saving;
   $("save").disabled = saving;
@@ -4349,7 +4365,8 @@ async function storeRecord(remove = false, update = false) {
   recipeActions();
   try {
     const entry = remove ? null : record();
-    if (update && previous.input.cupDate) entry.title = previous.title;
+    const customTitle = $("recipeTitle").value.trim();
+    if (entry && customTitle) entry.title = customTitle;
     if (update && previous.input.cupNoteId) entry.input.cupNoteId = previous.input.cupNoteId;
     if (entry && !validEntry(entry)) throw Error();
     const body = entry ? { recipe: entry } : {};
@@ -4369,7 +4386,10 @@ async function storeRecord(remove = false, update = false) {
       entry.revision = response.revision;
       library.unshift(entry);
     }
-    if (selected === previous) selected = entry;
+    if (selected === previous) {
+      selected = entry;
+      if (entry && $("recipeTitle").value.trim() === customTitle) $("recipeTitle").value = entry.title;
+    }
     populateLibrary();
     notice(
       remove
@@ -4406,6 +4426,16 @@ async function allowDownload() {
   return true;
 }
 function initStorage() {
+  $("notice").insertAdjacentHTML("beforebegin", `
+    <div id="personalTitle" hidden>
+      <label for="recipeTitle" class="label">레시피 이름</label>
+      <div class="field"><input type="text" id="recipeTitle" autocomplete="off" maxlength="1600" placeholder="비워 두면 원두와 추출 조건으로 정해요"></div>
+      <div id="personalActions" hidden>
+        <a id="personalTimer" target="_top">따라 내리기 →</a>
+        <a id="personalCompare" target="_top">레시피 비교</a>
+        <small>저장한 조건으로 열려요. 변경한 내용은 먼저 수정 저장해 주세요.</small>
+      </div>
+    </div>`);
   const update = document.createElement("button");
   update.id = "update";
   update.className = "link";
@@ -7143,6 +7173,7 @@ function restore(f, entry = null) {
   for (const k of (f.overrides || "").split(",").filter(Boolean))
     beanOverrides.add(k);
   selected = entry;
+  if (Study.public) $("recipeTitle").value = entry?.title || "";
   $("cupSource").open = false;
   isExample = f === example;
   $("history").value = entry?.id ?? "";
