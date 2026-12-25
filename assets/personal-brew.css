@@ -219,6 +219,32 @@
     padding-inline: 10px;
     min-height: 40px;
   }
+  .pbLevels {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 4ch;
+    gap: 0 12px;
+    align-items: center;
+    padding: 3px 12px;
+    margin-block: 3px;
+    background: var(--wash);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .pbLevels input[type="range"] {
+    width: 100%;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    accent-color: var(--accent);
+    background: transparent;
+    cursor: pointer;
+  }
+  .pbLevels output {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
   #pbListen {
     margin-left: auto;
     min-height: 40px;

@@ -448,23 +448,43 @@ function personalBrew({
     const toggle = $("pbSound"),
       voiceToggle = $("pbVoice"),
       test = $("pbListen"),
-      hint = $("pbSoundHint");
+      hint = $("pbSoundHint"),
+      voiceSlider = $("pbVoiceVolume"),
+      cueSlider = $("pbCueVolume");
     const voiceKey = "kkamang.coffee.pour-voice";
-    let voiceEnabled = true;
-    try {
-      voiceEnabled = localStorage.getItem(voiceKey) !== "off";
-    } catch {
-      /* Use the default when storage is unavailable. */
+    const voiceVolumeKey = voiceKey + "-volume";
+    const cueVolumeKey = "kkamang.coffee.pour-cue-volume";
+    function preference(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
     }
+    function savePreference(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        /* Keep the current levels even if browser storage is unavailable. */
+      }
+    }
+    function level(key) {
+      const stored = preference(key);
+      return stored && /^(100|[1-9]?\d)$/.test(stored) ? Number(stored) : 100;
+    }
+    let voiceEnabled = preference(voiceKey) !== "off";
+    let voiceVolume = level(voiceVolumeKey) || 100;
+    let cueVolume = level(cueVolumeKey);
     const signals =
       (Number.isFinite(run.goal)
         ? "3초 전부터 주입은 매초 짧게 한 번, 드리퍼를 들 때는 매초 낮게 두 번 울려요. "
         : "주입 3초 전부터 매초 짧게 한 번 울려요. ") +
-      "붓기 시작은 높게 두 번, 멈춤은 길게 한 번이에요." +
+      "시작음과 멈춤음도 카운트다운 음량을 따라요." +
       (run.rows.some((s) => !s.d)
         ? " 붓는 시간이 없는 단계는 멈춤음이 없어요."
         : "");
     let ctx,
+      cueGain,
       enabled = true,
       closed = false,
       interrupted = false,
@@ -533,6 +553,7 @@ function personalBrew({
         line.lang = "ko-KR";
         line.voice = voice;
         line.rate = 1.1;
+        line.volume = voiceVolume / 100;
         function finish(failed = false) {
           if (speech?.line !== line) return;
           clearTimeout(deadline);
@@ -597,14 +618,26 @@ function personalBrew({
       voiceToggle.textContent =
         enabled && voiceEnabled ? "음성 켜짐" : "음성 꺼짐";
       voiceToggle.setAttribute("aria-pressed", String(enabled && voiceEnabled));
+      voiceSlider.disabled = cueSlider.disabled = !enabled;
+      voiceSlider.value = voiceEnabled ? voiceVolume : 0;
+      cueSlider.value = cueVolume;
+      $("pbVoicePercent").value = voiceSlider.value + "%";
+      $("pbCuePercent").value = cueSlider.value + "%";
       test.disabled = !enabled;
       hint.textContent =
         note ||
         (!enabled
           ? "화면으로만 안내해요."
           : !voiceEnabled
-            ? signals
-            : speechWarning || "이번 물과 저울 누적량을 읽어요. " + signals);
+            ? cueVolume
+              ? signals
+              : "두 음량이 모두 0%예요."
+            : (speechWarning && !cueVolume
+                ? "음성을 사용할 수 없고 카운트다운 음량은 0%예요."
+                : speechWarning) ||
+              (cueVolume
+                ? "이번 물과 저울 누적량을 읽어요. " + signals
+                : "음성 안내만 들려요."));
     }
     function cancel(index) {
       if (index === undefined) stopSpeech();
@@ -630,7 +663,7 @@ function personalBrew({
       gain.gain.linearRampToValueAtTime(0.19, at + 0.009);
       gain.gain.exponentialRampToValueAtTime(0.1, at + length * 0.72);
       gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(cueGain);
       osc.start(at);
       sounds.add(sound);
       osc.stop(at + length);
@@ -712,6 +745,10 @@ function personalBrew({
       try {
         if (!ctx) {
           ctx = new AudioContext();
+          // One output gain also controls cues already scheduled for later pours.
+          cueGain = ctx.createGain();
+          cueGain.gain.value = cueVolume / 100;
+          cueGain.connect(ctx.destination);
           ctx.onstatechange = () => {
             if (!enabled || closed || active !== run || run.start === null)
               return;
@@ -763,15 +800,26 @@ function personalBrew({
       }
     }
     test.onclick = () => play();
-    voiceToggle.onclick = () => {
-      voiceEnabled = !voiceEnabled;
-      try {
-        localStorage.setItem(voiceKey, voiceEnabled ? "on" : "off");
-      } catch {
-        /* Keep this timer usable without storage. */
-      }
-      if (!voiceEnabled) stopSpeech();
+    function setVoice(on) {
+      voiceEnabled = on;
+      savePreference(voiceKey, on ? "on" : "off");
+      if (!on) stopSpeech();
       speechWarning = "";
+      render();
+    }
+    voiceToggle.onclick = () => setVoice(!voiceEnabled);
+    voiceSlider.oninput = () => {
+      const value = voiceSlider.valueAsNumber;
+      if (value > 0) {
+        voiceVolume = value;
+        savePreference(voiceVolumeKey, value);
+      }
+      setVoice(value > 0);
+    };
+    cueSlider.oninput = () => {
+      cueVolume = cueSlider.valueAsNumber;
+      savePreference(cueVolumeKey, cueVolume);
+      if (cueGain) cueGain.gain.value = cueVolume / 100;
       render();
     };
     toggle.onclick = () => {
@@ -909,7 +957,16 @@ function personalBrew({
         <button type="button" id="pbSound" class="pill" aria-label="전체 소리"></button>
         <button type="button" id="pbVoice" class="pill" aria-label="주입량과 드리퍼 제거 음성 안내"></button>
         <button type="button" id="pbListen" class="txt">▷ 미리 듣기</button>
-      </div><small id="pbSoundHint" role="status"></small></div>
+      </div>
+        <div class="pbLevels">
+          <label for="pbVoiceVolume">음성 안내</label>
+          <input id="pbVoiceVolume" type="range" min="0" max="100" step="1" value="100">
+          <output for="pbVoiceVolume" id="pbVoicePercent">100%</output>
+          <label for="pbCueVolume">카운트다운</label>
+          <input id="pbCueVolume" type="range" min="0" max="100" step="1" value="100">
+          <output for="pbCueVolume" id="pbCuePercent">100%</output>
+        </div>
+      <small id="pbSoundHint" role="status"></small></div>
       <div id="pbActions" class="stack"></div></section>
       <section class="panel stack"><h2>주입 순서</h2><p class="sub">${info(r)}</p>
       <table class="pbPlan"><thead><tr><th>단계</th><th>시작</th><th>이번 물</th><th>누적</th><th>붓기</th></tr></thead><tbody>${plan}</tbody></table>
