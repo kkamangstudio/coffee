@@ -1,0 +1,103 @@
+:is(#journal, #cupResult) .ctTaste {
+  --ct-accent: var(--accent, #79431f);
+  --ct-line: var(--line, #dfcebb);
+  --ct-muted: var(--sub, #735e4f);
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--ct-line);
+  font-size: 14px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ctTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+}
+.ctTitle small,
+.ctMuted {
+  color: var(--ct-muted);
+  font-size: 12px;
+}
+:is(#journal, #cupResult) .ctTaste p {
+  margin: 6px 0;
+  color: var(--ct-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+:is(#journal, #cupResult) .ctTaste .ctStats {
+  font-size: 14px;
+  color: inherit;
+}
+.ctReason {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--inset, #f4e9d8);
+}
+:is(#journal, #cupResult) .ctTaste table {
+  width: 100%;
+  table-layout: fixed;
+  margin: 12px 0;
+  border-collapse: collapse;
+}
+:is(#journal, #cupResult) .ctTaste :is(th, td) {
+  padding: 10px 2px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ct-line);
+  font-size: clamp(12px, 3.45vw, 14px);
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+  white-space: normal;
+}
+:is(#journal, #cupResult) .ctTaste thead th:first-child {
+  width: 15%;
+}
+:is(#journal, #cupResult) .ctTaste .ctNow {
+  color: var(--ct-accent);
+  background: color-mix(in srgb, var(--ct-accent) 9%, transparent);
+}
+.ctMeter {
+  display: flex;
+  gap: 2px;
+  margin: 5px auto 0;
+  max-width: 90px;
+  color: var(--ct-accent);
+}
+.ctMeter i {
+  height: 4px;
+  flex: 1;
+  background: currentColor;
+  border-radius: 2px;
+}
+.ctMeter .ctOff {
+  opacity: 0.18;
+}
+.ctTaste .cupDifference {
+  display: block;
+  font-weight: 650;
+  color: var(--accent, #215844);
+  font-size: 12px;
+}
+:is(#journal, #recipeCups) .ctInfo summary {
+  font-size: 13px;
+  color: var(--ct-accent);
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+#journal .notebook .ctTaste .ctInfo {
+  border: 0;
+  padding: 0;
+}
+#journal .notebook .ctTaste .ctInfo summary {
+  font-size: 13px;
+  margin: 0;
+}
+#journal .notebook .ctTaste .cupDifference {
+  color: var(--accent);
+  font-size: 12px;
+}

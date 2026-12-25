@@ -7,7 +7,7 @@ const cupRecipe = (() => {
     hybrid: "침지 + 드립",
   };
   const match = (value, choices) =>
-    Object.keys(choices).find((key) => choices[key].test(value.trim())) || "";
+    Object.keys(choices).find((key) => choices[key].test((value || "").trim())) || "";
   const clock = (text) => text.replace(/초$/, "");
   const stage = (i) => (i ? i + "차" : "뜸");
   const memoSeparator = "\n주입 메모 · ";
@@ -139,6 +139,12 @@ const cupRecipe = (() => {
     if (other.length) input.cupExtra = other.join("\n");
   }
 
+  function beanFacts(source) {
+    const keys = ["country", "process", "cultivar", "elevation_m",
+      "green_density_g_L", "green_moisture_pct", "green_aw", "roast_loss_pct"];
+    return Object.fromEntries(keys.filter(k => source?.[k]).map(k => [k, String(source[k])]));
+  }
+
   function prepare(n) {
     const input = {
       name: n.bean,
@@ -185,7 +191,14 @@ const cupRecipe = (() => {
     if (n.grinder && !input.grinder && input.grind !== "dial")
       input.cupGrinder = n.grinder;
     readPours(n.pours, input);
-    readExtra(n.extra, input);
+    readExtra(n.extra || "", input);
+    // Explicit measurements take priority over the recipe's imported memo.
+    if (n.brew) {
+      const { method, roast, end, dilution } = n.brew;
+      Object.assign(input, beanFacts(n.brew), { method, roast, end, dilution });
+      if (end === "stop") input.stop = n.duration;
+      else delete input.stop;
+    }
     return input;
   }
   function readGrind(value) {
@@ -197,5 +210,5 @@ const cupRecipe = (() => {
     if (dial) return { unit: "dial", value: dial[1] };
     return { unit: value ? "custom" : "click", value };
   }
-  return { prepare, methods, readGrind, stage, formatPours, pourPlan };
+  return { prepare, beanFacts, methods, readGrind, stage, formatPours, pourPlan };
 })();

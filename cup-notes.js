@@ -702,7 +702,7 @@ const cupNotes = (() => {
     );
   }
 
-  function recipePicker(form, previous, item, pours) {
+  function recipePicker(form, previous, item, pours, setBrew, refresh) {
     const picker = $("#ntRecipes");
     const select = $("#ntSavedRecipe"),
       button = $("#ntLoadRecipe"),
@@ -733,12 +733,14 @@ const cupNotes = (() => {
     }
     linked.querySelector("button").onclick = () => {
       linkTo(null);
+      refresh();
       dirty = true;
       status.textContent = "저장하면 연결만 해제돼요. 기록한 내용은 그대로 남아요.";
     };
     only.onclick = () => {
       if (!saved[select.value] || busy || !admin) return;
       linkTo(saved[select.value]);
+      refresh();
       dirty = true;
       status.textContent = "추출 조건은 그대로 두고 저장할 때 이 레시피와 연결해요.";
     };
@@ -773,7 +775,11 @@ const cupNotes = (() => {
         button.textContent = "불러오기";
         button.onclick = apply;
         const current = saved.find(r => r.id === recipeId);
-        if (current) linkTo(current);
+        if (current) {
+          linkTo(current);
+          if (!item.brew && !dirty) setBrew(cupTaste.settings(item, current));
+          refresh();
+        }
         const from = !item && new URLSearchParams(location.hash.split("?")[1]).get("recipe");
         if (from) {
           const index = saved.findIndex(r => r.id === from);
@@ -850,6 +856,8 @@ const cupNotes = (() => {
       if ("pours" in values) pours.load();
       else pours.check();
       linkTo(recipe, true);
+      setBrew(recipe.input);
+      refresh();
       imported = values;
       importedExtra = recipeExtra;
       dirty = true;
@@ -895,9 +903,16 @@ const cupNotes = (() => {
             <div id="ntPrior" hidden></div>
             <div class="ntPair">${inp("date", "", "date")}<label>음료<select name="drink"><option value="">선택 안 함</option><option>핫</option><option>아이스</option><option>카페오레</option></select></label></div>
             ${inp("recipe", "도감에서 찾거나 직접 입력", "text", recipes)}
-            <details ${!v.sample && more.some((k) => v[k]) ? "open" : ""}><summary>추출 조건 더 적기<small>장비 · 분쇄도 · 물 온도 · 주입량 · 시간</small></summary>
+            <details ${!v.sample && (v.brew || more.some((k) => v[k])) ? "open" : ""}><summary>추출 조건 더 적기<small>장비 · 분쇄도 · 물 온도 · 주입량 · 시간</small></summary>
               <div class="ntExtra">
-                ${inp("roast", "", "date")}
+                <div class="ntPair">
+                  ${inp("roast", "", "date")}
+                  <label>배전도<select name="roastLevel"><option value="">선택 안 함</option><option value="약">약배전</option><option value="중">중배전</option><option value="강">강배전</option></select></label>
+                </div>
+                <div class="ntPair">
+                  <label>추출 방식<select name="brewMethod"><option value="">선택 안 함</option>${Object.entries(cupRecipe.methods).map(([key, name]) => `<option value="${key}">${name}</option>`).join("")}</select></label>
+                  <label>종료 방식<select name="brewEnd"><option value="full">끝까지 받기</option><option value="stop">중간에 들기</option></select></label>
+                </div>
                 ${inp("dripper", "사용한 드리퍼", "text", gearFor("dripper"))}
                 ${inp(
                   "filter",
@@ -929,7 +944,8 @@ const cupNotes = (() => {
                   <div class="ntRow"><span class="ntHint">모르는 값은 비워 두세요.</span><button type="button" id="ntPourRemove" class="ntLink">마지막 삭제</button></div>
                   <label id="ntPourMemo" hidden>기존 주입 메모<textarea rows="2" maxlength="2000"></textarea></label>
                 </section>
-                ${area("extra", "어시스트, 가수량, 얼음량, 물 빠짐 등")}
+                <label>추출 후 가수량 (g)<input name="dilution" type="number" step="any" min="0" inputmode="decimal" placeholder="추출 후 따로 더한 물"></label>
+                ${area("extra", "어시스트, 얼음량, 물 빠짐 등")}
                 <a class="ntLink" href="#guide/filter-flow" target="_blank" rel="noopener">필터별 물 빠짐 비교 방법 보기 (새 탭)</a>
               </div>
             </details>
@@ -948,6 +964,7 @@ const cupNotes = (() => {
               ${axes.map((a, i) => `<div class="ntScale" role="group" aria-label="${a} 강도"><b>${a}</b>${[1, 2, 3, 4, 5].map((t) => choice(t, scores[a] === t, i)).join("")}</div>`).join("")}
               <small>비워 둬도 좋아요. 선택한 숫자를 다시 누르면 지워져요.</small>
             </div>
+            <div id="ntTaste"></div>
             <div class="ntBorder">${area("next", "예) 분쇄도만 두 클릭 굵게 바꿔 보기")}</div>
           </div>
           <div class="ntSave"><button type="button" id="ntFile" class="ntLink">파일로 받기</button><button class="ntAction" type="submit">${item ? "수정 저장" : v.sample ? "예시로 저장" : "내 컵노트에 저장"}</button></div>
@@ -973,13 +990,42 @@ const cupNotes = (() => {
         a.innerHTML = `<div class="ntPrev"><b>같은 원두 · ${safe(prev.date)}</b><p>${safe(prev.next ? "다음 잔 계획 · " + prev.next : summary(prev))}</p></div>`;
     }
     previous();
-    f.bean.oninput = previous;
+    let facts, linkedBean, manualRoast = false, editedBrew = false;
+    function setBean(x) {
+      linkedBean = f.bean.value.trim();
+      facts = cupRecipe.beanFacts(x);
+      if (!manualRoast) f.roastLevel.value = x.roast || "";
+    }
+    function setBrew(x) {
+      manualRoast = false;
+      setBean(x);
+      f.brewMethod.value = x.method || "";
+      f.brewEnd.value = x.end === "stop" ? "stop" : "full";
+      f.dilution.value = x.dilution || "";
+    }
+    setBrew(cupTaste.settings(v));
+    f.roastLevel.oninput = () => { manualRoast = true; };
+    f.bean.oninput = () => {
+      previous();
+      const next = cupTaste.bean(f.bean.value.trim());
+      if (next.name || (linkedBean && linkedBean !== f.bean.value.trim())) setBean(next);
+    };
     f.date.oninput = previous;
     const pours = pourEditor(f);
     const linkedRecipe =
-      $("#ntRecipes") && recipePicker(form, previous, item, pours);
+      $("#ntRecipes") && recipePicker(form, previous, item, pours, setBrew, refresh);
+    function refresh() {
+      const host = $("#ntTaste");
+      const opened = host.querySelector("details")?.open;
+      host.innerHTML = cupTaste.render(record(), safe);
+      if (opened && host.querySelector("details")) host.querySelector("details").open = true;
+    }
+    refresh();
     form.oninput = (event) => {
       if (event.target.id !== "ntSavedRecipe") dirty = true;
+      if (["roastLevel", "brewMethod", "brewEnd", "dilution"].includes(event.target.name))
+        editedBrew = true;
+      if (!["first", "cool", "next", "recipe"].includes(event.target.name)) refresh();
     };
     form.addEventListener(
       "invalid",
@@ -999,6 +1045,7 @@ const cupNotes = (() => {
     }
     draw();
     form.addEventListener("click", (e) => {
+      if (e.target.closest("#ntPourApply, #ntPourRemove")) refresh();
       const btn = e.target.closest("[data-pick]");
       if (!btn) return;
       dirty = true;
@@ -1011,6 +1058,7 @@ const cupNotes = (() => {
         if (scores[k] === +btn.value) delete scores[k];
         else scores[k] = +btn.value;
         draw();
+        refresh();
       }
     });
     function record() {
@@ -1022,6 +1070,15 @@ const cupNotes = (() => {
       };
       if (linkedRecipe) Object.assign(n, linkedRecipe());
       for (const k of Object.keys(fields)) n[k] = f[k].value.trim();
+      if (v.brew || editedBrew || f.roastLevel.value || f.brewMethod.value ||
+          f.dilution.value || f.brewEnd.value === "stop" || Object.keys(facts).length)
+        n.brew = {
+          ...facts,
+          roast: f.roastLevel.value,
+          method: f.brewMethod.value,
+          end: f.brewEnd.value,
+          dilution: f.dilution.value,
+        };
       return n;
     }
     $("#ntFile").onclick = () => download(record());
@@ -1088,6 +1145,10 @@ const cupNotes = (() => {
       ...Object.keys(fields)
         .filter((k) => n[k])
         .map((k) => "- " + fields[k] + " · " + n[k]),
+      n.brew?.roast ? "- 배전도 · " + n.brew.roast + "배전" : "",
+      n.brew?.method ? "- 추출 방식 · " + cupRecipe.methods[n.brew.method] : "",
+      n.brew?.end === "stop" ? "- 종료 방식 · 중간에 들기" : "",
+      n.brew?.dilution ? "- 추출 후 가수량 · " + n.brew.dilution + "g" : "",
       n.aromas.length ? "- 향미 · " + n.aromas.join(", ") : "",
       intensity(n) ? "- 강도 · " + intensity(n) : "",
     ];
@@ -1227,6 +1288,7 @@ const cupNotes = (() => {
             : ""
         }
         ${plan.rows ? pourTable(plan) : ""}
+        ${admin && !legacy && !n.sample ? cupTaste.render(n, safe) : ""}
         ${admin && !legacy && !n.sample ? '<details id="ntKeep"></details>' : ""}
         ${matches.length ? '<div class="ntBorder"><b>도감에서 보기</b><div class="ntChoice">' + matches.map(([url, t]) => '<a class="ntLink" href="' + url + '">' + safe(t) + " →</a>").join("") + "</div></div>" : ""}
         ${same.length ? '<div class="ntBorder"><b>같은 원두, 다른 잔</b>' + same.map((x) => link("/view/" + x.id, safe(x.date) + " · " + safe(summary(x)), "ntPick")).join("") + "</div>" : ""}
@@ -1243,6 +1305,7 @@ const cupNotes = (() => {
         $("#ntBody").textContent = "이 브라우저에 남은 컵노트가 없어요.";
       return;
     }
+    let priorRecipes;
     const find = $("#ntSearch");
     function results() {
       const q = find.value.toLowerCase().trim();
@@ -1268,6 +1331,17 @@ const cupNotes = (() => {
         $("#ntRemove").remove();
         $("#ntRead").querySelector('a[href*="/edit/"]')?.remove();
         return;
+      }
+      // Older notes did not store bean settings. Use a matching revision only.
+      if (!n.brew && n.forecast) {
+        const host = $("#ntRead .ctTaste");
+        priorRecipes ??= request("predictions").catch(() => null);
+        priorRecipes.then(data => {
+          if (!admin || !host?.isConnected) return;
+          const recipe = data?.recipes?.find(r => r.id === n.forecast.recipeId &&
+            r.revision === n.forecast.revision && r.input.name === n.bean);
+          if (recipe) host.outerHTML = cupTaste.render(n, safe, { recipe });
+        });
       }
       offerRecipe(n);
       $("#ntRemove").onclick = async () => {

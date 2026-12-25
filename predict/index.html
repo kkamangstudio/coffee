@@ -1847,31 +1847,6 @@ nav a:hover strong {
   background: #f1e4d1;
   color: #6a422a;
 }
-.cupMeter {
-  display: flex;
-  gap: 3px;
-  margin: 6px 0 3px;
-  max-width: 180px;
-  color: #a76533;
-}
-.cupMeter i {
-  height: 6px;
-  flex: 1;
-  background: currentColor;
-  border-radius: 2px;
-}
-.cupMeter .empty {
-  background: #e7dac7;
-}
-.cupForecast td:last-child .cupMeter,
-.cupDifference {
-  color: #215844;
-}
-.cupDifference {
-  display: block;
-  font-size: 13px;
-  font-weight: 650;
-}
 @media (max-width: 700px) {
   .cupModes {
     display: flex;
@@ -1880,12 +1855,109 @@ nav a:hover strong {
   .cupModes button {
     padding-inline: 4px;
   }
-  #cupResult .cupForecast thead th:first-child {
-    width: 19%;
-  }
-  .cupForecast td {
-    font-size: 13px;
-  }
+}
+:is(#journal, #cupResult) .ctTaste {
+  --ct-accent: var(--accent, #79431f);
+  --ct-line: var(--line, #dfcebb);
+  --ct-muted: var(--sub, #735e4f);
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--ct-line);
+  font-size: 14px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ctTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+}
+.ctTitle small,
+.ctMuted {
+  color: var(--ct-muted);
+  font-size: 12px;
+}
+:is(#journal, #cupResult) .ctTaste p {
+  margin: 6px 0;
+  color: var(--ct-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+:is(#journal, #cupResult) .ctTaste .ctStats {
+  font-size: 14px;
+  color: inherit;
+}
+.ctReason {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--inset, #f4e9d8);
+}
+:is(#journal, #cupResult) .ctTaste table {
+  width: 100%;
+  table-layout: fixed;
+  margin: 12px 0;
+  border-collapse: collapse;
+}
+:is(#journal, #cupResult) .ctTaste :is(th, td) {
+  padding: 10px 2px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ct-line);
+  font-size: clamp(12px, 3.45vw, 14px);
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+  white-space: normal;
+}
+:is(#journal, #cupResult) .ctTaste thead th:first-child {
+  width: 15%;
+}
+:is(#journal, #cupResult) .ctTaste .ctNow {
+  color: var(--ct-accent);
+  background: color-mix(in srgb, var(--ct-accent) 9%, transparent);
+}
+.ctMeter {
+  display: flex;
+  gap: 2px;
+  margin: 5px auto 0;
+  max-width: 90px;
+  color: var(--ct-accent);
+}
+.ctMeter i {
+  height: 4px;
+  flex: 1;
+  background: currentColor;
+  border-radius: 2px;
+}
+.ctMeter .ctOff {
+  opacity: 0.18;
+}
+.ctTaste .cupDifference {
+  display: block;
+  font-weight: 650;
+  color: var(--accent, #215844);
+  font-size: 12px;
+}
+:is(#journal, #recipeCups) .ctInfo summary {
+  font-size: 13px;
+  color: var(--ct-accent);
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+#journal .notebook .ctTaste .ctInfo {
+  border: 0;
+  padding: 0;
+}
+#journal .notebook .ctTaste .ctInfo summary {
+  font-size: 13px;
+  margin: 0;
+}
+#journal .notebook .ctTaste .cupDifference {
+  color: var(--accent);
+  font-size: 12px;
 }
 </style></head>
 <body>
@@ -3951,6 +4023,372 @@ function initStorage() {
   }
 }
 
+const cupModel = {estimate: RecipeModel.estimate, catalog: BeanInfo.catalog, version: Study.release.model, paper: Study.weights.paper};
+// Only extraction fields may cross from a private cup note into a recipe.
+// Unknown formats stay readable without turning them into calculation inputs.
+const cupRecipe = (() => {
+  const methods = {
+    drip: "종이 드립",
+    immersion: "침지식",
+    hybrid: "침지 + 드립",
+  };
+  const match = (value, choices) =>
+    Object.keys(choices).find((key) => choices[key].test((value || "").trim())) || "";
+  const clock = (text) => text.replace(/초$/, "");
+  const stage = (i) => (i ? i + "차" : "뜸");
+  const memoSeparator = "\n주입 메모 · ";
+  // Save the same human-readable lines used by the journal and recipe comparison.
+  function formatPours(rows, memo = "") {
+    const lines = rows.map(({ start, duration, grams }, i) => {
+      const time = /^\d+(?:\.\d+)?$/.test(start) ? start + "초" : start;
+      const values = [
+        time,
+        grams && grams.replace(/^\./, "0.") + "g",
+        duration && duration.replace(/^\./, "0.") + "초간",
+      ].filter(Boolean);
+      return stage(i) + " · " + (values.join(" ") || "미기록");
+    });
+    if (!rows.some((row) => row.start || row.grams || row.duration))
+      return memo;
+    return lines.join("\n") + (memo ? memoSeparator + memo : "");
+  }
+  function pourPlan(text, water) {
+    const plan = { water };
+    readPours(text, plan);
+    return plan;
+  }
+  function readPours(text, input) {
+    // Explicitly labelled steps may be incomplete. A missing measurement stays blank.
+    if (text?.startsWith("뜸 · ")) {
+      const [table, ...memo] = text.split(memoSeparator);
+      const lines = table.split("\n");
+      const rows = lines.map((line, i) => {
+        const prefix = stage(i) + " · ";
+        if (!line.startsWith(prefix)) return null;
+        const value = line.slice(prefix.length);
+        if (value === "미기록") return { start: "", grams: "", duration: "" };
+        const m =
+          /^(?:(\d+:[0-5]\d|\d+(?:\.\d+)?초) *)?(?:(\d+(?:\.\d+)?)g *)?(?:(\d+(?:\.\d+)?)초간)?$/.exec(
+            value,
+          );
+        if (!value || !m || m.slice(1).some((v) => v && v.length > 50))
+          return null;
+        return {
+          start: clock(m[1] || ""),
+          grams: m[2] || "",
+          duration: m[3] || "",
+        };
+      });
+      if (rows.length <= 10 && rows.every(Boolean)) {
+        input.mode = "steps";
+        input.rows = rows;
+        if (memo.length) input.cupPours = memo.join(memoSeparator);
+        return;
+      }
+    }
+    if (!text) return;
+    const brief =
+      /^(?:뜸 포함 (\d+)회)?(?: · )?(?:총 휴지시간 (\d+(?:\.\d+)?)초)?$/.exec(
+        text,
+      );
+    if (brief) {
+      input.times = brief[1] || "";
+      input.pause = brief[2] || "";
+      return;
+    }
+    const lines = text.split(/\s*(?:\n|\/)\s*/);
+    const rows = [];
+    // Accept per-pour grams, never infer timings or interpret a cumulative scale.
+    for (const line of lines) {
+      const m =
+        /^(?:(?:뜸|\d+차)\s*·\s*)?(?:(\d+:[0-5]\d|\d+(?:\.\d+)?초)\s+)?(\d+(?:\.\d+)?)\s*(g)?(?:\s+(\d+(?:\.\d+)?)초간)?$/i.exec(
+          line,
+        );
+      if (
+        !m ||
+        !+m[2] ||
+        line.length > 49 ||
+        rows.length === 10 ||
+        (!m[3] && (!input.water || lines.length < 2))
+      ) {
+        input.cupPours = text;
+        return;
+      }
+      rows.push({
+        start: clock(m[1] || ""),
+        grams: m[2],
+        duration: m[4] || "",
+      });
+    }
+    if (
+      input.water &&
+      Math.abs(
+        rows.reduce((s, r) => s + Number(r.grams), 0) - Number(input.water),
+      ) > 0.0001
+    ) {
+      input.cupPours = text;
+      return;
+    }
+    input.mode = "steps";
+    input.rows = rows;
+  }
+
+  function readExtra(text, input) {
+    const other = [];
+    for (const line of text.split("\n")) {
+      const formatted = line.startsWith("레시피 조건 · ");
+      const parts = formatted
+        ? line.slice("레시피 조건 · ".length).split(" · ")
+        : [line];
+      for (const part of parts) {
+        if (!part) continue;
+        const method = Object.keys(methods).find((k) => methods[k] === part);
+        const water = /^(?:추출 후 )?가수\s*(\d+(?:\.\d+)?)\s*g$/i.exec(part);
+        if (method) input.method = method;
+        else if (water) input.dilution = water[1];
+        else if (
+          formatted &&
+          /^목표 시간 (?:\d+:[0-5]\d|\d+(?:\.\d+)?초)$/.test(part)
+        )
+          input.target = clock(part.slice(6));
+        else if (
+          formatted &&
+          /^드리퍼 들기 (?:\d+:[0-5]\d|\d+(?:\.\d+)?초)$/.test(part)
+        ) {
+          input.end = "stop";
+          input.stop = clock(part.slice(7));
+        } else if (formatted && part.startsWith("밸브 ") && part.length <= 93)
+          input.valve = part.slice(3);
+        else other.push(part);
+      }
+    }
+    if (other.length) input.cupExtra = other.join("\n");
+  }
+
+  function beanFacts(source) {
+    const keys = ["country", "process", "cultivar", "elevation_m",
+      "green_density_g_L", "green_moisture_pct", "green_aw", "roast_loss_pct"];
+    return Object.fromEntries(keys.filter(k => source?.[k]).map(k => [k, String(source[k])]));
+  }
+
+  function prepare(n) {
+    const input = {
+      name: n.bean,
+      dose: n.grams,
+      water: n.water,
+      temp: n.temperature,
+      roastDate: n.roast,
+      cupDate: n.date,
+      cupDrink: n.drink,
+      cupDuration: n.duration,
+      mode: "brief",
+      end: "full",
+      compare: "none",
+      rows: [],
+      words: [],
+      dripper: match(n.dripper, {
+        Neo: /^(?:하리오\s*)?(?:V60\s*)?(?:네오|NEO)(?:\s*0[12])?$/i,
+        V60: /^(?:하리오\s*)?V60(?:\s*0[123])?$/i,
+        Switch: /^(?:하리오\s*)?(?:스위치|switch)(?:\s*0[23])?$/i,
+        102: /^(?:칼리타\s*)?102(?:D| 계열)?(?: 브라운)?$/i,
+        Wave: /^(?:칼리타\s*)?(?:웨이브|Wave)(?:\s*1[58]5)?$/i,
+        F70: /^F70$/i,
+      }),
+      filter: match(n.filter, {
+        cone: /^(?:원뿔형 종이|V60(?:\s*0[123])?(?: 필터)?)$/i,
+        trap: /^(?:사다리꼴 종이|칼리타\s*102(?: 필터)?)$/,
+        wave: /^(?:웨이브형 종이|(?:칼리타\s*)?웨이브\s*1[58]5(?: 필터)?)$/,
+      }),
+    };
+    if (n.dripper) input.cupDripper = n.dripper;
+    if (n.filter) input.cupFilter = n.filter;
+    const grind = readGrind(n.grind);
+    if (grind.value && grind.unit !== "custom" &&
+        (grind.unit !== "dial" || /^EK43$/i.test(n.grinder))) {
+      input.grind = grind.unit;
+      input.grindValue = grind.value;
+      if (grind.unit === "click")
+        input.grinder = match(n.grinder, {
+          HG10a: /^(?:와블리스\s*)?HG10a$/i,
+          C40: /^(?:코만단테\s*)?C40$/i,
+          other: /^기타$/,
+        });
+    } else if (n.grind) input.cupGrind = n.grind;
+    if (n.grinder && !input.grinder && input.grind !== "dial")
+      input.cupGrinder = n.grinder;
+    readPours(n.pours, input);
+    readExtra(n.extra || "", input);
+    // Explicit measurements take priority over the recipe's imported memo.
+    if (n.brew) {
+      const { method, roast, end, dilution } = n.brew;
+      Object.assign(input, beanFacts(n.brew), { method, roast, end, dilution });
+      if (end === "stop") input.stop = n.duration;
+      else delete input.stop;
+    }
+    return input;
+  }
+  function readGrind(value) {
+    const clicks = /^(\d+(?:\.\d+)?)\s*(?:클릭|clicks?)$/i.exec(value);
+    const microns = /^(D90\s*)?(\d+(?:\.\d+)?)\s*[μµu]m$/i.exec(value);
+    const dial = /^(\d+(?:\.\d+)?)\s*눈금$/.exec(value);
+    if (clicks) return { unit: "click", value: clicks[1] };
+    if (microns) return { unit: microns[1] ? "d90_um" : "average", value: microns[2] };
+    if (dial) return { unit: "dial", value: dial[1] };
+    return { unit: value ? "custom" : "click", value };
+  }
+  return { prepare, beanFacts, methods, readGrind, stage, formatPours, pourPlan };
+})();
+
+// Recompute from the brew only. Tasting scores never enter the estimate.
+const cupTaste = (() => {
+  const axes = [
+    ["산미", "산미"],
+    ["단맛", "단맛"],
+    ["쓴맛", "비터"],
+    ["바디", "묵직함"],
+    ["여운", "여운"],
+  ];
+  function bean(name) {
+    return cupModel.catalog.find((entry) => entry.name === name) || {};
+  }
+  function settings(note, recipe) {
+    if (note.brew) return note.brew;
+    const x = cupRecipe.prepare(note);
+    // A revised recipe cannot tell us which beans were used in an old cup.
+    const source =
+      recipe &&
+      note.forecast?.recipeId === recipe.id &&
+      note.forecast.revision === recipe.revision &&
+      note.bean === recipe.input.name
+        ? recipe.input
+        : bean(note.bean);
+    return {
+      ...cupRecipe.beanFacts(source),
+      roast: source.roast || "",
+      method: x.method || "",
+      end: x.end,
+      dilution: x.dilution || "",
+    };
+  }
+  function calculate(note, brew) {
+    const x = cupRecipe.prepare({ ...note, brew });
+    if (note.drink && note.drink !== "핫")
+      return { reason: "아이스와 카페오레는 아직 맛을 계산할 수 없어요." };
+    if (!x.method)
+      return { reason: "추출 조건에서 추출 방식을 선택해 주세요." };
+    if (x.method !== "drip")
+      return { reason: "침지·혼합 추출은 아직 맛을 계산할 수 없어요." };
+    if (!x.dose || !x.water || !x.roast)
+      return { reason: "배전도와 원두량, 총 주입량을 입력하면 맛을 계산해요." };
+    if (x.cupPours && !x.rows.length)
+      return {
+        reason:
+          "주입 메모만으로는 순서를 알 수 없어요. 단계별 물의 양을 입력해 주세요.",
+      };
+    if (x.rows.some((r) => !r.grams))
+      return { reason: "주입 단계마다 물의 양을 입력해 주세요." };
+    if (x.end === "stop" && !x.stop)
+      return { reason: "드리퍼를 든 시각을 추출 시간에 입력해 주세요." };
+    if (Object.hasOwn(cupModel.paper, note.filter)) x.filter = note.filter;
+    // Planned target is not a measurement of this cup.
+    delete x.target;
+    try {
+      const result = cupModel.estimate(x);
+      const { cup, scored, warnings, assumed, memo } = result;
+      const reason = scored
+        ? ""
+        : "예상 농도 1.00~1.50%, 수율 16~24% 안에서만 맛 점수를 표시해요.";
+      const info = [
+        "계산에 반영 · " + result.used.join(", "),
+        ...assumed,
+        ...warnings.filter((w) => !w.includes("강도") && !w.includes("선택률")),
+      ];
+      if (!note.drink) info.push("음료를 선택하지 않아 핫으로 계산했어요.");
+      if (note.grind && !x.grind)
+        info.push("분쇄 설정을 수치로 환산할 수 없어 기록에만 남겼어요.");
+      if (memo.length) info.push("기록만 한 값 · " + memo.join(", "));
+      if (note.duration && x.end !== "stop")
+        info.push("끝까지 받은 잔의 총 추출 시간은 기록에만 남아요.");
+      return { cup, reason, info, panel: scored ? cup.panel_0_100 : null };
+    } catch (e) {
+      return { reason: e.message };
+    }
+  }
+
+  function render(note, escape, options = {}) {
+    const brew = settings(note, options.recipe);
+    const { cup, reason, info, panel } = calculate(note, brew);
+    const baseline = options.baseline ?? note.forecast?.panel;
+    const missing = (text) => '<span class="ctMuted">' + text + "</span>";
+    const meter = (n) =>
+      '<span class="ctMeter" aria-hidden="true">' +
+      [1, 2, 3, 4, 5]
+        .map((i) => (i <= n ? "<i></i>" : '<i class="ctOff"></i>'))
+        .join("") +
+      "</span>";
+    const points = (value) =>
+      Number.isFinite(value) && value >= 0 && value <= 100
+        ? Math.round(value)
+        : null;
+    const level = (n) => Math.max(1, Math.ceil(n / 20));
+    function prediction(n, body) {
+      if (n === null) return missing("미산출");
+      if (body) return "묵직함 " + n + "점";
+      return "<b>" + n + "점</b> " + level(n) + "단계" + meter(level(n));
+    }
+    const rows = axes.map(([name, key]) => {
+      const score = points(panel?.[key]),
+        actual = note.scores[name],
+        body = name === "바디";
+      let comparison = "";
+      if (!body && score !== null && actual) {
+        const delta = actual - level(score);
+        comparison =
+          '<small class="cupDifference">' +
+          (delta
+            ? Math.abs(delta) + "단계 " + (delta > 0 ? "강함" : "약함")
+            : "같은 단계") +
+          "</small>";
+      }
+      return `<tr><th scope="row">${name}</th>
+        ${baseline ? "<td>" + prediction(points(baseline[key]), body) + "</td>" : ""}
+        <td class="ctNow">${prediction(score, body)}</td>
+        <td>${actual ? "<b>" + actual + "단계</b>" : missing("미기록")}${comparison}</td></tr>`;
+    });
+    const details = [
+      brew.roast && brew.roast + "배전",
+      cupRecipe.methods[brew.method],
+      Number(brew.dilution) > 0 && "가수 " + brew.dilution + "g",
+      brew.end === "stop" && "중간 종료",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    return `<div class="ctTaste">
+      <div class="ctTitle"><strong>예상과 실제</strong><small>${escape(cupModel.version)}</small></div>
+      ${details ? "<p>" + escape(details) + "</p>" : ""}
+      ${cup ? `<p class="ctStats">예상 농도 <b>${cup.tds_pct.toFixed(2)}%</b> · 추출수율 <b>${cup.ey_pct.toFixed(2)}%</b></p>` : ""}
+      ${reason ? '<p class="ctReason">' + escape(reason) + "</p>" : ""}
+      ${
+        baseline || panel
+          ? `<table aria-label="레시피와 실제 추출 조건의 예상 맛, 느낀 강도 비교">
+       <thead><tr><th scope="col">항목</th>${baseline ? '<th scope="col">' + (options.current ? "현재 레시피" : "원래 예상") + "</th>" : ""}
+       <th class="ctNow" scope="col">재계산</th><th scope="col">느낀 맛</th></tr></thead>
+       <tbody>${rows.join("")}</tbody></table>`
+          : ""
+      }
+      ${panel ? "<p>강약은 실제 추출 조건으로 다시 계산한 예상과 비교해요. 묵직함은 바디의 일부라 차이를 표시하지 않아요.</p>" : ""}
+      ${
+        cup
+          ? `<details class="ctInfo"><summary>계산 기준과 반영한 조건</summary>
+      <p>뜨거운 종이 드립 기준이에요. 예상 점수를 반올림한 뒤 0~20점은 1단계, 이후 20점마다 한 단계씩 나눠요.</p>
+      ${info.map((t) => "<p>" + escape(t) + "</p>").join("")}</details>`
+          : ""
+      }
+    </div>`;
+  }
+  return { bean, settings, render };
+})();
+
 // Use saved recipe inputs here. Unsaved calculator edits must not change the comparison.
 let cupRecipeId = null,
   cupRequest = 0;
@@ -4114,6 +4552,15 @@ function compareRecordedCups(cups, link) {
   const observed = fields
     .map(([k, title, unit]) => [title, cups.map((n) => cupValue(n[k], unit))])
     .filter(([, values]) => values.some(Boolean));
+  for (const [title, get] of [
+    ["배전도", x => x.roast && x.roast + "배전"],
+    ["추출 방식", x => cupRecipe.methods[x.method]],
+    ["종료 방식", x => x.end === "stop" ? "중간에 들기" : "끝까지 받기"],
+    ["추출 후 가수", x => cupValue(x.dilution, "g")],
+  ]) {
+    const values = cups.map(n => n.brew && get(n.brew));
+    if (values.some(Boolean)) observed.push([title, values]);
+  }
   const differences = observed.filter(([, [a, b]]) => a && b && a !== b);
   const remaining = observed.filter((x) => !differences.includes(x));
   const scores = axes.filter((k) => cups.some((n) => n.scores[k]));
@@ -4174,67 +4621,21 @@ function compareCupForecast(note, recipe, link) {
       panel = {};
     }
   }
-  const axes = [
-    ["산미", "산미"],
-    ["단맛", "단맛"],
-    ["쓴맛", "비터"],
-    ["바디", "묵직함"],
-    ["여운", "여운"],
-  ];
-  const hasForecast = axes.some(([, key]) => Number.isFinite(panel[key]));
-  const missing = (text) => `<span class="cupMissing">${text}</span>`;
-  const meter = (level) =>
-    `<span aria-hidden="true" class="cupMeter">${[1, 2, 3, 4, 5].map((i) => (i <= level ? "<i></i>" : "<i class='empty'></i>")).join("")}</span>`;
-  const rows = axes.map(([name, key]) => {
-    const score = panel[key],
-      actual = note.scores[name];
-    const expected = Number.isFinite(score) && score >= 0 && score <= 100;
-    const body = name === "바디";
-    const points = expected ? Math.round(score) : null;
-    const level =
-      expected && !body ? Math.max(1, Math.ceil(points / 20)) : null;
-    const delta = level && actual ? actual - level : null;
-    const comparison =
-      delta === null
-        ? ""
-        : delta === 0
-          ? "같은 단계"
-          : Math.abs(delta) + "단계 " + (delta > 0 ? "강함" : "약함");
-    const predicted = !expected
-      ? missing("미산출")
-      : body
-        ? "묵직함 " + points + "점"
-        : `<b>${points}점</b> · ${level}단계${meter(level)}`;
-    const tasted = actual
-      ? `<b>${actual}단계</b>${body ? "" : meter(actual)}`
-      : missing("미기록");
-    return `<tr><th scope="row">${name}</th><td>${predicted}</td><td>${tasted}${comparison ? `<small class="cupDifference">${comparison}</small>` : ""}</td></tr>`;
-  });
   const memo = [
     ["향미", note.aromas.join(" · ")],
     ["첫 모금", note.first],
     ["식은 뒤", note.cool],
   ]
     .filter(([, text]) => text)
-    .map(
-      ([title, text]) =>
-        `<tr><th scope="row">${title}</th><td colspan="2">${html(text)}</td></tr>`,
-    )
+    .map(([title, text]) => `<p><b>${title}</b> · ${html(text)}</p>`)
     .join("");
-  if (!hasForecast)
-    origin =
-      "이 레시피의 예상 강도 점수가 없어요. 배전도와 계산 범위를 확인해 주세요.";
   return `<div class="cupForecast">
     <p class="cupHint"><a target="_top" href="${link(note)}">${html(note.date)} · ${html(note.bean)} ↗</a>
       <span>${origin}</span>
       ${!Object.keys(note.scores).length ? "<span>컵노트에서 느낀 강도를 적으면 항목별로 비교할 수 있어요.</span>" : ""}
     </p>
-    <table aria-label="레시피 예상 강도와 컵노트에서 느낀 강도">
-      <thead><tr><th scope="col">항목</th><th scope="col">레시피 예상</th><th scope="col">실제 컵노트</th></tr></thead>
-      <tbody>${rows.join("")}${memo}</tbody>
-    </table>
-    <p class="cupHint"><span>예상 점수를 반올림해 0~20점은 1단계, 이후 20점마다 한 단계씩 나눠요. 개인이 느낀 강도와 비교하기 위한 참고 구간이에요.</span>
-    <span>레시피의 ‘비터’는 컵노트의 쓴맛과 비교해요. 묵직함은 바디의 일부여서 차이를 계산하지 않아요.</span></p>
+    ${cupTaste.render(note, html, {baseline: panel, current: !saved, recipe})}
+    ${memo}
   </div>`;
 }
 
