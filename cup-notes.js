@@ -475,19 +475,7 @@ const cupNotes = (() => {
       );
     const pours =
       x.mode === "steps"
-        ? x.rows
-            .map((row, i) => {
-              const values = [
-                time(row.start),
-                text(row.grams) && row.grams + "g",
-                text(row.duration) && row.duration + "초간",
-              ].filter(Boolean);
-              return values.length
-                ? (i ? i + "차" : "뜸") + " · " + values.join(" ")
-                : "";
-            })
-            .filter(Boolean)
-            .join("\n")
+        ? cupRecipe.formatPours(x.rows, x.cupPours)
         : [
             number("times") && "뜸 포함 " + x.times + "회",
             number("pause") && "총 휴지시간 " + x.pause + "초",
@@ -573,7 +561,148 @@ const cupNotes = (() => {
     unit.oninput = value.oninput = text.oninput = update;
   }
 
-  function recipePicker(form, previous, item) {
+  function pourEditor(f) {
+    const rows = $("#ntPourRows"),
+      add = $("#ntPourAdd"),
+      remove = $("#ntPourRemove"),
+      apply = $("#ntPourApply"),
+      sum = $("#ntPourSum"),
+      brief = $("#ntPourBrief"),
+      memo = $("#ntPourMemo textarea");
+    let summary = "",
+      follow = false,
+      total = "";
+    const value = (row, key) =>
+      row.querySelector('[data-col="' + key + '"]').value;
+    function append(r = {}) {
+      const name = cupRecipe.stage(rows.childElementCount);
+      const row = document.createElement("div");
+      row.className = "ntPourRow";
+      row.innerHTML = `<b>${name}</b>
+          <div><input type="hidden" data-col="start"></div>
+          <input data-col="duration" type="number" inputmode="decimal" step="any" min="0" aria-label="${name} 붓는 시간(초)" placeholder="–">
+          <input data-col="grams" type="number" inputmode="decimal" step="any" min="0" max="10000" aria-label="${name} 이번 물(g)" placeholder="–">
+          <b class="ntPourRunning"></b>`;
+      for (const el of row.querySelectorAll("input"))
+        el.value = r[el.dataset.col] || "";
+      brewInputs.time(
+        row.querySelector('[data-col="start"]'),
+        name + " 시작 시각",
+      );
+      rows.append(row);
+      return row;
+    }
+    function snapshot() {
+      return [...rows.children].map((row) => ({
+        start: value(row, "start"),
+        duration: value(row, "duration"),
+        grams: value(row, "grams"),
+      }));
+    }
+    function check(syncWater = false) {
+      let running = 0;
+      for (const row of rows.children) {
+        const grams = value(row, "grams");
+        running = grams === "" ? NaN : running + Number(grams);
+        row.querySelector(".ntPourRunning").textContent = Number.isFinite(running)
+          ? roundGrams(running)
+          : "–";
+      }
+      total = Number.isFinite(running) && running > 0 ? roundGrams(running) : "";
+      const valid =
+        total &&
+        Number(total) >= numeric.water[0] &&
+        Number(total) <= numeric.water[1];
+      if (valid && syncWater && follow) f.water.value = total;
+      const matches = total && Number(f.water.value) === Number(total);
+      if (matches) follow = true;
+      apply.hidden = !valid || matches;
+      sum.textContent = !total
+        ? "이번 물을 적으면 누적량이 표시돼요."
+        : "합계 " +
+          total +
+          "g" +
+          (matches
+            ? " · 총 주입과 일치"
+            : f.water.value
+              ? " · 총 주입 " + f.water.value + "g"
+              : "");
+      sum.parentElement.classList.toggle("matches", Boolean(matches));
+      add.disabled = rows.childElementCount >= 10;
+      remove.disabled =
+        rows.childElementCount === 1 && !snapshot().some(r => r.start || r.duration || r.grams);
+    }
+    function update(changeWater) {
+      const table = cupRecipe.formatPours(snapshot(), memo.value.trim());
+      f.pours.value = table || summary;
+      brief.hidden = !summary || !!table;
+      dirty = true;
+      check(changeWater);
+    }
+    function load() {
+      const plan = cupRecipe.pourPlan(f.pours.value, f.water.value);
+      summary = plan.times || plan.pause ? f.pours.value : "";
+      brief.hidden = !summary;
+      brief.textContent = summary
+        ? summary + " · 실제 단계를 입력하면 주입표로 저장돼요."
+        : "";
+      memo.value = plan.cupPours || "";
+      memo.parentElement.hidden = !memo.value;
+      rows.replaceChildren();
+      if (plan.rows) plan.rows.forEach(append);
+      else
+        for (let i = 0; i < Math.min(10, Number(plan.times) || 1); i++) append();
+      check();
+      follow =
+        !f.water.value ||
+        (total !== "" && Number(total) === Number(f.water.value));
+    }
+    rows.oninput = (e) => update(e.target.dataset.col === "grams");
+    memo.oninput = () => update(false);
+    f.water.oninput = () => {
+      follow = !f.water.value || Number(f.water.value) === Number(total);
+      check();
+    };
+    apply.onclick = () => {
+      f.water.value = total;
+      follow = true;
+      dirty = true;
+      check();
+      add.focus({ preventScroll: true });
+    };
+    add.onclick = () => {
+      if (rows.childElementCount >= 10) return;
+      const row = append();
+      check();
+      row.querySelector("select").focus();
+    };
+    remove.onclick = () => {
+      rows.lastElementChild.remove();
+      if (!rows.childElementCount) append();
+      update(true);
+    };
+    load();
+    return { load, check };
+  }
+
+  const roundGrams = (n) => String(Number(n.toFixed(4)));
+
+  function pourTable(plan) {
+    let running = 0;
+    const lines = plan.rows.map(({ start, duration, grams }, i) => {
+      running = grams === "" ? NaN : running + Number(grams);
+      const time = start && !start.includes(":") ? start + "초" : start;
+      return `<tr><th scope="row">${cupRecipe.stage(i)}</th><td>${safe(time || "–")}</td><td>${safe(duration || "–")}</td><td>${safe(grams || "–")}</td><td>${Number.isFinite(running) ? roundGrams(running) : "–"}</td></tr>`;
+    });
+    return (
+      `<table class="ntPourTable"><caption>주입 순서와 시간</caption>
+        <thead><tr><th>단계</th><th>시작 시각</th><th>붓기(초)</th><th>이번 물(g)</th><th>누적(g)</th></tr></thead>
+        <tbody>${lines.join("")}</tbody></table>` +
+      (plan.cupPours ? `<p class="ntText">${safe(plan.cupPours)}</p>` : "")
+    );
+  }
+
+  function recipePicker(form, previous, item, pours) {
     const picker = $("#ntRecipes");
     const select = $("#ntSavedRecipe"),
       button = $("#ntLoadRecipe"),
@@ -718,6 +847,8 @@ const cupNotes = (() => {
         return;
       for (const [k, v] of Object.entries(values)) f[k].value = v;
       if ("grind" in values) grindPicker(f.grind);
+      if ("pours" in values) pours.load();
+      else pours.check();
       linkTo(recipe, true);
       imported = values;
       importedExtra = recipeExtra;
@@ -788,7 +919,16 @@ const cupNotes = (() => {
                   </div>
                 </div>
                 <div class="ntPair">${inp("grams", "예) 20")}${inp("water", "예) 300")}${inp("temperature", "예) 93")}<div class="ntMeasure">추출 시간<div><input type="hidden" name="duration"></div></div></div>
-                ${area("pours", "예) 0:00 50g / 0:45 70g")}
+                <section id="ntPours" aria-label="주입 순서와 시간">
+                  <input type="hidden" name="pours">
+                  <div class="ntRow"><b>주입 순서와 시간</b><button type="button" id="ntPourAdd" class="ntLink">＋ 주입 추가</button></div>
+                  <p id="ntPourBrief" class="ntHint" hidden></p>
+                  <div class="ntPourRow ntPourHead" aria-hidden="true"><span>단계</span><span>시작 시각</span><span>붓기(초)</span><span>이번 물(g)</span><span>누적(g)</span></div>
+                  <div id="ntPourRows"></div>
+                  <div class="ntPourTotal"><span id="ntPourSum" role="status"></span><button type="button" class="ntLink" id="ntPourApply" hidden>합계 반영</button></div>
+                  <div class="ntRow"><span class="ntHint">모르는 값은 비워 두세요.</span><button type="button" id="ntPourRemove" class="ntLink">마지막 삭제</button></div>
+                  <label id="ntPourMemo" hidden>기존 주입 메모<textarea rows="2" maxlength="2000"></textarea></label>
+                </section>
                 ${area("extra", "어시스트, 가수량, 얼음량, 물 빠짐 등")}
                 <a class="ntLink" href="#guide/filter-flow" target="_blank" rel="noopener">필터별 물 빠짐 비교 방법 보기 (새 탭)</a>
               </div>
@@ -835,7 +975,9 @@ const cupNotes = (() => {
     previous();
     f.bean.oninput = previous;
     f.date.oninput = previous;
-    const linkedRecipe = $("#ntRecipes") && recipePicker(form, previous, item);
+    const pours = pourEditor(f);
+    const linkedRecipe =
+      $("#ntRecipes") && recipePicker(form, previous, item, pours);
     form.oninput = (event) => {
       if (event.target.id !== "ntSavedRecipe") dirty = true;
     };
@@ -889,6 +1031,12 @@ const cupNotes = (() => {
       if (!n.bean) {
         message("원두 이름을 입력해 주세요.", true);
         f.bean.focus();
+        return;
+      }
+      if (n.pours.length > 2000) {
+        message("주입 기록과 메모를 합쳐 2,000자 안으로 줄여 주세요.", true);
+        form.querySelector("details").open = true;
+        $("#ntPourMemo textarea").focus();
         return;
       }
       if (n.roast && n.roast > n.date) {
@@ -1042,6 +1190,8 @@ const cupNotes = (() => {
   }
 
   function show(n) {
+    const plan = cupRecipe.pourPlan(n.pours, n.water);
+    const facts = more.filter((k) => n[k] && !(k === "pours" && plan.rows));
     const same = notes.filter(
       (x) => x.bean === n.bean && x.id !== n.id && !!n.sample === !!x.sample,
     );
@@ -1062,9 +1212,8 @@ const cupNotes = (() => {
         ${intensity(n) ? '<p class="ntHint">' + safe(intensity(n)) + "</p>" : ""}
         ${n.next ? '<div class="ntPrev">' + kv("next") + "</div>" : ""}
         ${
-          more.some((k) => n[k])
-            ? `<dl class="ntFacts ntBorder">${more
-                .filter((k) => n[k])
+          facts.length
+            ? `<dl class="ntFacts ntBorder">${facts
                 .map(
                   (k) =>
                     "<div><dt>" +
@@ -1077,6 +1226,7 @@ const cupNotes = (() => {
                 .join("")}</dl>`
             : ""
         }
+        ${plan.rows ? pourTable(plan) : ""}
         ${admin && !legacy && !n.sample ? '<details id="ntKeep"></details>' : ""}
         ${matches.length ? '<div class="ntBorder"><b>도감에서 보기</b><div class="ntChoice">' + matches.map(([url, t]) => '<a class="ntLink" href="' + url + '">' + safe(t) + " →</a>").join("") + "</div></div>" : ""}
         ${same.length ? '<div class="ntBorder"><b>같은 원두, 다른 잔</b>' + same.map((x) => link("/view/" + x.id, safe(x.date) + " · " + safe(summary(x)), "ntPick")).join("") + "</div>" : ""}

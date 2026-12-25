@@ -9,7 +9,57 @@ const cupRecipe = (() => {
   const match = (value, choices) =>
     Object.keys(choices).find((key) => choices[key].test(value.trim())) || "";
   const clock = (text) => text.replace(/초$/, "");
+  const stage = (i) => (i ? i + "차" : "뜸");
+  const memoSeparator = "\n주입 메모 · ";
+  // Save the same human-readable lines used by the journal and recipe comparison.
+  function formatPours(rows, memo = "") {
+    const lines = rows.map(({ start, duration, grams }, i) => {
+      const time = /^\d+(?:\.\d+)?$/.test(start) ? start + "초" : start;
+      const values = [
+        time,
+        grams && grams.replace(/^\./, "0.") + "g",
+        duration && duration.replace(/^\./, "0.") + "초간",
+      ].filter(Boolean);
+      return stage(i) + " · " + (values.join(" ") || "미기록");
+    });
+    if (!rows.some((row) => row.start || row.grams || row.duration))
+      return memo;
+    return lines.join("\n") + (memo ? memoSeparator + memo : "");
+  }
+  function pourPlan(text, water) {
+    const plan = { water };
+    readPours(text, plan);
+    return plan;
+  }
   function readPours(text, input) {
+    // Explicitly labelled steps may be incomplete. A missing measurement stays blank.
+    if (text?.startsWith("뜸 · ")) {
+      const [table, ...memo] = text.split(memoSeparator);
+      const lines = table.split("\n");
+      const rows = lines.map((line, i) => {
+        const prefix = stage(i) + " · ";
+        if (!line.startsWith(prefix)) return null;
+        const value = line.slice(prefix.length);
+        if (value === "미기록") return { start: "", grams: "", duration: "" };
+        const m =
+          /^(?:(\d+:[0-5]\d|\d+(?:\.\d+)?초) *)?(?:(\d+(?:\.\d+)?)g *)?(?:(\d+(?:\.\d+)?)초간)?$/.exec(
+            value,
+          );
+        if (!value || !m || m.slice(1).some((v) => v && v.length > 50))
+          return null;
+        return {
+          start: clock(m[1] || ""),
+          grams: m[2] || "",
+          duration: m[3] || "",
+        };
+      });
+      if (rows.length <= 10 && rows.every(Boolean)) {
+        input.mode = "steps";
+        input.rows = rows;
+        if (memo.length) input.cupPours = memo.join(memoSeparator);
+        return;
+      }
+    }
     if (!text) return;
     const brief =
       /^(?:뜸 포함 (\d+)회)?(?: · )?(?:총 휴지시간 (\d+(?:\.\d+)?)초)?$/.exec(
@@ -147,5 +197,5 @@ const cupRecipe = (() => {
     if (dial) return { unit: "dial", value: dial[1] };
     return { unit: value ? "custom" : "click", value };
   }
-  return { prepare, methods, readGrind };
+  return { prepare, methods, readGrind, stage, formatPours, pourPlan };
 })();
