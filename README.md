@@ -40,6 +40,7 @@
 
 까망의 컵노트와 전체 검색에는 `journal.js`의 공개 목록을 사용합니다. 기록에서 확인되는 원두·장비·기준 레시피만 각 도감과 양방향으로 연결합니다. 비슷한 레시피와 다음 잔 계획은 실제 추출 조건과 구분합니다.
 
+- [2026.12.26 피나 콜라다 · 하리오 스위치로 1분 침지 뜸, 얼음을 넣기 전후의 향미](https://coffee.kkamangstudio.workers.dev/#my-recipes/pina-switch)
 - [2026.12.12 디카페인 브라질 · 칼리타 102와 네오 01 비교](https://coffee.kkamangstudio.workers.dev/#my-recipes/brazil-pair)
 - [2026.12.12 에티오피아 G2 · 칼리타 102 물 빠짐](https://coffee.kkamangstudio.workers.dev/#my-recipes/g2-kalita)
 - [2026.12.10 겨울숨 · 484 핸드드립](https://coffee.kkamangstudio.workers.dev/#my-recipes/winter-484)

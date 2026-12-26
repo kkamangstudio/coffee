@@ -2,6 +2,40 @@ const journal = (() => {
   // Published entries, newest first. Keep proposed settings out of the measured fields.
   const entries = [
     {
+      id: "pina-switch",
+      date: "2026-12-26",
+      kind: "추출 기록",
+      bean: "pina-colada",
+      title: "피나 콜라다",
+      origin: "커넥츠커피 · 콜롬비아 로꼬 시리즈 015",
+      summary: "스위치로 1분 침지 뜸 · 얼음을 넣어도 남은 체다향",
+      gear: ["switch", "mill"],
+      tag: "70클릭",
+      sketch: "switch",
+      color: 0,
+      memo:
+        "첫 모금엔 산미가 뚜렷했고 체다향이 났다. 혀에 날카롭게 닿는 맛이 있었고 바디감은 살짝 아쉬웠다. 커피가 식으니 산미가 줄고 입안이 조금 말랐다. 작은 얼음 한 덩이를 넣어 아이스로 마시니 산미가 딱 적당했다. 살짝 밋밋하긴 해도 삼킨 뒤까지 체다향이 이어졌다.",
+      setup:
+        "하리오 V60의 스위치를 닫고 원두를 물에 1분간 담가 뜸을 들였다. 그다음 스위치를 열어 둔 채 물을 네 번에 나눠 부었다.",
+      stats: [
+        ["원두", "18g"],
+        ["HG10a", "70클릭"],
+        ["물 온도", "90°C"],
+        ["총 주입", "280g"],
+        ["추출 종료", "2:40"],
+      ],
+      flowUnit: "g",
+      flow: [
+        ["뜸", "스위치를 닫고 물을 부어 1분간 기다렸다.", 60, 60],
+        ["1차", "스위치를 열고 물을 부었다.", 60, 120],
+        ["2차", "열어 둔 채 같은 양을 더 부었다.", 60, 180],
+        ["3차", "같은 양을 한 번 더 부었다.", 60, 240],
+        ["4차", "마지막은 40g만 붓고 2분 40초에 추출을 마쳤다.", 40, 280],
+      ],
+      output: "따뜻할 때와 식은 뒤에 맛본 다음, 남은 커피에 작은 하이볼 얼음 한 덩이를 넣었다.",
+      missing: "280g은 드리퍼에 부은 물의 총량이다. 추출한 커피의 양과 얼음 무게는 기록하지 않았다.",
+    },
+    {
       id: "brazil-pair",
       date: "2026-12-12",
       kind: "드리퍼 비교",
@@ -131,6 +165,7 @@ const journal = (() => {
     },
   ];
   const tools = {
+    switch: ["hario-switch", "하리오 스위치"],
     kalita: ["kalita-102", "칼리타 102"],
     neo: ["v60-neo-01", "하리오 V60 네오 01"],
     mill: ["hg10a", "와블리스 HG10a"],
@@ -235,6 +270,7 @@ const journal = (() => {
         o(150, 208, 140, 16, "#2d1a1966") + device(id),
       );
     const still = {
+      switch: tool("switch", 334, 0.86),
       pair: tool("kalita", 223, 0.71) + tool("neo", 427, 0.76),
       kalita: tool("kalita", 345, 0.87),
       mill: tool("mill", 378, 0.86) + g("translate(216 222) scale(.92)", mug),
@@ -297,9 +333,10 @@ const journal = (() => {
   function pours(e) {
     if (!e.flow) return "";
     const max = e.flow.at(-1)[3];
+    const unit = e.flowUnit || "mL";
     return `<section class="pours"><h3>물 붓기 <small>한 잔 기준</small></h3>
  <table><thead><tr><th>${e.after ? "경과 시간" : "순서"}</th><th>동작</th><th>이번 주입</th><th>누적</th></tr></thead><tbody>
- ${e.flow.map(([when, what, amount, total]) => `<tr><th scope="row">${when}</th><td>${what}</td><td>${amount ? amount + "mL" : "—"}</td><td>${total}mL<div class="jbar"><i style="width:${(total / max) * 100}%"></i></div></td></tr>`).join("")}
+ ${e.flow.map(([when, what, amount, total]) => `<tr><th scope="row">${when}</th><td>${what}</td><td>${amount ? amount + unit : "—"}</td><td>${total}${unit}<div class="jbar"><i style="width:${(total / max) * 100}%"></i></div></td></tr>`).join("")}
  </tbody></table>
  <p class="dilute">${icon("water")}<b>${e.after ? "가수" : "원액"}</b><span>${e.after || e.output}</span></p></section>`;
   }
