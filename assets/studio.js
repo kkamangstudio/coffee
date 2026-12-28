@@ -146,7 +146,10 @@
     status: "공개",
     group: x.kind,
     desc: x.memo || x.summary,
-    steps: [],
+    steps: x.forecast ? x.flow.map(([time, action, water, total], i) => ({
+      time, action, title: i ? i + "차 주입" : "뜸 들이기",
+      water: water + x.flowUnit, total: total + x.flowUnit,
+    })) : [],
     origins: [],
     links: x.links.map((a) => {
       const id = a.url.split("/")[1];
@@ -630,7 +633,9 @@
     window.scrollTo(0, qBack[v]?.scroll || 0);
   }
   function predictor() {
-    const recipeId = new URLSearchParams(location.hash.split("?")[1]).get("recipe");
+    const params = new URLSearchParams(location.hash.split("?")[1]);
+    const recipeId = params.get("recipe");
+    const cup = logs.find(x => x.forecast && x.id === params.get("cup"));
     const openRecipe = admin && /^[a-f0-9-]{36}$/.test(recipeId || "");
     app.innerHTML =
       '<iframe title="레시피 예상 맛" id="calculator" src="./predict/?inside=1' +
@@ -641,6 +646,15 @@
     frame.onload = () => {
       if (!frame.isConnected) return;
       const doc = frame.contentDocument;
+      if (cup && !openRecipe) {
+        frame.contentWindow.restore({
+          ...cup.forecast, name: cup.title, mode: "steps",
+          rows: cup.flow.map(([start, , grams]) => ({
+            start, grams: String(grams), duration: "",
+          })),
+        });
+        frame.contentWindow.notice(cup.forecastNote);
+      }
       const style = doc.createElement("style");
       style.textContent =
         "html,body{background:transparent!important}header{display:none!important}main{margin:0 auto!important;width:100%!important;max-width:none!important;padding-inline:0!important}.heading{margin-top:24px!important}html.studioDark{filter:invert(.9) hue-rotate(180deg);background:#fff7ed!important}html.studioDark img{filter:invert(1) hue-rotate(180deg)}";
@@ -1128,7 +1142,7 @@
             : facts([[x.key, x.value], ...(x.facts || [])])) +
       (steps.length
         ? '<h3 style="margin:24px 0 16px">' +
-          (r ? "추출 순서" : "사용법") +
+          (r || j ? "추출 순서" : "사용법") +
           "</h3>" +
           steps
             .map(
@@ -1340,6 +1354,8 @@
         "my-recipes/notes/new?from=" + encodeURIComponent(href(x)),
         "cup",
       );
+    if (x.k === "J" && x.forecast)
+      s += goBtn("이 레시피로 예상 맛 계산하기", "predict?cup=" + x.id, "chart");
     if (x.k === "J" || original.has(x.id))
       s += goBtn(
         (x.edited ? "최초 발행본 · " : "") +

@@ -2,6 +2,46 @@ const journal = (() => {
   // Published entries, newest first. Keep proposed settings out of the measured fields.
   const entries = [
     {
+      id: "hafa-adai-20",
+      date: "2026-12-28",
+      kind: "추출 기록",
+      title: "하파데이 블렌드 20g",
+      origin: "괌 아티잔 커피 · Guam Artisan Coffee · Hafa Adai Blend",
+      summary: "달달하고 고소한 원두 향과 잔에서 느낀 자몽",
+      gear: ["neo", "mill"],
+      tag: "네오 01",
+      sketch: "neo",
+      color: 1,
+      memo:
+        "원두에서는 달달한 향과 견과류 같은 고소한 향이 났다. 커피를 내려 마셔 보니 자몽 같은 시트러스가 느껴졌다. 코코아와 구운 아몬드는 느끼지 못했다.",
+      setup:
+        "괌 아티잔 커피의 하파데이 드립백에는 코코아·아몬드·감귤류가 적혀 있다. 아래는 함께 받은 홀빈을 하리오 V60 네오 01과 01 종이필터로 내리는 기준 레시피다. 어시스트는 쓰지 않는다.",
+      stats: [
+        ["원두", "20g"],
+        ["HG10a", "72클릭"],
+        ["물 온도", "91°C"],
+        ["총 주입", "300g"],
+        ["목표 시간", "2:50~3:10"],
+      ],
+      flowUnit: "g",
+      flow: [
+        ["0:00", "원두 전체를 적시고 시작 후 30초까지 뜸을 들인다.", 40, 40],
+        ["0:30", "가운데에서 바깥쪽으로 천천히 원을 그린다.", 90, 130],
+        ["1:05", "커피층 전체에 고르게 붓는다. 물이 차오르면 잠시 기다린다.", 90, 220],
+        ["1:40", "가운데에 작은 원을 그리며 붓고 물이 빠질 때까지 기다린다.", 80, 300],
+      ],
+      output: "가수 없이 끝까지 받는다. 300g은 부은 물의 양이며 완성된 커피의 무게는 미확인이다.",
+      missing: "실제 종료 시각과 단계별로 물을 부은 시간은 확인하지 못했다.",
+      forecastNote: "배전도는 중배전으로 가정했어요. 목표 시간은 2분 50초~3분 10초의 중간값인 3분으로 잡고, 각 단계에서 물을 붓는 데 걸린 시간은 비워 뒀어요.",
+      forecast: {
+        dose: "20", water: "300", temp: "91", dilution: "0", target: "3:00",
+        dripper: "Neo", filter: "cone", method: "drip", end: "full",
+        grind: "click", grinder: "HG10a", grindValue: "72", roast: "중",
+      },
+      tip:
+        "레시피 예상 맛 · v7.15 기준으로 약 260g, 농도 1.506%, 추출수율 19.59%로 예상했다. 네오는 V60으로 계산했다. 각 단계에서 붓는 데 걸린 시간을 몰라 주입표에서는 총량과 횟수만 반영했다. 중배전으로 가정하면 평가자가 산미를 고를 예상 비율은 46%, 걸쭉함은 11%다. 농도가 계산 범위 상한인 1.50%를 넘어 맛 강도는 매기지 않았다. 자몽은 실제로 느낀 향미다.",
+    },
+    {
       id: "pina-switch",
       date: "2026-12-26",
       kind: "추출 기록",
@@ -270,6 +310,7 @@ const journal = (() => {
         o(150, 208, 140, 16, "#2d1a1966") + device(id),
       );
     const still = {
+      neo: tool("neo", 335, 0.86),
       switch: tool("switch", 334, 0.86),
       pair: tool("kalita", 223, 0.71) + tool("neo", 427, 0.76),
       kalita: tool("kalita", 345, 0.87),
@@ -360,10 +401,11 @@ const journal = (() => {
  <h2 tabindex="-1">${e.title}</h2><p>${e.origin}</p></div></div>
  <div class="leaf">
  <div class="memo"><h3>${icon("pen")}${e.noteLabel || "시음 메모"}</h3><p>${e.memo}</p></div>
- ${e.stats ? `<section class="record"><h3>내가 내린 조건${e.after ? "<small>한 잔 기준</small>" : ""}</h3><dl style="--cols:${e.stats.length}">${e.stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${e.setup ? `<p>${e.setup}</p>` : ""}</section>` : ""}
+ ${e.stats ? `<section class="record"><h3>${e.forecast ? "기준 레시피" : "내가 내린 조건"}${e.after ? "<small>한 잔 기준</small>" : ""}</h3><dl style="--cols:${e.stats.length}">${e.stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${e.setup ? `<p>${e.setup}</p>` : ""}</section>` : ""}
  ${pours(e)}
  ${e.observation ? `<section><h3>물 빠짐</h3><p>${e.observation}</p></section>` : ""}
  <p class="missing">${e.missing}</p>
+ ${e.forecast ? `<section><h3>예상 맛과 시음 비교</h3><p>${e.tip}</p><a href="#predict?cup=${e.id}">이 레시피로 예상 맛 계산하기 →</a></section>` : ""}
  ${e.plan ? `<section class="plan"><h3>다음 잔 계획 <small>아직 시도 전</small></h3><p>${e.plan}</p></section>` : ""}
  ${historyForBean.length > 1 ? `<section class="again"><h3>같은 원두, 다른 날</h3>${historyForBean.map((x) => `<a href="${href(x)}" ${x === e ? 'aria-current="page"' : ""}><b>${shortDate(x)}</b><span>${x.memo}</span>${x === e ? "<small>현재 기록</small>" : icon("arrow")}</a>`).join("")}<p>두 날의 추출 조건이 모두 남아 있지 않아 향미가 달라진 이유는 알 수 없다.</p></section>` : ""}
  ${links(e)}
