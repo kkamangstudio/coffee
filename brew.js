@@ -774,6 +774,29 @@ const brewPage = (() => {
   updateEquipment();
 
   return {
+    // Read-only calculator input for the published guide. Its last two pour
+    // starts depend on drawdown, so there are no fixed times for them.
+    comparisonGuide() {
+      const r = recipes.find((item) => item.id === "brazil-decaf");
+      if (!r || r.grinder !== "hg10a" || r.dripper !== "dv02" ||
+          r.filter !== "wavePaper185") return null;
+      return {
+        id: r.id,
+        name: "디카페인 브라질",
+        cues: r.pours.map((p) => p.when),
+        rawGrams: 100, // Guide calls for about 100 mL of concentrate.
+        input: {
+          dose: String(r.coffeeGrams), water: String(r.waterGrams),
+          temp: String(parseFloat(r.temperature)), dilution: "100",
+          method: "drip", dripper: "DV02", filter: "wave",
+          grinder: "HG10a", grind: "click", grindValue: r.settings.hg10a.match(/(\d+)클릭/)?.[1],
+          mode: "steps", end: "stop", stop: "1:50",
+          rows: r.pours.map(({ when, grams }) => ({
+            start: /^\d+:\d\d$/.test(when) ? when : "", duration: "", grams: String(grams),
+          })),
+        },
+      };
+    },
     searchEntries: recipes.map(({ id, title, bean, beanNote, profile, dripper, filter, grinder, technique, assist }) => {
       const equipment = [choices.dripper[dripper], choices.grinder[grinder],
         assists[assist]?.name ?? choices.technique[technique]].filter(Boolean).join(" · ");

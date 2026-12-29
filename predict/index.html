@@ -5472,7 +5472,7 @@ function initStorage() {
   }
 }
 
-const cupModel = {estimate: RecipeModel.estimate, catalog: BeanInfo.catalog, version: Study.release.model, paper: Study.weights.paper};
+const cupModel = {estimate: RecipeModel.estimate, catalog: BeanInfo.catalog, version: Study.release.model, paper: Study.weights.paper, hgScenario: RecipeModel.hgScenario};
 // Only extraction fields may cross from a private cup note into a recipe.
 // Unknown formats stay readable without turning them into calculation inputs.
 const cupRecipe = (() => {

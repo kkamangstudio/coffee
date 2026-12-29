@@ -2130,5 +2130,5 @@ const RecipeModel = (() => {
   };
 })();
 
-return {estimate: RecipeModel.estimate, catalog: BeanInfo.catalog, version: Study.release.model, paper: Study.weights.paper};
+return {estimate: RecipeModel.estimate, catalog: BeanInfo.catalog, version: Study.release.model, paper: Study.weights.paper, hgScenario: RecipeModel.hgScenario};
 })();

@@ -143,6 +143,7 @@ function personalBrew({
     const rows = x.mode === "steps" ? x.rows : [];
     const device = {
       Neo: "하리오 네오",
+      DV02: "빈플러스 DV02",
       V60: "하리오 V60",
       Wave: "칼리타 웨이브",
       Switch: "하리오 스위치",
@@ -312,18 +313,92 @@ function personalBrew({
     );
     return d && w ? "1 : " + Number((w / d).toFixed(2)) : "—";
   }
+  function matchingGuide() {
+    if (!admin() || !recipes.length) return null;
+    const guide = brewPage.comparisonGuide?.();
+    if (!guide || !recipes.some((r) => normalize(r.bean) === normalize(guide.name)))
+      return null;
+    const input = { ...cupTaste.bean(guide.name), ...guide.input };
+    const plan = own({ id: "guide-" + guide.id, title: guide.name + " 원본", input });
+    for (const [i, step] of plan.steps.entries()) {
+      if (step.time === "—") step.time = guide.cues[i];
+    }
+    return { ...plan, private: false, guide, author: "원본 가이드" };
+  }
+  function forecastTable(a, b, headers) {
+    if (!admin() || !a.record || !b.record) return "";
+    const errors = [];
+    const cups = [a, b].map((r) => {
+      try {
+        const f = r.record.input;
+        const result = r.guide
+          ? cupModel.hgScenario(f, r.guide.rawGrams)
+          : cupModel.estimate(f);
+        return result.cup;
+      } catch (e) {
+        errors.push(r.title + " · " + e.message);
+        return null;
+      }
+    });
+    const row = (label, fmt) =>
+      '<tr><th scope="row">' + label + '</th>' +
+      cups.map((cup) => "<td>" + (cup ? fmt(cup) : "—") + "</td>").join("") + "</tr>";
+    const metrics = [
+      ["최종 농도", "tds_pct", 3, "%"],
+      ["추출수율", "ey_pct", 2, "%"],
+      ["음료량", "cup_g", 1, "g"],
+      ["고형분", "solids_g", 2, "g"],
+    ];
+    const attributes = ["산미", "단맛", "비터", "묵직함", "떫은맛", "여운"];
+    const guide = a.guide || b.guide;
+    const notes = [];
+    if (guide) {
+      const original = cups[a.guide ? 0 : 1];
+      const personal = cups[a.guide ? 1 : 0];
+      if (original && personal) {
+        const delta = personal.ey_pct - original.ey_pct;
+        if (Math.abs(delta) >= 0.01) {
+          notes.push("내 레시피의 예상 수율이 원본보다 " + Math.abs(delta).toFixed(2) +
+            "%p " + (delta > 0 ? "높아요." : "낮아요."));
+        }
+        if (original.ey_pct < 16)
+          notes.push("원본 수율이 16% 미만이라 두 잔의 맛 강도 차이는 계산할 수 없어요.");
+      }
+      notes.push("원본은 원액 약 100mL와 가수 100mL를 각각 100g으로 가정했어요. DV02 고유 효과는 반영하지 않았어요.");
+    }
+    notes.push("맛 강도는 100점 척도예요. 농도 1.00~1.50%, 수율 16~24%에서 배전도를 알 때만 계산해요. —는 예측값이 없다는 뜻이에요.", ...errors);
+    return '<table class="pbTable" aria-label="레시피별 예상 맛과 농도"><thead><tr><th>예상값</th>' + headers + '</tr></thead><tbody>' +
+      metrics.map(([label, key, digits, unit]) => row(label, c => c[key].toFixed(digits) + unit)).join("") +
+      attributes.map(key => row(key, c => {
+        const value = c.panel_0_100?.[key];
+        return Number.isFinite(value) ? value.toFixed(1) : "—";
+      })).join("") +
+      "</tbody></table><small>" + notes.map(esc).join("<br>") + "</small>";
+  }
   function comparison(publicRecipes, selected) {
-    const all = [...recipes, ...publicRecipes];
+    const host = $("pbCompare");
+    if (selected && /^[a-f0-9-]{36}$/.test(selected) && !recipes.some(r => r.id === selected)) {
+      host.innerHTML = status() || (admin()
+        ? "<p>저장한 레시피를 찾을 수 없어요.</p>"
+        : "<p>나만의 레시피는 관리자 로그인 후 비교할 수 있어요.</p>" +
+          goBtn("관리자 로그인", "my-recipes/notes", "lock"));
+      return;
+    }
+    const guide = matchingGuide();
+    const all = [...recipes, ...(guide ? [guide] : []), ...publicRecipes];
     const first = all.find((r) => r.id === selected) || all[0];
     const other =
+      (guide && first?.private && normalize(first.bean) === normalize(guide.bean) && guide) ||
       (first?.private
         ? publicRecipes.find((r) => r.id === "kasuya-46")
         : recipes[0]) ||
       all.find((r) => r.id === "kasuya-46" && r !== first) ||
       all.find((r) => r !== first);
     if (!first || !other) return;
-    const host = $("pbCompare");
     function draw(a, b) {
+      const headers = a.record && b.record && (a.guide || b.guide)
+        ? [a, b].map(r => "<th>" + (r.guide ? "원본" : "내 레시피") + "</th>").join("")
+        : "<th>기준</th><th>비교</th>";
       const pick = (s, r) =>
         "<label><small>" +
         s +
@@ -358,11 +433,12 @@ function personalBrew({
         ["주입량", (r) => r.amount],
         ["비율", ratio],
         ["물 온도", (r) => r.temp],
-        ["추출 시간", (r) => r.end],
+        ["추출 시간", (r) => r.guide ? "약 " + r.end + " 이내"
+          : r.record?.input.end === "full" && r.end !== "—" ? r.end + " 목표" : r.end],
         [
           "추출 후 가수",
           (r) =>
-            r.private
+            r.record
               ? r.add
               : r.id === "jung-484"
                 ? "100g"
@@ -374,15 +450,15 @@ function personalBrew({
           "주입 횟수",
           (r) =>
             measure(
-              r.private
+              r.record
                 ? r.count
                 : r.steps.filter((s) => s.water && s.water !== "—").length,
               "회",
             ),
         ],
-        ["원두", (r) => (r.private ? r.bean || "—" : "—")],
-        ["맛의 특징", (r) => (r.private ? "—" : r.taste || "—")],
+        ["원두", (r) => r.record ? r.bean || "—" : "—"],
       ];
+      if (!a.record || !b.record) entries.push(["맛의 특징", r => r.taste || "—"]);
       const step = (s, r) =>
         !s
           ? "—"
@@ -399,7 +475,7 @@ function personalBrew({
         '<div class="stack">' +
         goBtn(
           "상세 보기",
-          r.private ? edit(r.id) : "item/" + r.id,
+          r.guide ? "brew?recipe=" + r.guide.id : r.private ? edit(r.id) : "item/" + r.id,
           "arrow",
           "txt",
         ) +
@@ -419,7 +495,8 @@ function personalBrew({
         overview(a) +
         overview(b) +
         "</div>" +
-        '<table class="pbTable"><thead><tr><th>추출 조건</th><th>기준</th><th>비교</th></tr></thead><tbody>' +
+        forecastTable(a, b, headers) +
+        '<table class="pbTable"><thead><tr><th>추출 조건</th>' + headers + '</tr></thead><tbody>' +
         entries
           .map(
             ([k, f]) =>
