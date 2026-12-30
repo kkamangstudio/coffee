@@ -369,6 +369,17 @@ function personalBrew({
           notes.push("내 레시피의 예상 수율이 원본보다 " + Math.abs(delta).toFixed(2) +
             "%p " + (delta > 0 ? "높아요." : "낮아요."));
         }
+        const limit = normalize(a.bean) === normalize(b.bean) &&
+          Number(a.record.input.dose) === Number(b.record.input.dose) &&
+          cupModel.componentThreshold(original, personal);
+        if (limit) {
+          const pct = ratio => (100 * ratio).toFixed(2) + "%";
+          notes.push("원본에 담긴 구연산 총량이 내 레시피의 약 " + pct(limit.asBrewed) +
+            "면 두 잔의 구연산 농도가 같아요. 이 비율을 넘으면 원본이 더 높아요.");
+          if (pct(limit.asBrewed) !== pct(limit.equalTds))
+            notes.push("진한 쪽에 물을 더해 두 잔의 TDS를 맞추면 기준이 약 " + pct(limit.equalTds) + "로 바뀌어요.");
+          notes.push("실제 구연산 함량과 산미 차이는 이 비율만으로 알 수 없어요.");
+        }
         if (original.ey_pct < 16)
           notes.push("원본 수율이 16% 미만이라 두 잔의 맛 강도 차이는 계산할 수 없어요.");
       }
