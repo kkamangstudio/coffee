@@ -350,6 +350,14 @@ function personalBrew({
       ["고형분", "solids_g", 2, "g"],
     ];
     const attributes = ["산미", "단맛", "비터", "묵직함", "떫은맛", "여운"];
+    const references = [a,b].map((r, i) => {
+      const f = r.record.input;
+      if (!cups[i] || f.method !== "drip") return "";
+      const table = cupModel.yieldReferenceTable(Number(f.dose), cups[i], f.roast);
+      return table ? '<details open><summary>' + esc(r.title) +
+        ' · 같은 농도에서 수율을 높이면</summary>' + table +
+        '<small><a href="https://doi.org/10.1111/1750-3841.14696" target="_blank" rel="noopener noreferrer">저수율 드립 실험</a>에서 평저형 네 조건의 평균 비터는 34.74점, 기존 식을 연장한 값은 24.85점이었어요. 농도도 0.67~0.96%로 낮았어요.</small></details>' : "";
+    }).join("");
     const guide = a.guide || b.guide;
     const notes = [];
     if (guide) {
@@ -373,7 +381,7 @@ function personalBrew({
         const value = c.panel_0_100?.[key];
         return Number.isFinite(value) ? value.toFixed(1) : "—";
       })).join("") +
-      "</tbody></table><small>" + notes.map(esc).join("<br>") + "</small>";
+      "</tbody></table><small>" + notes.map(esc).join("<br>") + "</small>" + references;
   }
   function comparison(publicRecipes, selected) {
     const host = $("pbCompare");
