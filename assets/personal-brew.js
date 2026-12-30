@@ -144,6 +144,7 @@ function personalBrew({
     const device = {
       Neo: "하리오 네오",
       DV02: "빈플러스 DV02",
+      Melitta: "멜리타 아로마",
       V60: "하리오 V60",
       Wave: "칼리타 웨이브",
       Switch: "하리오 스위치",
@@ -331,9 +332,12 @@ function personalBrew({
     const cups = [a, b].map((r) => {
       try {
         const f = r.record.input;
-        const result = r.guide
-          ? cupModel.hgScenario(f, r.guide.rawGrams)
-          : cupModel.estimate(f);
+        const result = cupModel.forecast(f,r.guide?.rawGrams ?? null);
+        if (r.guide) {
+          const timed=cupModel.forecast(f);
+          errors.push("원본의 빈 주입 시각을 채워 시간만으로 추정하면 원액 " + timed.m.toFixed(1) +
+            " g, 최종 TDS " + timed.cup.tds_pct.toFixed(3) + "%, 수율 " + timed.cup.ey_pct.toFixed(2) + "%예요.");
+        }
         return result.cup;
       } catch (e) {
         errors.push(r.title + " · " + e.message);
@@ -383,15 +387,16 @@ function personalBrew({
           notes.push("실제 구연산 함량과 산미 차이는 이 비율만으로 알 수 없어요.");
         }
         if (original.ey_pct < 16)
-          notes.push("원본 수율이 16% 미만이라 두 잔의 맛 강도 차이는 계산할 수 없어요.");
+          notes.push("원본 수율이 16% 미만이라 특히 비터 차이는 방향도 달라질 수 있어요.");
       }
       notes.push("원본은 원액 약 100mL와 가수 100mL를 각각 100g으로 가정했어요. DV02 고유 효과는 반영하지 않았어요.");
     }
-    notes.push("맛 강도는 100점 척도예요. 농도 1.00~1.50%, 수율 16~24%에서 배전도를 알 때만 계산해요. —는 예측값이 없다는 뜻이에요.", ...errors);
+    notes.push("맛은 100점 척도예요. 농도 1.00~1.50%, 수율 16~24% 밖은 관능식을 연장한 추정이에요. 침지·혼합은 드립 자료로 근사하고 배전을 비우면 중배전을 가정해요.", ...errors);
     return '<table class="pbTable" aria-label="레시피별 예상 맛과 농도"><thead><tr><th>예상값</th>' + headers + '</tr></thead><tbody>' +
       metrics.map(([label, key, digits, unit]) => row(label, c => c[key].toFixed(digits) + unit)).join("") +
+      row("강도 기준", c => c.tds_pct<1 || c.tds_pct>1.5 || c.ey_pct<16 || c.ey_pct>24 ? "범위 밖 추정" : "드립 관능식") +
       attributes.map(key => row(key, c => {
-        const value = c.panel_0_100?.[key];
+        const value = c.preview_0_100?.[key];
         return Number.isFinite(value) ? value.toFixed(1) : "—";
       })).join("") +
       "</tbody></table><small>" + notes.map(esc).join("<br>") + "</small>" + references;
@@ -479,6 +484,19 @@ function personalBrew({
         ],
         ["원두", (r) => r.record ? r.bean || "—" : "—"],
       ];
+      if (a.record && b.record) {
+        const form = r=>r.record.input;
+        entries.push(["배전도",r=>form(r).roast ? form(r).roast+"배전" : "중배전 가정"],
+          ["생산지",r=>[form(r).country,form(r).region].filter(Boolean).join(" · ")||"—"],
+          ["분쇄",r=>{
+            const f=form(r);
+            const unit={click:"클릭",average:" μm",d90_um:" μm (D90)",dial:"눈금"};
+            return f.grind && f.grindValue ? [f.grind==="click"?f.grinder:f.grind==="dial"?"EK43":"",f.grindValue+unit[f.grind]].filter(Boolean).join(" ") : "기준 입도";
+          }],
+          ["추출 방식",r=>cupRecipe.methods[form(r).method]||"—"]);
+        if ([a,b].some(r=>form(r).style)) entries.push(["주입 방식",r=>({drop:"점드립",pour:"푸어오버",pulse:"분할 드립"})[form(r).style]||"직접 설정"]);
+        if ([a,b].some(r=>form(r).method!=="drip")) entries.push(["밸브",r=>form(r).method==="drip"?"—":form(r).valve||"시각 가정"]);
+      }
       if (!a.record || !b.record) entries.push(["맛의 특징", r => r.taste || "—"]);
       const step = (s, r) =>
         !s
