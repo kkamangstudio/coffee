@@ -354,9 +354,11 @@ function personalBrew({
       const f = r.record.input;
       if (!cups[i] || f.method !== "drip") return "";
       const table = cupModel.yieldReferenceTable(Number(f.dose), cups[i], f.roast);
-      return table ? '<details open><summary>' + esc(r.title) +
+      const evidence = cupModel.lowTasteEvidence(Number(f.dose), cups[i]);
+      if (!table) return evidence ? "<p>" + esc(r.title) + "</p>" + evidence : "";
+      return '<details open><summary>' + esc(r.title) +
         ' · 같은 농도에서 수율을 높이면</summary>' + table +
-        '<small><a href="https://doi.org/10.1111/1750-3841.14696" target="_blank" rel="noopener noreferrer">저수율 드립 실험</a>에서 평저형 네 조건의 평균 비터는 34.74점, 기존 식을 연장한 값은 24.85점이었어요. 농도도 0.67~0.96%로 낮았어요.</small></details>' : "";
+        '<small><a href="https://doi.org/10.1111/1750-3841.14696" target="_blank" rel="noopener noreferrer">저수율 드립 실험</a>에서 평저형 네 조건의 평균 비터는 34.74점, 기존 식을 연장한 값은 24.85점이었어요. 농도도 0.67~0.96%로 낮았어요.</small>' + evidence + '</details>';
     }).join("");
     const guide = a.guide || b.guide;
     const notes = [];
